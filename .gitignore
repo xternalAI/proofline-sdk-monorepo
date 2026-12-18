@@ -1,0 +1,11 @@
+.tools/
+**/target/
+**/bin/
+**/obj/
+**/__pycache__/
+*.pyc
+.DS_Store
+.pnpm-store/
+/artifacts/
+.ruff_cache/
+.sdk-build-*/

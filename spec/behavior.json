@@ -1,0 +1,60 @@
+{
+  "max_response_bytes": 8388608,
+  "max_retries": 3,
+  "retry_statuses": [
+    429,
+    503
+  ],
+  "max_retry_seconds": 60,
+  "max_pages": 100,
+  "wait_seconds": 300,
+  "poll_seconds": 5,
+  "protocol": "2025-11-25",
+  "complete_checks": [
+    "READY",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "complete_lifecycles": [
+    "GATING",
+    "SHADOW",
+    "QUARANTINED",
+    "RETIRED"
+  ],
+  "pending": [
+    "PENDING",
+    "RUNNING"
+  ],
+  "terminal": {
+    "STOPPED": "STOPPED",
+    "SUPERSEDED": "STOPPED",
+    "FAILED": "FAILED"
+  },
+  "tools": [
+    "list_organizations",
+    "ask_codebase",
+    "get_architecture_document",
+    "list_open_findings",
+    "get_fix_context",
+    "request_reverification",
+    "get_reverification"
+  ],
+  "code_states": [
+    "PENDING",
+    "RUNNING",
+    "COMPLETED",
+    "INCOMPLETE",
+    "EXCLUDED"
+  ],
+  "assessment_states": [
+    "PENDING",
+    "RUNNING",
+    "COMPLETED",
+    "INCOMPLETE",
+    "FAILED",
+    "STOPPED",
+    "SUPERSEDED",
+    "EXCLUDED"
+  ],
+  "withheld_marker": "[withheld: environment value]"
+}

@@ -1,0 +1,37 @@
+name: SDK conformance
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.19.0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.5'
+          cache: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: rustup default 1.96.0 && rustup component add rustfmt
+      - run: make setup
+      - run: make check-generated
+      - run: make test
+      - run: make pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proofline-sdks
+          path: artifacts/
