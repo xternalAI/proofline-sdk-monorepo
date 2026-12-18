@@ -74,11 +74,15 @@ func TestMock(t *testing.T) {
 	for _, format := range []string{"csv", "ndjson"} {
 		p, e := c.ExportReviews(ctx, ExportReviewsParams{OrgId: org, Dataset: "reviews", From: "2026-01-01T00:00:00Z", To: "2026-01-02T00:00:00Z", Format: &format})
 		check(e)
+		typed, err := p.Data.TypedRows()
+		if err != nil || typed[0].ReviewsExportRow == nil || *typed[0].ReviewsExportRow.PullRequestNumber.Get() != 7 {
+			t.Fatalf("typed row: %v", err)
+		}
 		if p.Data.Rows[0]["value"] != "a,b" {
 			t.Fatal("row")
 		}
 	}
-	tool, e := c.ListOrganizations(ctx, nil)
+	tool, e := c.ListOrganizations(ctx, ListOrganizationsArgs{})
 	check(e)
 	if tool.Content[0].Text != "ok" {
 		t.Fatal("tool")
@@ -96,7 +100,7 @@ func TestMock(t *testing.T) {
 	if e != invalid || n != 1 {
 		t.Fatal("cursor cycle", e, n)
 	}
-	patch, e := c.PatchConfig(ctx, PatchConfigParams{OrgId: org, IfMatch: "\"r1\"", IdempotencyKey: "test-key", Body: ConfigurationPatch{Unset: []string{"test"}}})
+	patch, e := c.PatchConfig(ctx, PatchConfigParams{OrgId: org, IfMatch: "\"r1\"", IdempotencyKey: "test-key", Body: ConfigurationPatch{Unset: Some([]string{"test"})}})
 	check(e)
 	if patch.Headers.Get("ETag") != "\"r2\"" {
 		t.Fatal("etag")

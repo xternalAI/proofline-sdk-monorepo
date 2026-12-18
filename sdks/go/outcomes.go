@@ -31,20 +31,20 @@ type CheckGap struct {
 	Detail           *string `json:"detail"`
 }
 
-func matchesCommit(expected, actual *string) bool {
-	return val(actual) != "" && (expected == nil || strings.EqualFold(*expected, *actual))
+func matchesCommit(expected Nullable[string], actual string) bool {
+	return actual != "" && (expected.Get() == nil || strings.EqualFold(*expected.Get(), actual))
 }
 
 func usableCode(r *CustomerReviewDetail) bool {
-	a := r.CodeAssessment
-	if a == nil || val(a.Id) == "" || a.Findings == nil || !slices.Contains(code_states, val(a.Status)) {
+	a := r.CodeAssessment.Get()
+	if a == nil || a.Id == "" || a.Findings == nil || !slices.Contains(code_states, string(a.Status)) {
 		return false
 	}
 	if !matchesCommit(r.HeadCommitSha, a.HeadCommitSha) || !matchesCommit(r.BaseCommitSha, a.BaseCommitSha) {
 		return false
 	}
 	for _, f := range a.Findings {
-		if val(f.RiskDomain) == withheld_marker {
+		if f.RiskDomain == withheld_marker {
 			return false
 		}
 	}
@@ -63,20 +63,20 @@ func (g *AssessmentGap) inspectChecks(checks *CustomerChecks) {
 		return
 	}
 	for _, check := range checks.Families {
-		if slices.Contains(complete_checks, val(check.Outcome)) && slices.Contains(complete_lifecycles, val(check.Lifecycle)) {
+		if slices.Contains(complete_checks, check.Outcome) && slices.Contains(complete_lifecycles, string(check.Lifecycle)) {
 			continue
 		}
 		g.Checks = append(g.Checks, CheckGap{
-			Name:             val(check.Name),
-			Outcome:          val(check.Outcome),
-			Lifecycle:        val(check.Lifecycle),
-			UnresolvedReason: check.UnresolvedReason,
-			Detail:           check.Detail,
+			Name:             check.Name,
+			Outcome:          check.Outcome,
+			Lifecycle:        string(check.Lifecycle),
+			UnresolvedReason: (*string)(check.UnresolvedReason.Get()),
+			Detail:           check.Detail.Get(),
 		})
 	}
-	if !val(checks.ReceiptRecorded) {
+	if !checks.ReceiptRecorded {
 		g.add("CHECK_RECEIPT_ABSENT")
-	} else if checks.Families == nil || !slices.Contains(complete_checks, val(checks.Status)) || len(g.Checks) > 0 {
+	} else if checks.Families == nil || !slices.Contains(complete_checks, checks.Status) || len(g.Checks) > 0 {
 		g.add("CHECKS_UNRESOLVED")
 	}
 }
@@ -95,17 +95,17 @@ func (o *ReviewOutcome) addGap(g AssessmentGap, fallback string) {
 }
 
 func (o *ReviewOutcome) inspectAssessments(r *CustomerReviewDetail) {
-	if r.Assessments != nil && len(r.Assessments) == 0 && val(r.AssessmentCount) == 0 && r.AssessmentCount != nil {
+	if r.Assessments != nil && len(r.Assessments) == 0 && r.AssessmentCount == 0 {
 		if !usableCode(r) {
 			o.addGap(AssessmentGap{Status: "UNKNOWN"}, "CODE_ASSESSMENT_UNAVAILABLE")
 			return
 		}
-		a := r.CodeAssessment
+		a := r.CodeAssessment.Get()
 		g := AssessmentGap{
-			AssessmentID:       a.Id,
-			Status:             val(a.Status),
-			ReasonCodes:        slices.Clone(a.ReasonCodes),
-			IncompletenessKind: a.IncompletenessKind,
+			AssessmentID:       Ptr(a.Id),
+			Status:             string(a.Status),
+			ReasonCodes:        slices.Clone(val(a.ReasonCodes.Get())),
+			IncompletenessKind: a.IncompletenessKind.Get(),
 		}
 		g.add(val(g.IncompletenessKind))
 		o.addGap(g, "CODE_ASSESSMENT_STATE_UNAVAILABLE")
@@ -113,19 +113,19 @@ func (o *ReviewOutcome) inspectAssessments(r *CustomerReviewDetail) {
 	}
 	for _, a := range r.Assessments {
 		g := AssessmentGap{
-			AssessmentID: a.Id, Status: val(a.Status), ReasonCodes: slices.Clone(a.ReasonCodes),
-			IncompletenessKind: a.IncompletenessKind, ReleaseEvidenceGap: a.ReleaseEvidenceGap,
+			AssessmentID: Ptr(a.Id), Status: a.Status, ReasonCodes: slices.Clone(val(a.ReasonCodes.Get())),
+			IncompletenessKind: a.IncompletenessKind.Get(), ReleaseEvidenceGap: a.ReleaseEvidenceGap.Get(),
 		}
 		g.add(val(g.IncompletenessKind))
 		g.add(val(g.ReleaseEvidenceGap))
-		g.inspectChecks(a.Checks)
+		g.inspectChecks(&a.Checks)
 		fallback := "ASSESSMENT_RESULT_UNAVAILABLE"
 		if !slices.Contains(assessment_states, g.Status) {
 			fallback = "UNKNOWN_ASSESSMENT_STATUS"
 		}
 		o.addGap(g, fallback)
 	}
-	if r.Assessments == nil || r.AssessmentCount == nil || *r.AssessmentCount != int64(len(r.Assessments)) {
+	if r.Assessments == nil || r.AssessmentCount != int64(len(r.Assessments)) {
 		o.addGap(AssessmentGap{Status: "UNKNOWN"}, "ASSESSMENT_HISTORY_UNAVAILABLE")
 	}
 }
@@ -140,9 +140,10 @@ func (o *ReviewOutcome) addReviewCauses(r *CustomerReviewDetail) {
 			seen[val(check.UnresolvedReason)] = true
 		}
 	}
-	gap := AssessmentGap{Status: val(r.Status)}
+	gap := AssessmentGap{Status: r.Status}
 	if gap.Status == "INCOMPLETE" {
-		for _, code := range r.IncompleteCauses {
+		for _, cause := range r.IncompleteCauses {
+			code := string(cause)
 			if !seen[code] {
 				gap.add(code)
 				seen[code] = true
@@ -163,7 +164,7 @@ func SummarizeReview(r *CustomerReviewDetail, reviewURL string) ReviewOutcome {
 		return o
 	}
 	o.inspectAssessments(r)
-	status := val(r.Status)
+	status := r.Status
 	switch {
 	case slices.Contains(pending, status):
 	case terminal[status] != "":

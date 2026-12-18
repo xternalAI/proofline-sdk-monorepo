@@ -2,10 +2,6 @@
 
 package proofline
 
-import (
-	"encoding/json"
-)
-
 type CreateAuditCadenceParams struct {
 	OrgId string
 	Body  AuditCadenceCreate
@@ -30,16 +26,16 @@ type DisconnectConnectionParams struct {
 	ConnectionId   string
 	OrgId          string
 	IdempotencyKey string
-	Body           json.RawMessage
+	Body           DisconnectConnectionRequest
 }
 
 type ExportReviewsParams struct {
-	Dataset string
+	Dataset Dataset
 	OrgId   string
 	Cursor  *string
 	Format  *string
 	From    string
-	GroupBy *string
+	GroupBy *FindingOutcomesGroupBy
 	To      string
 }
 
@@ -234,7 +230,7 @@ type ListCloudMonitoringIntakesParams struct {
 }
 
 type ListConfigurationOperationsParams struct {
-	AgentAccess *string
+	AgentAccess *AgentAccess
 	Area        *string
 	Subject     *string
 	OrgId       string
@@ -272,7 +268,7 @@ type ListLearningsParams struct {
 	Cursor       *string
 	Limit        *int64
 	RepositoryId *string
-	Status       *string
+	Status       *LearningStatusFilter
 	OrgId        string
 }
 
@@ -361,7 +357,7 @@ type ListPullRequestReviewsParams struct {
 
 type ListRechecksParams struct {
 	Id      string
-	Subject string
+	Subject RecheckSubject
 	OrgId   string
 }
 
@@ -524,7 +520,7 @@ type ReplaceConfigParams struct {
 	IdempotencyKey string
 	IfMatch        string
 	OrgId          string
-	Body           json.RawMessage
+	Body           ConfigurationReplacement
 }
 
 type ReplaceRepoConfigParams struct {
@@ -532,7 +528,7 @@ type ReplaceRepoConfigParams struct {
 	IdempotencyKey string
 	IfMatch        string
 	OrgId          string
-	Body           json.RawMessage
+	Body           ConfigurationReplacement
 }
 
 type RequestCommitReviewParams struct {
@@ -593,7 +589,7 @@ type ResolveSourceRepositoryParams struct {
 	FullName     *string
 	Host         *string
 	ObjectId     *string
-	Provider     *string
+	Provider     *SourceProvider
 	RepositoryId *string
 	OrgId        string
 }
@@ -634,7 +630,7 @@ type UpdatePersonalOrganizationNotificationsParams struct {
 	IfMatch        string
 	IdempotencyKey string
 	OrgId          string
-	Body           json.RawMessage
+	Body           PersonalNotificationPatch
 }
 
 type UploadCoverageReportsParams struct {
@@ -646,7 +642,7 @@ type UploadCoverageReportsParams struct {
 type ValidateNamedRepoConfigParams struct {
 	FullName string
 	Host     *string
-	Provider *string
+	Provider *SourceProvider
 	OrgId    string
 	Body     ValidateRepositoryConfiguration
 }

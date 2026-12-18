@@ -8,7 +8,29 @@ using Microsoft.VisualBasic.FileIO;
 namespace Proofline;
 
 public sealed record Response<T>(T Data, int Status, HttpResponseHeaders Headers);
-public sealed record ExportPage(string Text, string Version, string SettledUntil, string? NextCursor, List<JsonElement> Rows);
+public sealed record ExportPage(string Text, string Version, string SettledUntil, string? NextCursor, List<JsonElement> Rows)
+{
+    internal bool Csv { get; init; }
+
+    public IReadOnlyList<ExportRow> TypedRows() => Rows.Select(DecodeRow).ToArray();
+
+    ExportRow DecodeRow(JsonElement row)
+    {
+        if (Csv)
+        {
+            var fields = new Dictionary<string, JsonElement>();
+            foreach (var field in row.EnumerateObject())
+            {
+                var cell = field.Value.GetString() ?? throw new JsonException();
+                fields[field.Name] = cell == "" && Policy.ExportNullable.Contains(field.Name)
+                    ? JsonSerializer.SerializeToElement<string?>(null)
+                    : Policy.ExportJson.Contains(field.Name) ? JsonElement.Parse(cell) : field.Value;
+            }
+            row = JsonSerializer.SerializeToElement(fields);
+        }
+        return row.Deserialize<ExportRow>(Client.Options) ?? throw new JsonException();
+    }
+}
 public sealed record ToolResult(JsonElement[] Content, JsonElement? StructuredContent, bool IsError = false);
 public sealed class ApiException(int status, string? type, string? code, string? detail) : Exception($"Proofline HTTP {status}")
 {
@@ -23,8 +45,8 @@ public sealed partial class Client : IDisposable
     readonly HttpClient http = new(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
     { Timeout = TimeSpan.FromSeconds(30), MaxResponseContentBufferSize = Policy.MaxResponseBytes };
     readonly string token;
-    static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
-    { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
+    internal static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
+    { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, RespectNullableAnnotations = true };
 
     public Client(string? token = null, string? baseUrl = null)
     {
@@ -151,7 +173,7 @@ public sealed partial class Client : IDisposable
         else foreach (var line in text.Split('\n'))
             if (!string.IsNullOrWhiteSpace(line)) rows.Add(JsonSerializer.Deserialize<JsonElement>(line));
         if (rows.Any(row => row.GetProperty("dataset_version").ToString() != version)) throw new InvalidDataException();
-        return new(text, version, settled!, Header(h, "X-Proofline-Export-Next-Cursor"), rows);
+        return new(text, version, settled!, Header(h, "X-Proofline-Export-Next-Cursor"), rows) { Csv = r.Accept == "text/csv" };
     }
 
     public async Task<ToolResult> CallToolAsync(string name, object args, CancellationToken ct = default)

@@ -72,7 +72,7 @@ Changing an existing operation ID can rename methods in every client. Explain an
 Edit [spec/behavior.json](spec/behavior.json) for retry limits, polling intervals, response limits, recognized review states, check lifecycles and MCP settings. The runtimes implement the control flow that uses these values.
 
 - **Review outcomes.** Add a synthetic review and expected gaps to [review-outcomes.json](conformance/fixtures/review-outcomes.json). Include assessment identity, reason codes, evidence and unresolved check details. For example, a completed review with a missing receipt should yield `INCOMPLETE` and `CHECK_RECEIPT_ABSENT`.
-- **MCP tools.** Update the tool list and the handwritten TypeScript and Python helpers. Check argument names, organization targeting, protocol initialization, refusals and the absence of tool retries.
+- **MCP tools.** Update the tool list, the [argument schemas](spec/mcp.json) and the handwritten TypeScript and Python helpers. Append `?` to optional arguments. The generator checks the tool names and emits Go, Rust and C# argument records. Check argument names, organization targeting, protocol initialization, refusals and the absence of tool retries.
 - **Transport.** Exercise retries, deadlines, redaction and redirect handling against the mock. Include a failure case as well as a successful response.
 
 Run `make generate` after changing shared policy or fixtures. It refreshes the packaged copies used by the Python and TypeScript tests.
@@ -80,6 +80,10 @@ Run `make generate` after changing shared policy or fixtures. It refreshes the p
 ## Work on the generator
 
 [generate.py](generator/generate.py) stages output in a temporary directory, formats it and replaces changed files after generation succeeds. [contract.py](generator/contract.py) validates the supported OpenAPI shapes and builds typed records and operations.
+
+[schema.py](generator/schema.py) resolves references, enums, unions, inline objects and field presence. Preserve the difference between a missing field and a nullable one. Add a small regression case for unsupported shapes so generation fails clearly. [exports.py](generator/exports.py) derives CSV cell types from the export variants.
+
+Review the generated [type coverage report](TYPE_COVERAGE.md) with the source diff. `make check-generated` checks both the SDKs and report. `make test` runs the [consumer compiler checks](conformance/typecheck.py) after building. Add negative examples under [conformance/types](conformance/types) and check the intended diagnostic. For runtime changes, test omitted, null, false and empty values where allowed.
 
 For language-specific rendering, edit the [Go](generator/emitters/go.py), [C#](generator/emitters/csharp.py) or [Rust](generator/emitters/rust.py) emitter. For TypeScript and Python, follow [distributions.py](generator/distributions.py) to the [TypeScript generator](sdks/typescript/generate.mjs), [Python generator](sdks/python/scripts/generate.py) and [Python templates](sdks/python/templates).
 

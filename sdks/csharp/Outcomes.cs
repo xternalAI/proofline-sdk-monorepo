@@ -24,18 +24,18 @@ public sealed partial class Client
 
     static AssessmentGap? CodeGap(CustomerReviewDetail review)
     {
-        var code = review.CodeAssessment;
-        if (code == null || string.IsNullOrEmpty(code.Id) || !Policy.CodeStates.Contains(code.Status) ||
-            !MatchesCommit(review.HeadCommitSha, code.HeadCommitSha) ||
-            !MatchesCommit(review.BaseCommitSha, code.BaseCommitSha) ||
+        var code = review.CodeAssessment.Value;
+        if (code == null || string.IsNullOrEmpty(code.Id) || !Policy.CodeStates.Contains(code.Status.WireValue) ||
+            !MatchesCommit(review.HeadCommitSha.Value, code.HeadCommitSha) ||
+            !MatchesCommit(review.BaseCommitSha.Value, code.BaseCommitSha) ||
             code.Findings == null || code.Findings.Any(f => f.RiskDomain == Policy.WithheldMarker))
             return new(null, "UNKNOWN", ["CODE_ASSESSMENT_UNAVAILABLE"]);
 
-        List<string> reasons = [.. code.ReasonCodes ?? []];
-        if (!string.IsNullOrEmpty(code.IncompletenessKind)) reasons.Add(code.IncompletenessKind);
-        if (reasons.Count == 0 && code.Status == "COMPLETED") return null;
+        List<string> reasons = [.. code.ReasonCodes.Value ?? []];
+        if (!string.IsNullOrEmpty(code.IncompletenessKind.Value)) reasons.Add(code.IncompletenessKind.Value);
+        if (reasons.Count == 0 && code.Status.WireValue == "COMPLETED") return null;
         if (reasons.Count == 0) reasons.Add("CODE_ASSESSMENT_STATE_UNAVAILABLE");
-        return new(code.Id, code.Status!, reasons.ToArray(), code.IncompletenessKind);
+        return new(code.Id, code.Status.WireValue!, reasons.ToArray(), code.IncompletenessKind.Value);
     }
 
     static AssessmentGap? EnvironmentGap(CustomerAssessment assessment)
@@ -43,13 +43,13 @@ public sealed partial class Client
         var checks = assessment.Checks;
         var unresolved = (checks?.Families ?? [])
             .Where(f => !Policy.CompleteChecks.Contains(f.Outcome) ||
-                        !Policy.CompleteLifecycles.Contains(f.Lifecycle))
-            .Select(f => new CheckGap(f.Name, f.Outcome, f.Lifecycle, f.UnresolvedReason, f.Detail))
+                        !Policy.CompleteLifecycles.Contains(f.Lifecycle.WireValue))
+            .Select(f => new CheckGap(f.Name, f.Outcome, f.Lifecycle.WireValue, f.UnresolvedReason.Value?.WireValue, f.Detail.Value))
             .ToArray();
 
-        List<string> reasons = [.. assessment.ReasonCodes ?? []];
-        if (!string.IsNullOrEmpty(assessment.IncompletenessKind)) reasons.Add(assessment.IncompletenessKind);
-        if (!string.IsNullOrEmpty(assessment.ReleaseEvidenceGap)) reasons.Add(assessment.ReleaseEvidenceGap);
+        List<string> reasons = [.. assessment.ReasonCodes.Value ?? []];
+        if (!string.IsNullOrEmpty(assessment.IncompletenessKind.Value)) reasons.Add(assessment.IncompletenessKind.Value);
+        if (!string.IsNullOrEmpty(assessment.ReleaseEvidenceGap.Value)) reasons.Add(assessment.ReleaseEvidenceGap.Value);
         if (checks?.ReceiptRecorded != true) reasons.Add("CHECK_RECEIPT_ABSENT");
         else if (checks.Families == null || !Policy.CompleteChecks.Contains(checks.Status) || unresolved.Length > 0)
             reasons.Add("CHECKS_UNRESOLVED");
@@ -59,7 +59,7 @@ public sealed partial class Client
             reasons.Add(Policy.AssessmentStates.Contains(assessment.Status)
                 ? "ASSESSMENT_RESULT_UNAVAILABLE" : "UNKNOWN_ASSESSMENT_STATUS");
         return new(assessment.Id, assessment.Status ?? "UNKNOWN", reasons.ToArray(),
-            assessment.IncompletenessKind, assessment.ReleaseEvidenceGap) { Checks = unresolved };
+            assessment.IncompletenessKind.Value, assessment.ReleaseEvidenceGap.Value) { Checks = unresolved };
     }
 
     static List<AssessmentGap> AssessmentGaps(CustomerReviewDetail review)
@@ -85,7 +85,7 @@ public sealed partial class Client
             foreach (var check in gaps.SelectMany(g => g.Checks))
                 if (check.UnresolvedReason != null) seen.Add(check.UnresolvedReason);
             var causes = (review.IncompleteCauses ?? [])
-                .Where(reason => !string.IsNullOrEmpty(reason) && seen.Add(reason)).ToArray();
+                .Select(cause => cause.WireValue).Where(reason => !string.IsNullOrEmpty(reason) && seen.Add(reason)).ToArray();
             if (causes.Length > 0) gaps.Add(new(null, review.Status, causes));
         }
         if (gaps.Count == 0)

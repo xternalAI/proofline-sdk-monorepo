@@ -28,6 +28,7 @@ for (const format of ["csv", "ndjson"]) {
 		query: { format, from: "2026-01-01T00:00:00Z", to: "2026-01-02T00:00:00Z" },
 	});
 	assert.equal(result.rows[0].value, "a,b");
+    assert.equal(result.typedRows()[0].pull_request_number, 7);
 }
 assert.equal((await c.mcp.listOrganizations()).content[0].text, "ok");
 await assert.rejects(

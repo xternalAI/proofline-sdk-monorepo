@@ -205,8 +205,42 @@ func send[T any](ctx context.Context, c *Client, r *request) (*Response[T], erro
 }
 
 type ExportPage struct {
+	csvFormat                               bool
 	Text, NextCursor, SettledUntil, Version string
 	Rows                                    []map[string]any
+}
+
+// TypedRows decodes CSV cells and NDJSON objects without modifying Rows.
+func (p ExportPage) TypedRows() ([]ExportRow, error) {
+	result := make([]ExportRow, len(p.Rows))
+	for i, raw := range p.Rows {
+		row := raw
+		if p.csvFormat {
+			row = make(map[string]any, len(raw))
+			for key, cell := range raw {
+				value, ok := cell.(string)
+				if !ok {
+					return nil, invalid
+				}
+				switch {
+				case value == "" && slices.Contains(export_nullable, key):
+					row[key] = nil
+				case slices.Contains(export_json, key):
+					row[key] = json.RawMessage(value)
+				default:
+					row[key] = value
+				}
+			}
+		}
+		data, err := json.Marshal(row)
+		if err != nil {
+			return nil, err
+		}
+		if err = json.Unmarshal(data, &result[i]); err != nil {
+			return nil, fmt.Errorf("export row %d: %w", i, err)
+		}
+	}
+	return result, nil
 }
 
 func (p *ExportPage) decode(b []byte, h http.Header, r *request) error {
@@ -217,7 +251,8 @@ func (p *ExportPage) decode(b []byte, h http.Header, r *request) error {
 	if _, e := time.Parse(time.RFC3339, p.SettledUntil); e != nil || strings.Split(h.Get("Content-Type"), ";")[0] != r.headers.Get("Accept") || !(p.Version == "1" || p.Version == "2" && (r.dataset == "findings" || r.dataset == "finding_validations")) {
 		return invalid
 	}
-	if r.query.Get("format") == "csv" {
+	p.csvFormat = r.query.Get("format") == "csv"
+	if p.csvFormat {
 		rows, e := csv.NewReader(bytes.NewReader(b)).ReadAll()
 		if e != nil || len(rows) == 0 {
 			return invalid
@@ -235,7 +270,9 @@ func (p *ExportPage) decode(b []byte, h http.Header, r *request) error {
 				continue
 			}
 			var row map[string]any
-			if json.Unmarshal(line, &row) != nil {
+			decoder := json.NewDecoder(bytes.NewReader(line))
+			decoder.UseNumber()
+			if !json.Valid(line) || decoder.Decode(&row) != nil {
 				return invalid
 			}
 			p.Rows = append(p.Rows, row)
@@ -256,10 +293,14 @@ type ToolResult struct {
 }
 
 func (c *Client) CallTool(ctx context.Context, name string, args map[string]any) (ToolResult, error) {
-	var result ToolResult
 	if args == nil {
 		args = map[string]any{}
 	}
+	return c.callTool(ctx, name, args)
+}
+
+func (c *Client) callTool(ctx context.Context, name string, args any) (ToolResult, error) {
+	var result ToolResult
 	for i, method := range []string{"initialize", "notifications/initialized", "tools/call"} {
 		r := newRequest("POST", "/mcp")
 		r.headers.Set("Origin", c.base)

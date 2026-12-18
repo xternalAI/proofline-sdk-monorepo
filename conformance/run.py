@@ -1,5 +1,7 @@
 """Run clients against a fresh loopback server and check the complete request trace."""
 
+import csv
+import io
 import json
 import os
 import subprocess
@@ -113,11 +115,26 @@ class Mock(BaseHTTPRequestHandler):
             assert q == {"from": [START], "to": [END], "format": [expected]}, q
             media = "text/csv" if expected == "csv" else "application/x-ndjson"
             assert h["Accept"] == media
-            body = (
-                b'dataset_version,value\r\n1,"a,b"\r\n'
-                if expected == "csv"
-                else b'{"dataset_version":1,"value":"a,b"}\n'
+            row = dict(
+                dataset_version=1,
+                organization_id=str(ORG),
+                review_id=str(REVIEW),
+                kind="PULL_REQUEST",
+                status="COMPLETED",
+                trigger_origin="COMMAND",
+                created_at=START,
+                pull_request_number=7,
+                base_commit_sha=None,
+                value="a,b",
             )
+            if expected == "csv":
+                output = io.StringIO()
+                writer = csv.DictWriter(output, fieldnames=list(row))
+                writer.writeheader()
+                writer.writerow(row)
+                body = output.getvalue().encode()
+            else:
+                body = (json.dumps(row) + "\n").encode()
             return self.send(
                 200,
                 body,
@@ -158,7 +175,7 @@ class Mock(BaseHTTPRequestHandler):
             assert url.path == f"/v2/orgs/{ORG}/config"
             assert h["If-Match"] == '"r1"' and h["Idempotency-Key"] == "test-key"
             assert json.loads(raw) == {"unset": ["test"]}
-            return self.send(200, {}, ETag='"r2"')
+            return self.send(200, {"revision": "r2"}, ETag='"r2"')
         assert url.path == "/mcp"
         msg = json.loads(raw)
         assert msg["method"] == expected and msg["jsonrpc"] == "2.0"

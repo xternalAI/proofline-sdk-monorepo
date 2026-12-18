@@ -68,7 +68,24 @@ class ContractTests(unittest.TestCase):
         model = next(m for m in self.api.models if m.name == "UntrustedText")
         self.assertIn("UntrustedTextValue", csharp.record(model))
         self.assertIn('JsonPropertyName("untrusted_text")', csharp.record(model))
-        self.assertIn('json:"untrusted_text,omitzero"', go.record(model))
+        self.assertIn('json:"untrusted_text"', go.record(model))
+
+    def test_nullability_is_independent_of_presence(self):
+        models = {model.name: {f.name: f for f in model.fields} for model in self.api.models}
+        enabled = models["NotificationChoiceChange"]["enabled"]
+        self.assertTrue(enabled.nullable)
+        self.assertFalse(enabled.optional)
+        unset = models["ConfigurationPatch"]["unset"]
+        self.assertTrue(unset.nullable)
+        self.assertTrue(unset.optional)
+        interval = models["AuditCadenceCreate"]["interval_minutes"]
+        self.assertEqual(self.api.integer_enums[interval.type.name], (15, 60))
+
+    def test_intersection_cannot_fall_back_to_json(self):
+        schema = self.document["components"]["schemas"]["NotificationChoiceChange"]
+        schema["properties"]["enabled"] = {"allOf": [{"type": "boolean"}, {"const": True}]}
+        with self.assertRaisesRegex(ValueError, "Unsupported allOf"):
+            parse(self.document)
 
     def test_check_does_not_overwrite_drift(self):
         with TemporaryDirectory() as work:

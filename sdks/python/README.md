@@ -278,3 +278,7 @@ Run `make pack` at the monorepo root. The CI workflow uploads build artifacts wi
 ## License
 
 Licensed under the Apache License, Version 2.0. The generated models under `proofline/_generated` carry the MIT license of the generator templates.
+
+### Typed exports
+
+Call `page.typed_rows()` to decode CSV or NDJSON into the `ExportRow` union. Narrow a result with `isinstance(row, models.ReviewsExportRow)` after importing `models` from `proofline`. The original dictionaries remain available in `page.rows`.

@@ -24,6 +24,7 @@ with ProoflineClient(base_url=os.environ["PROOFLINE_BASE_URL"]) as c:
             to_time="2026-01-02T00:00:00Z",
         )
         assert result.rows[0]["value"] == "a,b"
+        assert result.typed_rows()[0].pull_request_number == 7
     assert c.mcp.list_organizations()["content"][0]["text"] == "ok"
     for status, call in [
         (503, lambda: c.request_review(org, repo, 7)),

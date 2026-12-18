@@ -45,3 +45,47 @@ const ASSESSMENT_STATES: &[&str] = &[
 ];
 
 const WITHHELD_MARKER: &str = "[withheld: environment value]";
+
+const EXPORT_JSON: &[&str] = &[
+    "actor_github_user_id",
+    "actor_gitlab_user_id",
+    "code_changed",
+    "dataset_version",
+    "debits",
+    "evidence_refs",
+    "external_validation_denominator",
+    "free_review_microcredits",
+    "github_repository_id",
+    "limitations",
+    "microcredits",
+    "organization_microcredits",
+    "outcomes",
+    "own_key_microcredits",
+    "plan_microcredits",
+    "post_merge",
+    "published",
+    "pull_request_number",
+    "run_number",
+];
+
+const EXPORT_NULLABLE: &[&str] = &[
+    "account",
+    "actor_github_user_id",
+    "actor_gitlab_host",
+    "actor_gitlab_user_id",
+    "actor_login",
+    "actor_user_id",
+    "base_commit_sha",
+    "completed_at",
+    "environment_id",
+    "expires_at",
+    "github_repository_id",
+    "head_commit_sha",
+    "pull_request_number",
+    "remediation",
+    "repository_full_name",
+    "repository_id",
+    "run_number",
+    "series_id",
+    "transport",
+];

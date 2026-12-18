@@ -10,7 +10,14 @@ from typing import Any, Literal
 import httpx2
 
 from ._csv import parse_csv
-from ._policy import MAX_RESPONSE_BYTES
+from ._generated.models import (
+    FindingOutcomesExportRow,
+    FindingsExportRow,
+    FindingValidationsExportRow,
+    ReviewsExportRow,
+    SpendExportRow,
+)
+from ._policy import EXPORT_JSON, EXPORT_NULLABLE, EXPORT_REQUIRED, MAX_RESPONSE_BYTES
 from ._transport import ProoflineError
 
 ExportDataset = Literal["reviews", "finding_outcomes", "finding_validations", "spend", "findings"]
@@ -21,6 +28,36 @@ ExportFormat = Literal["csv", "ndjson"]
 _VERSIONS: dict[str, tuple[str, ...]] = {"findings": ("1", "2"), "finding_validations": ("1", "2")}
 
 
+ExportRow = (
+    ReviewsExportRow
+    | SpendExportRow
+    | FindingsExportRow
+    | FindingOutcomesExportRow
+    | FindingValidationsExportRow
+)
+_ROW_MODELS: tuple[type[ExportRow], ...] = (
+    ReviewsExportRow,
+    SpendExportRow,
+    FindingsExportRow,
+    FindingOutcomesExportRow,
+    FindingValidationsExportRow,
+)
+
+
+def _typed_row(raw: dict[str, Any], csv: bool) -> ExportRow:
+    row = raw.copy()
+    if csv:
+        for key, value in raw.items():
+            if value == "" and key in EXPORT_NULLABLE:
+                row[key] = None
+            elif key in EXPORT_JSON:
+                row[key] = json.loads(value)
+    for model in _ROW_MODELS:
+        if all(key in row for key in EXPORT_REQUIRED[model.__name__]):
+            return model.from_dict(row)
+    raise ValueError("Unrecognized export row")
+
+
 @dataclass(frozen=True)
 class ExportPage:
     format: ExportFormat
@@ -29,6 +66,10 @@ class ExportPage:
     version: int
     settled_until: str
     next_cursor: str | None
+
+    def typed_rows(self) -> list[ExportRow]:
+        """Decode the current schema on demand, leaving raw cells untouched."""
+        return [_typed_row(row, self.format == "csv") for row in self.rows]
 
 
 def decode_export(

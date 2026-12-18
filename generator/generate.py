@@ -10,6 +10,8 @@ from tempfile import TemporaryDirectory
 from contract import parse
 from distributions import python_sdk, typescript_sdk
 from emitters import csharp, go, rust
+from exports import export_policy
+from schema import tool_records
 
 ROOT = Path(__file__).resolve().parents[1]
 SDK = ROOT / "sdks"
@@ -23,10 +25,16 @@ DISTRIBUTIONS = {"python": python_sdk, "typescript": typescript_sdk}
 def stage_outputs(stage: Path, native_only: bool) -> list[Path]:
     api = parse(json.loads(SPEC.read_text()))
     policy = json.loads((ROOT / "spec/behavior.json").read_text())
+    tools = tool_records(json.loads((ROOT / "spec/mcp.json").read_text()))
+    if set(tools) != set(policy["tools"]):
+        raise ValueError("MCP tool signatures and policy disagree")
+    columns = export_policy(api)
+    for key in ("export_json", "export_nullable"):
+        policy[key] = columns[key]
     outputs = []
     for language, render in NATIVE.items():
         files = []
-        for name, source in render(api, policy).items():
+        for name, source in render(api, policy, tools).items():
             path = stage / language / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(source)
@@ -35,6 +43,7 @@ def stage_outputs(stage: Path, native_only: bool) -> list[Path]:
             subprocess.run([*FORMATTERS[language], *files], check=True)
         outputs.extend(files)
     if not native_only:
+        policy.update(columns)
         for language, generate in DISTRIBUTIONS.items():
             project = stage / language
             fixtures = project / "tests/fixtures"

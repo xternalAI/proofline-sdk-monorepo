@@ -32,7 +32,7 @@ import {
   type ExportParameters,
 } from "./exports.js";
 
-export type { ExportPage, ExportParameters } from "./exports.js";
+export type { ExportPage, ExportParameters, ExportRow } from "./exports.js";
 
 import {
   type ListReviewsParameters,

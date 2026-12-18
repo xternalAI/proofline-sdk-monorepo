@@ -32,7 +32,7 @@ func (c *Client) WaitForReview(ctx context.Context, p GetReviewParams) (ReviewOu
 		if e != nil {
 			return out, e
 		}
-		if val(res.Data.Id) != p.ReviewId {
+		if res.Data.Id != p.ReviewId {
 			return out, invalid
 		}
 		out = SummarizeReview(&res.Data, reviewURL)
@@ -59,14 +59,14 @@ func (c *Client) EachReviewPage(ctx context.Context, p ListReviewsParams, visit 
 			return e
 		}
 		v := res.Data
-		next := val(v.NextCursor)
-		if v.Items == nil || v.Truncated == nil || *v.Truncated != (next != "") || *v.Truncated && seen[next] {
+		next := val(v.NextCursor.Get())
+		if v.Items == nil || v.Truncated != (next != "") || v.Truncated && seen[next] {
 			return invalid
 		}
 		if e = visit(v); e != nil {
 			return e
 		}
-		if !*v.Truncated {
+		if !v.Truncated {
 			return nil
 		}
 		seen[next] = true

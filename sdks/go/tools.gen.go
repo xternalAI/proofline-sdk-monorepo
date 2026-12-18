@@ -6,30 +6,69 @@ import (
 	"context"
 )
 
-func (c *Client) ListOrganizations(ctx context.Context, args map[string]any) (ToolResult, error) {
-	return c.CallTool(ctx, "list_organizations", args)
+type ListOrganizationsArgs struct {
 }
 
-func (c *Client) AskCodebase(ctx context.Context, args map[string]any) (ToolResult, error) {
-	return c.CallTool(ctx, "ask_codebase", args)
+type AskCodebaseArgs struct {
+	Repository     string  `json:"repository"`
+	Question       string  `json:"question"`
+	Commit         *string `json:"commit,omitzero"`
+	OrganizationId *string `json:"organization_id,omitzero"`
 }
 
-func (c *Client) GetArchitectureDocument(ctx context.Context, args map[string]any) (ToolResult, error) {
-	return c.CallTool(ctx, "get_architecture_document", args)
+type GetArchitectureDocumentArgs struct {
+	EnvironmentId  string  `json:"environment_id"`
+	OrganizationId *string `json:"organization_id,omitzero"`
 }
 
-func (c *Client) ListOpenFindings(ctx context.Context, args map[string]any) (ToolResult, error) {
-	return c.CallTool(ctx, "list_open_findings", args)
+type ListOpenFindingsArgs struct {
+	Repository        string  `json:"repository"`
+	PullRequestNumber int64   `json:"pull_request_number"`
+	OrganizationId    *string `json:"organization_id,omitzero"`
 }
 
-func (c *Client) GetFixContext(ctx context.Context, args map[string]any) (ToolResult, error) {
-	return c.CallTool(ctx, "get_fix_context", args)
+type GetFixContextArgs struct {
+	FindingId      string  `json:"finding_id"`
+	OrganizationId *string `json:"organization_id,omitzero"`
 }
 
-func (c *Client) RequestReverification(ctx context.Context, args map[string]any) (ToolResult, error) {
-	return c.CallTool(ctx, "request_reverification", args)
+type RequestReverificationArgs struct {
+	ReviewId       string   `json:"review_id"`
+	FindingIds     []string `json:"finding_ids"`
+	CommitSha      string   `json:"commit_sha"`
+	Note           *string  `json:"note,omitzero"`
+	OrganizationId *string  `json:"organization_id,omitzero"`
 }
 
-func (c *Client) GetReverification(ctx context.Context, args map[string]any) (ToolResult, error) {
-	return c.CallTool(ctx, "get_reverification", args)
+type GetReverificationArgs struct {
+	RequestId      string  `json:"request_id"`
+	OrganizationId *string `json:"organization_id,omitzero"`
+}
+
+func (c *Client) ListOrganizations(ctx context.Context, args ListOrganizationsArgs) (ToolResult, error) {
+	return c.callTool(ctx, "list_organizations", args)
+}
+
+func (c *Client) AskCodebase(ctx context.Context, args AskCodebaseArgs) (ToolResult, error) {
+	return c.callTool(ctx, "ask_codebase", args)
+}
+
+func (c *Client) GetArchitectureDocument(ctx context.Context, args GetArchitectureDocumentArgs) (ToolResult, error) {
+	return c.callTool(ctx, "get_architecture_document", args)
+}
+
+func (c *Client) ListOpenFindings(ctx context.Context, args ListOpenFindingsArgs) (ToolResult, error) {
+	return c.callTool(ctx, "list_open_findings", args)
+}
+
+func (c *Client) GetFixContext(ctx context.Context, args GetFixContextArgs) (ToolResult, error) {
+	return c.callTool(ctx, "get_fix_context", args)
+}
+
+func (c *Client) RequestReverification(ctx context.Context, args RequestReverificationArgs) (ToolResult, error) {
+	return c.callTool(ctx, "request_reverification", args)
+}
+
+func (c *Client) GetReverification(ctx context.Context, args GetReverificationArgs) (ToolResult, error) {
+	return c.callTool(ctx, "get_reverification", args)
 }

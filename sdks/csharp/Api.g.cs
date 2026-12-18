@@ -48,7 +48,7 @@ public sealed partial class Client
     }
 
     /// <summary>Request approval to disconnect a provider connection</summary>
-    public Task<Response<JsonElement>> DisconnectConnectionAsync(
+    public Task<Response<DisconnectReceipt>> DisconnectConnectionAsync(
         DisconnectConnectionParams p, CancellationToken ct = default)
     {
         var request = new Request("DELETE", "/v2/orgs/{org_id}/connections/{connection_id}");
@@ -56,7 +56,7 @@ public sealed partial class Client
         request.Add("path", "org_id", p.OrgId);
         request.Add("header", "Idempotency-Key", p.IdempotencyKey);
         request.Body = p.Body;
-        return SendAsync<JsonElement>(request, ct);
+        return SendAsync<DisconnectReceipt>(request, ct);
     }
 
     /// <summary>Export review metadata</summary>
@@ -106,13 +106,13 @@ public sealed partial class Client
     }
 
     /// <summary>Preview a coding-agent session</summary>
-    public Task<Response<JsonElement>> GetAgentSessionPromptAsync(
+    public Task<Response<AgentSessionPrompt>> GetAgentSessionPromptAsync(
         GetAgentSessionPromptParams p, CancellationToken ct = default)
     {
         var request = new Request("GET", "/api/v1/organizations/{org_id}/findings/{finding_id}/agent-session-prompt");
         request.Add("path", "finding_id", p.FindingId);
         request.Add("path", "org_id", p.OrgId);
-        return SendAsync<JsonElement>(request, ct);
+        return SendAsync<AgentSessionPrompt>(request, ct);
     }
 
     /// <summary>Get an assessment</summary>
@@ -216,13 +216,13 @@ public sealed partial class Client
     }
 
     /// <summary>Get a finding's fix prompt</summary>
-    public Task<Response<JsonElement>> GetFindingFixPromptAsync(
+    public Task<Response<FindingFixPrompt>> GetFindingFixPromptAsync(
         GetFindingFixPromptParams p, CancellationToken ct = default)
     {
         var request = new Request("GET", "/api/v1/organizations/{org_id}/findings/{finding_id}/fix-prompt");
         request.Add("path", "finding_id", p.FindingId);
         request.Add("path", "org_id", p.OrgId);
-        return SendAsync<JsonElement>(request, ct);
+        return SendAsync<FindingFixPrompt>(request, ct);
     }
 
     /// <summary>Read a learning’s REVIEW.md pull request status</summary>
@@ -365,13 +365,13 @@ public sealed partial class Client
     }
 
     /// <summary>Get review routing</summary>
-    public Task<Response<JsonElement>> GetReviewRoutingAsync(
+    public Task<Response<ReviewRoutingView>> GetReviewRoutingAsync(
         GetReviewRoutingParams p, CancellationToken ct = default)
     {
         var request = new Request("GET", "/api/v1/organizations/{org_id}/reviews/{review_id}/routing");
         request.Add("path", "org_id", p.OrgId);
         request.Add("path", "review_id", p.ReviewId);
-        return SendAsync<JsonElement>(request, ct);
+        return SendAsync<ReviewRoutingView>(request, ct);
     }
 
     /// <summary>Get a review's applied rules</summary>
@@ -1199,13 +1199,13 @@ public sealed partial class Client
     }
 
     /// <summary>Request verification of a cloud connection</summary>
-    public Task<Response<JsonElement>> VerifyConnectionAsync(
+    public Task<Response<ApprovedVerification>> VerifyConnectionAsync(
         VerifyConnectionParams p, CancellationToken ct = default)
     {
         var request = new Request("POST", "/v2/orgs/{org_id}/connections:verify");
         request.Add("header", "Idempotency-Key", p.IdempotencyKey);
         request.Add("path", "org_id", p.OrgId);
         request.Body = p.Body;
-        return SendAsync<JsonElement>(request, ct);
+        return SendAsync<ApprovedVerification>(request, ct);
     }
 }

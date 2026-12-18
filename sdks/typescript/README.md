@@ -220,3 +220,7 @@ Run `make pack` at the monorepo root. The CI workflow uploads build artifacts wi
 ## License
 
 Licensed under the Apache License, Version 2.0.
+
+### Typed exports
+
+Call `page.typedRows()` to decode CSV or NDJSON into `ExportRow[]`. Narrow a row with `"trigger_origin" in row` to read review fields. The original cells remain available in `page.rows`.

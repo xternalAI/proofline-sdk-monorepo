@@ -34,17 +34,17 @@ public sealed record DisconnectConnectionParams
     public required string ConnectionId { get; init; }
     public required string OrgId { get; init; }
     public required string IdempotencyKey { get; init; }
-    public required JsonElement Body { get; init; }
+    public required DisconnectConnectionRequest Body { get; init; }
 }
 
 public sealed record ExportReviewsParams
 {
-    public required string Dataset { get; init; }
+    public required Dataset Dataset { get; init; }
     public required string OrgId { get; init; }
     public string? Cursor { get; init; }
     public string? Format { get; init; }
     public required string From { get; init; }
-    public string? GroupBy { get; init; }
+    public FindingOutcomesGroupBy? GroupBy { get; init; }
     public required string To { get; init; }
 }
 
@@ -278,7 +278,7 @@ public sealed record ListCloudMonitoringIntakesParams
 
 public sealed record ListConfigurationOperationsParams
 {
-    public string? AgentAccess { get; init; }
+    public AgentAccess? AgentAccess { get; init; }
     public string? Area { get; init; }
     public string? Subject { get; init; }
     public required string OrgId { get; init; }
@@ -322,7 +322,7 @@ public sealed record ListLearningsParams
     public string? Cursor { get; init; }
     public long? Limit { get; init; }
     public string? RepositoryId { get; init; }
-    public string? Status { get; init; }
+    public LearningStatusFilter? Status { get; init; }
     public required string OrgId { get; init; }
 }
 
@@ -423,7 +423,7 @@ public sealed record ListPullRequestReviewsParams
 public sealed record ListRechecksParams
 {
     public required string Id { get; init; }
-    public required string Subject { get; init; }
+    public required RecheckSubject Subject { get; init; }
     public required string OrgId { get; init; }
 }
 
@@ -611,7 +611,7 @@ public sealed record ReplaceConfigParams
     public required string IdempotencyKey { get; init; }
     public required string IfMatch { get; init; }
     public required string OrgId { get; init; }
-    public required JsonElement Body { get; init; }
+    public required ConfigurationReplacement Body { get; init; }
 }
 
 public sealed record ReplaceRepoConfigParams
@@ -620,7 +620,7 @@ public sealed record ReplaceRepoConfigParams
     public required string IdempotencyKey { get; init; }
     public required string IfMatch { get; init; }
     public required string OrgId { get; init; }
-    public required JsonElement Body { get; init; }
+    public required ConfigurationReplacement Body { get; init; }
 }
 
 public sealed record RequestCommitReviewParams
@@ -691,7 +691,7 @@ public sealed record ResolveSourceRepositoryParams
     public string? FullName { get; init; }
     public string? Host { get; init; }
     public string? ObjectId { get; init; }
-    public string? Provider { get; init; }
+    public SourceProvider? Provider { get; init; }
     public string? RepositoryId { get; init; }
     public required string OrgId { get; init; }
 }
@@ -739,7 +739,7 @@ public sealed record UpdatePersonalOrganizationNotificationsParams
     public required string IfMatch { get; init; }
     public required string IdempotencyKey { get; init; }
     public required string OrgId { get; init; }
-    public required JsonElement Body { get; init; }
+    public required PersonalNotificationPatch Body { get; init; }
 }
 
 public sealed record UploadCoverageReportsParams
@@ -753,7 +753,7 @@ public sealed record ValidateNamedRepoConfigParams
 {
     public required string FullName { get; init; }
     public string? Host { get; init; }
-    public string? Provider { get; init; }
+    public SourceProvider? Provider { get; init; }
     public required string OrgId { get; init; }
     public required ValidateRepositoryConfiguration Body { get; init; }
 }
