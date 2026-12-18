@@ -51,7 +51,7 @@ impl Client {
     pub fn disconnect_connection(
         &self,
         params: DisconnectConnectionParams,
-    ) -> Result<Response<Value>, Error> {
+    ) -> Result<Response<DisconnectReceipt>, Error> {
         let mut request = Request::new("DELETE", "/v2/orgs/{org_id}/connections/{connection_id}");
         request.add("path", "connection_id", &params.connection_id)?;
         request.add("path", "org_id", &params.org_id)?;
@@ -66,7 +66,7 @@ impl Client {
         params: ExportReviewsParams,
     ) -> Result<Response<ExportPage>, Error> {
         let mut request = Request::new("GET", "/api/v1/organizations/{org_id}/exports/{dataset}");
-        request.add("path", "dataset", &params.dataset)?;
+        request.add("path", "dataset", &params.dataset.to_string())?;
         request.add("path", "org_id", &params.org_id)?;
         if let Some(value) = params.cursor {
             request.add("query", "cursor", &value)?;
@@ -76,7 +76,7 @@ impl Client {
         }
         request.add("query", "from", &params.from)?;
         if let Some(value) = params.group_by {
-            request.add("query", "group_by", &value)?;
+            request.add("query", "group_by", &value.to_string())?;
         }
         request.add("query", "to", &params.to)?;
         self.send(request)
@@ -127,7 +127,7 @@ impl Client {
     pub fn get_agent_session_prompt(
         &self,
         params: GetAgentSessionPromptParams,
-    ) -> Result<Response<Value>, Error> {
+    ) -> Result<Response<AgentSessionPrompt>, Error> {
         let mut request = Request::new(
             "GET",
             "/api/v1/organizations/{org_id}/findings/{finding_id}/agent-session-prompt",
@@ -262,7 +262,7 @@ impl Client {
     pub fn get_finding_fix_prompt(
         &self,
         params: GetFindingFixPromptParams,
-    ) -> Result<Response<Value>, Error> {
+    ) -> Result<Response<FindingFixPrompt>, Error> {
         let mut request = Request::new(
             "GET",
             "/api/v1/organizations/{org_id}/findings/{finding_id}/fix-prompt",
@@ -447,7 +447,7 @@ impl Client {
     pub fn get_review_routing(
         &self,
         params: GetReviewRoutingParams,
-    ) -> Result<Response<Value>, Error> {
+    ) -> Result<Response<ReviewRoutingView>, Error> {
         let mut request = Request::new(
             "GET",
             "/api/v1/organizations/{org_id}/reviews/{review_id}/routing",
@@ -574,7 +574,7 @@ impl Client {
     ) -> Result<Response<ConfigurationOperationList>, Error> {
         let mut request = Request::new("GET", "/v2/orgs/{org_id}/config/operations");
         if let Some(value) = params.agent_access {
-            request.add("query", "agent_access", &value)?;
+            request.add("query", "agent_access", &value.to_string())?;
         }
         if let Some(value) = params.area {
             request.add("query", "area", &value)?;
@@ -676,7 +676,7 @@ impl Client {
             request.add("query", "repository_id", &value)?;
         }
         if let Some(value) = params.status {
-            request.add("query", "status", &value)?;
+            request.add("query", "status", &value.to_string())?;
         }
         request.add("path", "org_id", &params.org_id)?;
         self.send(request)
@@ -920,7 +920,7 @@ impl Client {
     ) -> Result<Response<RecheckList>, Error> {
         let mut request = Request::new("GET", "/v2/orgs/{org_id}/rechecks");
         request.add("query", "id", &params.id)?;
-        request.add("query", "subject", &params.subject)?;
+        request.add("query", "subject", &params.subject.to_string())?;
         request.add("path", "org_id", &params.org_id)?;
         self.send(request)
     }
@@ -1460,7 +1460,7 @@ impl Client {
             request.add("query", "object_id", &value)?;
         }
         if let Some(value) = params.provider {
-            request.add("query", "provider", &value)?;
+            request.add("query", "provider", &value.to_string())?;
         }
         if let Some(value) = params.repository_id {
             request.add("query", "repository_id", &value)?;
@@ -1579,7 +1579,7 @@ impl Client {
             request.add("query", "host", &value)?;
         }
         if let Some(value) = params.provider {
-            request.add("query", "provider", &value)?;
+            request.add("query", "provider", &value.to_string())?;
         }
         request.add("path", "org_id", &params.org_id)?;
         request.body = Some(serde_json::to_value(&params.body)?);
@@ -1602,7 +1602,7 @@ impl Client {
     pub fn verify_connection(
         &self,
         params: VerifyConnectionParams,
-    ) -> Result<Response<Value>, Error> {
+    ) -> Result<Response<ApprovedVerification>, Error> {
         let mut request = Request::new("POST", "/v2/orgs/{org_id}/connections:verify");
         request.add("header", "Idempotency-Key", &params.idempotency_key)?;
         request.add("path", "org_id", &params.org_id)?;

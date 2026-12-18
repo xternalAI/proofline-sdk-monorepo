@@ -69,15 +69,22 @@ fn mock() -> Result<(), Error> {
     for format in ["csv", "ndjson"] {
         let p = c.export_reviews(ExportReviewsParams {
             org_id: org.into(),
-            dataset: "reviews".into(),
+            dataset: Dataset::Reviews,
             from: "2026-01-01T00:00:00Z".into(),
             to: "2026-01-02T00:00:00Z".into(),
             format: Some(format.into()),
             ..Default::default()
         })?;
         assert_eq!(p.data.rows[0]["value"], "a,b");
+        let typed = p.data.typed_rows().unwrap();
+        assert!(
+            matches!(&typed[0], ExportRow::ReviewsExportRow(row) if row.pull_request_number.as_ref() == Some(&7))
+        );
     }
-    assert_eq!(c.list_organizations(json!({}))?.content[0]["text"], "ok");
+    assert_eq!(
+        c.list_organizations(ListOrganizationsArgs {})?.content[0]["text"],
+        "ok"
+    );
     assert!(
         matches!(c.request_review(RequestReviewParams{org_id:org.into(),repo_id:repo.into(),number:7,body:None}),Err(Error::Api{status:503,detail,..}) if detail=="no [redacted]")
     );
@@ -90,7 +97,7 @@ fn mock() -> Result<(), Error> {
     ));
     let mut pages = c.export_pages(ExportReviewsParams {
         org_id: org.into(),
-        dataset: "reviews".into(),
+        dataset: Dataset::Reviews,
         from: "2026-01-01T00:00:00Z".into(),
         to: "2026-01-02T00:00:00Z".into(),
         ..Default::default()
@@ -102,10 +109,31 @@ fn mock() -> Result<(), Error> {
         idempotency_key: "test-key".into(),
         if_match: "\"r1\"".into(),
         body: ConfigurationPatch {
-            unset: Some(vec!["test".into()]),
+            unset: Nullable::Value(vec!["test".into()]),
             ..Default::default()
         },
     })?;
     assert_eq!(p.headers["etag"], "\"r2\"");
     Ok(())
+}
+
+#[test]
+fn wire_presence_and_variants() {
+    let mut choice = json!({"channel":"EMAIL","kind":"ANSWER_READY"});
+    assert!(serde_json::from_value::<NotificationChoiceChange>(choice.clone()).is_err());
+    for enabled in [Value::Null, json!(false)] {
+        choice["enabled"] = enabled;
+        let decoded: NotificationChoiceChange = serde_json::from_value(choice.clone()).unwrap();
+        assert_eq!(serde_json::to_value(decoded).unwrap(), choice);
+    }
+    for patch in [json!({}), json!({"unset":null}), json!({"unset":[]})] {
+        let decoded: ConfigurationPatch = serde_json::from_value(patch.clone()).unwrap();
+        assert_eq!(serde_json::to_value(decoded).unwrap(), patch);
+    }
+    let unknown: RunNowMode = serde_json::from_value(json!("FUTURE")).unwrap();
+    assert!(matches!(unknown, RunNowMode::Other(_)));
+    assert_eq!(serde_json::to_value(unknown).unwrap(), json!("FUTURE"));
+    let routing = json!({"status":"NOT_RECORDED"});
+    let decoded: ReviewRoutingView = serde_json::from_value(routing.clone()).unwrap();
+    assert_eq!(serde_json::to_value(decoded).unwrap(), routing);
 }

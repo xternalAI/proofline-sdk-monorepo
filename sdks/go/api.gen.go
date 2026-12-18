@@ -4,7 +4,6 @@ package proofline
 
 import (
 	"context"
-	"encoding/json"
 )
 
 // CreateAuditCadence sends POST /v2/orgs/{org_id}/audit-cadences.
@@ -40,13 +39,13 @@ func (c *Client) DescribeConfigurationOperation(ctx context.Context, params Desc
 }
 
 // DisconnectConnection sends DELETE /v2/orgs/{org_id}/connections/{connection_id}.
-func (c *Client) DisconnectConnection(ctx context.Context, params DisconnectConnectionParams) (*Response[json.RawMessage], error) {
+func (c *Client) DisconnectConnection(ctx context.Context, params DisconnectConnectionParams) (*Response[DisconnectReceipt], error) {
 	request := newRequest("DELETE", "/v2/orgs/{org_id}/connections/{connection_id}")
 	request.add("path", "connection_id", params.ConnectionId)
 	request.add("path", "org_id", params.OrgId)
 	request.add("header", "Idempotency-Key", params.IdempotencyKey)
 	request.body = params.Body
-	return send[json.RawMessage](ctx, c, request)
+	return send[DisconnectReceipt](ctx, c, request)
 }
 
 // ExportReviews sends GET /api/v1/organizations/{org_id}/exports/{dataset}.
@@ -88,11 +87,11 @@ func (c *Client) GetAgentSession(ctx context.Context, params GetAgentSessionPara
 }
 
 // GetAgentSessionPrompt sends GET /api/v1/organizations/{org_id}/findings/{finding_id}/agent-session-prompt.
-func (c *Client) GetAgentSessionPrompt(ctx context.Context, params GetAgentSessionPromptParams) (*Response[json.RawMessage], error) {
+func (c *Client) GetAgentSessionPrompt(ctx context.Context, params GetAgentSessionPromptParams) (*Response[AgentSessionPrompt], error) {
 	request := newRequest("GET", "/api/v1/organizations/{org_id}/findings/{finding_id}/agent-session-prompt")
 	request.add("path", "finding_id", params.FindingId)
 	request.add("path", "org_id", params.OrgId)
-	return send[json.RawMessage](ctx, c, request)
+	return send[AgentSessionPrompt](ctx, c, request)
 }
 
 // GetAssessment sends GET /api/v1/organizations/{org_id}/reviews/{review_id}/assessments/{assessment_id}.
@@ -176,11 +175,11 @@ func (c *Client) GetFinding(ctx context.Context, params GetFindingParams) (*Resp
 }
 
 // GetFindingFixPrompt sends GET /api/v1/organizations/{org_id}/findings/{finding_id}/fix-prompt.
-func (c *Client) GetFindingFixPrompt(ctx context.Context, params GetFindingFixPromptParams) (*Response[json.RawMessage], error) {
+func (c *Client) GetFindingFixPrompt(ctx context.Context, params GetFindingFixPromptParams) (*Response[FindingFixPrompt], error) {
 	request := newRequest("GET", "/api/v1/organizations/{org_id}/findings/{finding_id}/fix-prompt")
 	request.add("path", "finding_id", params.FindingId)
 	request.add("path", "org_id", params.OrgId)
-	return send[json.RawMessage](ctx, c, request)
+	return send[FindingFixPrompt](ctx, c, request)
 }
 
 // GetLearningReviewMdMove sends GET /v2/orgs/{org_id}/learnings/{learning_id}/moves/{move_id}.
@@ -295,11 +294,11 @@ func (c *Client) GetReviewGuidance(ctx context.Context, params GetReviewGuidance
 }
 
 // GetReviewRouting sends GET /api/v1/organizations/{org_id}/reviews/{review_id}/routing.
-func (c *Client) GetReviewRouting(ctx context.Context, params GetReviewRoutingParams) (*Response[json.RawMessage], error) {
+func (c *Client) GetReviewRouting(ctx context.Context, params GetReviewRoutingParams) (*Response[ReviewRoutingView], error) {
 	request := newRequest("GET", "/api/v1/organizations/{org_id}/reviews/{review_id}/routing")
 	request.add("path", "org_id", params.OrgId)
 	request.add("path", "review_id", params.ReviewId)
-	return send[json.RawMessage](ctx, c, request)
+	return send[ReviewRoutingView](ctx, c, request)
 }
 
 // GetReviewRulesApplied sends GET /api/v1/organizations/{org_id}/reviews/{review_id}/rules-applied.
@@ -983,10 +982,10 @@ func (c *Client) ValidateRepoConfig(ctx context.Context, params ValidateRepoConf
 }
 
 // VerifyConnection sends POST /v2/orgs/{org_id}/connections:verify.
-func (c *Client) VerifyConnection(ctx context.Context, params VerifyConnectionParams) (*Response[json.RawMessage], error) {
+func (c *Client) VerifyConnection(ctx context.Context, params VerifyConnectionParams) (*Response[ApprovedVerification], error) {
 	request := newRequest("POST", "/v2/orgs/{org_id}/connections:verify")
 	request.add("header", "Idempotency-Key", params.IdempotencyKey)
 	request.add("path", "org_id", params.OrgId)
 	request.body = params.Body
-	return send[json.RawMessage](ctx, c, request)
+	return send[ApprovedVerification](ctx, c, request)
 }

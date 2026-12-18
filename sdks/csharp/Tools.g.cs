@@ -3,26 +3,113 @@
 #nullable enable
 namespace Proofline;
 
+using System.Text.Json.Serialization;
+
+public sealed class ListOrganizationsArgs
+{
+
+}
+
+public sealed class AskCodebaseArgs
+{
+    [JsonPropertyName("repository")]
+    public required string Repository { get; init; }
+
+    [JsonPropertyName("question")]
+    public required string Question { get; init; }
+
+    [JsonPropertyName("commit")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Commit { get; init; }
+
+    [JsonPropertyName("organization_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OrganizationId { get; init; }
+}
+
+public sealed class GetArchitectureDocumentArgs
+{
+    [JsonPropertyName("environment_id")]
+    public required string EnvironmentId { get; init; }
+
+    [JsonPropertyName("organization_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OrganizationId { get; init; }
+}
+
+public sealed class ListOpenFindingsArgs
+{
+    [JsonPropertyName("repository")]
+    public required string Repository { get; init; }
+
+    [JsonPropertyName("pull_request_number")]
+    public required long PullRequestNumber { get; init; }
+
+    [JsonPropertyName("organization_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OrganizationId { get; init; }
+}
+
+public sealed class GetFixContextArgs
+{
+    [JsonPropertyName("finding_id")]
+    public required string FindingId { get; init; }
+
+    [JsonPropertyName("organization_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OrganizationId { get; init; }
+}
+
+public sealed class RequestReverificationArgs
+{
+    [JsonPropertyName("review_id")]
+    public required string ReviewId { get; init; }
+
+    [JsonPropertyName("finding_ids")]
+    public required string[] FindingIds { get; init; }
+
+    [JsonPropertyName("commit_sha")]
+    public required string CommitSha { get; init; }
+
+    [JsonPropertyName("note")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Note { get; init; }
+
+    [JsonPropertyName("organization_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OrganizationId { get; init; }
+}
+
+public sealed class GetReverificationArgs
+{
+    [JsonPropertyName("request_id")]
+    public required string RequestId { get; init; }
+
+    [JsonPropertyName("organization_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OrganizationId { get; init; }
+}
+
 public sealed partial class Client
 {
-    public Task<ToolResult> ListOrganizationsAsync(object args, CancellationToken ct = default) =>
+    public Task<ToolResult> ListOrganizationsAsync(ListOrganizationsArgs args, CancellationToken ct = default) =>
         CallToolAsync("list_organizations", args, ct);
 
-    public Task<ToolResult> AskCodebaseAsync(object args, CancellationToken ct = default) =>
+    public Task<ToolResult> AskCodebaseAsync(AskCodebaseArgs args, CancellationToken ct = default) =>
         CallToolAsync("ask_codebase", args, ct);
 
-    public Task<ToolResult> GetArchitectureDocumentAsync(object args, CancellationToken ct = default) =>
+    public Task<ToolResult> GetArchitectureDocumentAsync(GetArchitectureDocumentArgs args, CancellationToken ct = default) =>
         CallToolAsync("get_architecture_document", args, ct);
 
-    public Task<ToolResult> ListOpenFindingsAsync(object args, CancellationToken ct = default) =>
+    public Task<ToolResult> ListOpenFindingsAsync(ListOpenFindingsArgs args, CancellationToken ct = default) =>
         CallToolAsync("list_open_findings", args, ct);
 
-    public Task<ToolResult> GetFixContextAsync(object args, CancellationToken ct = default) =>
+    public Task<ToolResult> GetFixContextAsync(GetFixContextArgs args, CancellationToken ct = default) =>
         CallToolAsync("get_fix_context", args, ct);
 
-    public Task<ToolResult> RequestReverificationAsync(object args, CancellationToken ct = default) =>
+    public Task<ToolResult> RequestReverificationAsync(RequestReverificationArgs args, CancellationToken ct = default) =>
         CallToolAsync("request_reverification", args, ct);
 
-    public Task<ToolResult> GetReverificationAsync(object args, CancellationToken ct = default) =>
+    public Task<ToolResult> GetReverificationAsync(GetReverificationArgs args, CancellationToken ct = default) =>
         CallToolAsync("get_reverification", args, ct);
 }

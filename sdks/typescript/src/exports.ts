@@ -1,9 +1,49 @@
-import type { paths } from "./schema.js";
+import {
+  EXPORT_JSON,
+  EXPORT_KINDS,
+  EXPORT_NULLABLE,
+  EXPORT_REQUIRED,
+} from "./policy.js";
+import type { components, paths } from "./schema.js";
 import { ProoflineError } from "./transport.js";
 
 export type ExportParameters =
   paths["/api/v1/organizations/{org_id}/exports/{dataset}"]["get"]["parameters"];
+export type ExportRow = components["schemas"]["ExportRow"];
+
+function typedRow(raw: Record<string, unknown>, csv: boolean): ExportRow {
+  const row = { ...raw };
+  if (csv) {
+    for (const [key, value] of Object.entries(raw)) {
+      if (value === "" && EXPORT_NULLABLE.includes(key)) row[key] = null;
+      else if (EXPORT_JSON.includes(key) && typeof value === "string")
+        row[key] = JSON.parse(value);
+    }
+  }
+  if (
+    !Object.values(EXPORT_REQUIRED).some((keys) =>
+      keys.every((key) => Object.hasOwn(row, key)),
+    )
+  )
+    invalid();
+  for (const [key, kind] of Object.entries(EXPORT_KINDS)) {
+    if (!Object.hasOwn(row, key)) continue;
+    const value = row[key];
+    if (value === null && EXPORT_NULLABLE.includes(key)) continue;
+    if (
+      kind === "array"
+        ? !Array.isArray(value)
+        : kind === "integer"
+          ? !Number.isSafeInteger(value)
+          : value === null || Array.isArray(value) || typeof value !== kind
+    )
+      invalid();
+  }
+  return row as ExportRow;
+}
+
 export interface ExportPage {
+  typedRows(): ExportRow[];
   format: "csv" | "ndjson";
   text: string;
   rows: Record<string, unknown>[];
@@ -108,6 +148,7 @@ export function decodeExport(
     format,
     text,
     rows,
+    typedRows: () => rows.map((row) => typedRow(row, format === "csv")),
     version: version === "2" ? 2 : 1,
     settledUntil,
     nextCursor: headers.get("x-proofline-export-next-cursor"),

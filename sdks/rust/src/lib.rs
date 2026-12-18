@@ -9,7 +9,18 @@ use std::{
     time::{Duration, Instant, SystemTime},
 };
 
+#[macro_use]
+mod wire;
+pub use wire::Nullable;
+include!("enums.rs");
+include!("unions.rs");
 include!("models.rs");
+
+impl Default for Dataset {
+    fn default() -> Self {
+        Self::Reviews
+    }
+}
 include!("parameters.rs");
 include!("api.rs");
 include!("policy.rs");
@@ -53,10 +64,37 @@ pub struct Response<T> {
 pub struct ExportPage {
     pub text: String,
     pub rows: Vec<Value>,
+    csv: bool,
     pub version: String,
     pub settled_until: String,
     pub next_cursor: Option<String>,
 }
+impl ExportPage {
+    /// Decode typed rows while retaining the original cells.
+    pub fn typed_rows(&self) -> serde_json::Result<Vec<ExportRow>> {
+        self.rows
+            .iter()
+            .cloned()
+            .map(|mut row| {
+                if self.csv {
+                    if let Some(fields) = row.as_object_mut() {
+                        for (key, value) in fields {
+                            if let Some(cell) = value.as_str() {
+                                if cell.is_empty() && EXPORT_NULLABLE.contains(&key.as_str()) {
+                                    *value = Value::Null;
+                                } else if EXPORT_JSON.contains(&key.as_str()) {
+                                    *value = serde_json::from_str(cell)?;
+                                }
+                            }
+                        }
+                    }
+                }
+                serde_json::from_value(row)
+            })
+            .collect()
+    }
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ToolResult {
@@ -138,7 +176,7 @@ fn export(bytes: Vec<u8>, h: &HeaderMap, dataset: &str, accept: &str) -> Result<
         return Err(Error::Invalid);
     }
     Ok(
-        json!({"text":text,"rows":rows,"version":version,"settled_until":settled,"next_cursor":header(h,"x-proofline-export-next-cursor")}),
+        json!({"csv":accept=="text/csv","text":text,"rows":rows,"version":version,"settled_until":settled,"next_cursor":header(h,"x-proofline-export-next-cursor")}),
     )
 }
 
@@ -382,9 +420,8 @@ impl Client {
             left -= 1;
             Some(self.list_reviews(p.clone()).and_then(|res| {
                 let v = res.data;
-                let next = v.next_cursor.clone().filter(|s| !s.is_empty());
-                if v.items.is_none()
-                    || v.truncated != Some(next.is_some())
+                let next = v.next_cursor.as_ref().cloned().filter(|s| !s.is_empty());
+                if v.truncated != next.is_some()
                     || next.as_ref().is_some_and(|s| !seen.insert(s.clone()))
                 {
                     return Err(Error::Invalid);
@@ -422,7 +459,7 @@ impl Client {
                 Err(Error::Timeout) => break,
                 Err(e) => return Err(e),
             };
-            if v.id.as_ref() != Some(&p.review_id) {
+            if v.id != p.review_id {
                 return Err(Error::Invalid);
             }
             if let Some((status, gaps)) = summarize_review(&v) {

@@ -37,10 +37,10 @@ public sealed partial class Client
         for (int i = 0; i < Policy.MaxPages; i++)
         {
             var v = (await ListReviewsAsync(p, ct)).Data;
-            if (v.Items == null || v.Truncated != !string.IsNullOrEmpty(v.NextCursor) || v.Truncated == true && !seen.Add(v.NextCursor)) throw new InvalidDataException();
+            if (v.Items == null || v.Truncated != !string.IsNullOrEmpty(v.NextCursor.Value) || v.Truncated == true && !seen.Add(v.NextCursor.Value)) throw new InvalidDataException();
             yield return v;
             if (v.Truncated != true) yield break;
-            p = p with { Cursor = v.NextCursor };
+            p = p with { Cursor = v.NextCursor.Value };
         }
         throw new InvalidDataException("Review page limit exceeded");
     }

@@ -1,0 +1,33 @@
+{
+  "list_organizations": {},
+  "ask_codebase": {
+    "repository": "string",
+    "question": "string",
+    "commit": "string?",
+    "organization_id": "string?"
+  },
+  "get_architecture_document": {
+    "environment_id": "string",
+    "organization_id": "string?"
+  },
+  "list_open_findings": {
+    "repository": "string",
+    "pull_request_number": "integer",
+    "organization_id": "string?"
+  },
+  "get_fix_context": {
+    "finding_id": "string",
+    "organization_id": "string?"
+  },
+  "request_reverification": {
+    "review_id": "string",
+    "finding_ids": "string[]",
+    "commit_sha": "string",
+    "note": "string?",
+    "organization_id": "string?"
+  },
+  "get_reverification": {
+    "request_id": "string",
+    "organization_id": "string?"
+  }
+}

@@ -3,33 +3,9 @@
 import re
 from dataclasses import dataclass
 
+from schema import Field, Record, Schemas, TypeRef, Union, pascal
+
 HTTP_METHODS = {"get", "put", "post", "delete", "patch", "options", "head", "trace"}
-
-
-def pascal(name: str) -> str:
-    words = re.split("[^a-zA-Z0-9]+", name)
-    return "".join(word[0].upper() + word[1:] for word in words if word)
-
-
-@dataclass(frozen=True)
-class TypeRef:
-    name: str
-    item: "TypeRef | None" = None
-
-
-@dataclass(frozen=True)
-class Field:
-    name: str
-    type: TypeRef
-    optional: bool = True
-    location: str = "model"
-    wire_name: str = ""
-
-
-@dataclass(frozen=True)
-class Record:
-    name: str
-    fields: tuple[Field, ...]
 
 
 @dataclass(frozen=True)
@@ -51,49 +27,21 @@ class Contract:
     models: tuple[Record, ...]
     operations: tuple[Operation, ...]
 
-
-def resolve(schema: dict, schemas: dict) -> TypeRef:
-    """Keep unknown enum values as strings and mixed unions as lossless JSON."""
-    if "$ref" in schema:
-        ref = schema["$ref"]
-        name = ref.removeprefix("#/components/schemas/")
-        if name == ref or name not in schemas:
-            raise ValueError(f"Unresolved schema reference {ref}")
-        target = schemas[name]
-        if target.get("properties"):
-            return TypeRef(name)
-        if target.get("type") == "string" or (
-            target.get("oneOf") and all(v.get("type") == "string" for v in target["oneOf"])
-        ):
-            return TypeRef("string")
-        return TypeRef("json")
-
-    if len(schema.get("allOf", [])) == 1:
-        return resolve(schema["allOf"][0], schemas)
-    choices = [v for v in schema.get("anyOf", []) if v.get("type") != "null"]
-    if len(choices) == 1:
-        return resolve(choices[0], schemas)
-
-    kind = schema.get("type")
-    if isinstance(kind, list):
-        kinds = [v for v in kind if v != "null"]
-        kind = kinds[0] if len(kinds) == 1 else None
-    if kind == "array":
-        return TypeRef("array", resolve(schema.get("items", {}), schemas))
-    if kind in ("integer", "number", "boolean", "string"):
-        return TypeRef(kind)
-    return TypeRef("json")
+    enums: dict[str, tuple[str, ...]]
+    integer_enums: dict[str, tuple[int, ...]]
+    unions: tuple[Union, ...]
+    maps: dict[str, TypeRef]
 
 
-def json_type(content: dict, schemas: dict, operation: str) -> TypeRef:
+def json_type(content: dict, schemas: Schemas, operation: str) -> TypeRef:
     if set(content) != {"application/json"} or "$ref" not in content["application/json"].get(
         "schema", {}
     ):
         raise ValueError(f"{operation} requires a named JSON schema")
-    return resolve(content["application/json"]["schema"], schemas)
+    return schemas.resolve(content["application/json"]["schema"])
 
 
-def parameters(op: dict, path: str, schemas: dict) -> Record:
+def parameters(op: dict, path: str, schemas: Schemas) -> Record:
     fields = []
     used = set()
     wire_keys = set()
@@ -111,7 +59,7 @@ def parameters(op: dict, path: str, schemas: dict) -> Record:
                 raise ValueError(f"Invalid path parameter {name} on {path}")
             placeholders.remove(name)
         schema = param["schema"]
-        kind = resolve(schema, schemas)
+        kind = schemas.resolve(schema)
         if (
             location == "query"
             and schema.get("type") == "object"
@@ -119,7 +67,13 @@ def parameters(op: dict, path: str, schemas: dict) -> Record:
             and schema["additionalProperties"].get("type") == "string"
         ):
             kind = TypeRef("query_map")
-        if kind.name not in ("string", "integer", "boolean", "number", "query_map"):
+        if kind.name not in schemas.enums and kind.name not in (
+            "string",
+            "integer",
+            "boolean",
+            "number",
+            "query_map",
+        ):
             raise ValueError(f"Unsupported {location} parameter type on {path}: {name}")
 
         # The PR list has both a path repository and a repository filter.
@@ -147,17 +101,7 @@ def parameters(op: dict, path: str, schemas: dict) -> Record:
 
 
 def parse(document: dict) -> Contract:
-    schemas = document["components"]["schemas"]
-    models = []
-    for name, schema in sorted(schemas.items()):
-        if schema.get("properties"):
-            fields = tuple(
-                Field(key, resolve(value, schemas)) for key, value in schema["properties"].items()
-            )
-            if len({pascal(f.name) for f in fields}) != len(fields):
-                raise ValueError(f"Ambiguous field names in {name}")
-            models.append(Record(name, fields))
-
+    schemas = Schemas(document["components"]["schemas"])
     operations = []
     names = set()
     for path, methods in sorted(document["paths"].items()):
@@ -195,4 +139,11 @@ def parse(document: dict) -> Contract:
             )
     if not operations:
         raise ValueError("No API operations found")
-    return Contract(tuple(models), tuple(sorted(operations, key=lambda op: op.id)))
+    return Contract(
+        tuple(schemas.records.values()),
+        tuple(sorted(operations, key=lambda op: op.id)),
+        schemas.enums,
+        schemas.integer_enums,
+        tuple(schemas.unions.values()),
+        schemas.maps,
+    )

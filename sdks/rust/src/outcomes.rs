@@ -27,10 +27,6 @@ pub struct CheckGap {
     pub detail: Option<String>,
 }
 
-fn text(value: &Option<String>) -> &str {
-    value.as_deref().unwrap_or("")
-}
-
 fn missing(reason: &str) -> AssessmentGap {
     AssessmentGap {
         status: "UNKNOWN".into(),
@@ -39,24 +35,23 @@ fn missing(reason: &str) -> AssessmentGap {
     }
 }
 
-fn matches_commit(expected: &Option<String>, actual: &Option<String>) -> bool {
-    !text(actual).is_empty()
+fn matches_commit(expected: &Nullable<String>, actual: &str) -> bool {
+    !actual.is_empty()
         && expected
             .as_ref()
-            .is_none_or(|v| v.eq_ignore_ascii_case(text(actual)))
+            .is_none_or(|v| v.eq_ignore_ascii_case(actual))
 }
 
 fn usable_code(review: &CustomerReviewDetail) -> Option<&CustomerCodeAssessment> {
     let code = review.code_assessment.as_ref()?;
-    if text(&code.id).is_empty()
-        || !CODE_STATES.contains(&text(&code.status))
+    if code.id.is_empty()
+        || !CODE_STATES.contains(&code.status.as_str())
         || !matches_commit(&review.head_commit_sha, &code.head_commit_sha)
         || !matches_commit(&review.base_commit_sha, &code.base_commit_sha)
         || code
             .findings
-            .as_ref()?
             .iter()
-            .any(|f| text(&f.risk_domain) == WITHHELD_MARKER)
+            .any(|f| f.risk_domain == WITHHELD_MARKER)
     {
         return None;
     }
@@ -67,58 +62,64 @@ fn code_gap(review: &CustomerReviewDetail) -> Option<AssessmentGap> {
     let Some(code) = usable_code(review) else {
         return Some(missing("CODE_ASSESSMENT_UNAVAILABLE"));
     };
-    let mut reasons = code.reason_codes.clone().unwrap_or_default();
-    if !text(&code.incompleteness_kind).is_empty() {
-        reasons.push(text(&code.incompleteness_kind).into())
+    let mut reasons = code.reason_codes.as_ref().cloned().unwrap_or_default();
+    if !code
+        .incompleteness_kind
+        .as_ref()
+        .map_or("", String::as_str)
+        .is_empty()
+    {
+        reasons.push(
+            code.incompleteness_kind
+                .as_ref()
+                .map_or("", String::as_str)
+                .into(),
+        )
     }
     if reasons.is_empty() {
-        if text(&code.status) == "COMPLETED" {
+        if code.status.as_str() == "COMPLETED" {
             return None;
         }
         reasons.push("CODE_ASSESSMENT_STATE_UNAVAILABLE".into());
     }
     Some(AssessmentGap {
-        assessment_id: code.id.clone(),
-        status: text(&code.status).into(),
+        assessment_id: Some(code.id.clone()),
+        status: code.status.as_str().into(),
         reason_codes: reasons,
-        incompleteness_kind: code.incompleteness_kind.clone(),
+        incompleteness_kind: code.incompleteness_kind.as_ref().cloned(),
         ..Default::default()
     })
 }
 
 fn environment_gap(a: &CustomerAssessment) -> Option<AssessmentGap> {
-    let mut reasons = a.reason_codes.clone().unwrap_or_default();
+    let mut reasons = a.reason_codes.as_ref().cloned().unwrap_or_default();
     for reason in [&a.incompleteness_kind, &a.release_evidence_gap] {
-        if !text(reason).is_empty() {
-            reasons.push(text(reason).into())
+        if !reason.as_ref().map_or("", String::as_str).is_empty() {
+            reasons.push(reason.as_ref().map_or("", String::as_str).into())
         }
     }
-    let checks = a.checks.as_ref();
-    let families = checks.and_then(|c| c.families.as_deref());
-    let unresolved: Vec<_> = families
-        .unwrap_or_default()
+    let checks = &a.checks;
+    let unresolved: Vec<_> = checks
+        .families
         .iter()
         .filter(|f| {
-            !COMPLETE_CHECKS.contains(&text(&f.outcome))
-                || !COMPLETE_LIFECYCLES.contains(&text(&f.lifecycle))
+            !COMPLETE_CHECKS.contains(&f.outcome.as_str())
+                || !COMPLETE_LIFECYCLES.contains(&f.lifecycle.as_str())
         })
         .map(|f| CheckGap {
-            name: f.name.clone(),
-            outcome: f.outcome.clone(),
-            lifecycle: f.lifecycle.clone(),
-            unresolved_reason: f.unresolved_reason.clone(),
-            detail: f.detail.clone(),
+            name: Some(f.name.clone()),
+            outcome: Some(f.outcome.clone()),
+            lifecycle: Some(f.lifecycle.to_string()),
+            unresolved_reason: f.unresolved_reason.as_ref().map(ToString::to_string),
+            detail: f.detail.as_ref().cloned(),
         })
         .collect();
-    if checks.and_then(|c| c.receipt_recorded) != Some(true) {
+    if !checks.receipt_recorded {
         reasons.push("CHECK_RECEIPT_ABSENT".into())
-    } else if families.is_none()
-        || !unresolved.is_empty()
-        || !checks.is_some_and(|c| COMPLETE_CHECKS.contains(&text(&c.status)))
-    {
+    } else if !unresolved.is_empty() || !COMPLETE_CHECKS.contains(&checks.status.as_str()) {
         reasons.push("CHECKS_UNRESOLVED".into())
     }
-    let status = text(&a.status);
+    let status = a.status.as_str();
     if reasons.is_empty() {
         if status == "COMPLETED" {
             return None;
@@ -131,22 +132,22 @@ fn environment_gap(a: &CustomerAssessment) -> Option<AssessmentGap> {
         reasons.push(fallback.into());
     }
     Some(AssessmentGap {
-        assessment_id: a.id.clone(),
+        assessment_id: Some(a.id.clone()),
         status: status.into(),
         reason_codes: reasons,
-        incompleteness_kind: a.incompleteness_kind.clone(),
-        release_evidence_gap: a.release_evidence_gap.clone(),
+        incompleteness_kind: a.incompleteness_kind.as_ref().cloned(),
+        release_evidence_gap: a.release_evidence_gap.as_ref().cloned(),
         checks: unresolved,
     })
 }
 
 pub(super) fn assessment_gaps(review: &CustomerReviewDetail) -> Vec<AssessmentGap> {
-    let items = review.assessments.as_deref().unwrap_or_default();
-    if review.assessments.is_some() && items.is_empty() && review.assessment_count == Some(0) {
+    let items = &review.assessments;
+    if items.is_empty() && review.assessment_count == 0 {
         return code_gap(review).into_iter().collect();
     }
     let mut gaps: Vec<_> = items.iter().filter_map(environment_gap).collect();
-    if review.assessments.is_none() || review.assessment_count != Some(items.len() as i64) {
+    if review.assessment_count != items.len() as i64 {
         gaps.push(missing("ASSESSMENT_HISTORY_UNAVAILABLE"))
     }
     gaps
@@ -155,18 +156,18 @@ pub(super) fn assessment_gaps(review: &CustomerReviewDetail) -> Vec<AssessmentGa
 fn add_review_causes(review: &CustomerReviewDetail, gaps: &mut Vec<AssessmentGap>) {
     let mut seen = HashSet::new();
     for gap in gaps.iter() {
-        seen.extend(gap.reason_codes.iter());
+        seen.extend(gap.reason_codes.iter().map(String::as_str));
         seen.extend(
             gap.checks
                 .iter()
-                .filter_map(|c| c.unresolved_reason.as_ref()),
+                .filter_map(|c| c.unresolved_reason.as_deref()),
         );
     }
     let mut reasons = vec![];
-    if text(&review.status) == "INCOMPLETE" {
+    if review.status.as_str() == "INCOMPLETE" {
         for code in review.incomplete_causes.iter().flatten() {
-            if !code.is_empty() && seen.insert(code) {
-                reasons.push(code.clone())
+            if !code.as_str().is_empty() && seen.insert(code.as_str()) {
+                reasons.push(code.to_string())
             }
         }
     }
@@ -175,7 +176,7 @@ fn add_review_causes(review: &CustomerReviewDetail, gaps: &mut Vec<AssessmentGap
     }
     if !reasons.is_empty() {
         gaps.push(AssessmentGap {
-            status: text(&review.status).into(),
+            status: review.status.as_str().into(),
             reason_codes: reasons,
             ..Default::default()
         })
@@ -186,7 +187,7 @@ fn add_review_causes(review: &CustomerReviewDetail, gaps: &mut Vec<AssessmentGap
 pub fn summarize_review(
     review: &CustomerReviewDetail,
 ) -> Option<(&'static str, Vec<AssessmentGap>)> {
-    let state = text(&review.status);
+    let state = review.status.as_str();
     if PENDING.contains(&state) {
         return None;
     }

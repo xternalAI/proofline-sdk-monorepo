@@ -177,7 +177,21 @@ Gaps also carry the assessment status, incompleteness kind, missing release evid
 
 All five clients cover the same REST operations. TypeScript waits up to 20 minutes by default. Python, Go, C# and Rust default to five minutes. Python also supports checking the review against a specific head commit.
 
-Go, C# and Rust expose HTTP status, headers and data on REST responses. They use optional model fields, open string enums and native JSON values for complex unions. Some request fields cannot distinguish an explicit JSON null from an omitted value.
+Go, C# and Rust expose HTTP status, headers and data on REST responses. Their generated models distinguish required fields, optional fields and explicit nulls. Named enums preserve unfamiliar server values. Use the [type coverage report](TYPE_COVERAGE.md) to see which fields accept arbitrary JSON.
+
+## Migrating to typed models
+
+Go, C# and Rust callers should update struct or object initializers, replace raw union payloads with generated variants and pass the new argument types to named MCP helpers. For example, the following calls list organizations.
+
+| Language | Named MCP call | Explicitly clear a notification choice |
+| --- | --- | --- |
+| Go | `client.ListOrganizations(ctx, proofline.ListOrganizationsArgs{})` | `Enabled: proofline.Null[bool]()` |
+| C# | `await client.ListOrganizationsAsync(new())` | `Enabled = null` |
+| Rust | `client.list_organizations(ListOrganizationsArgs {})?` | `enabled: None` |
+
+The notification API requires the `enabled` key. Send false to opt out or null to restore the default. Go permits omitted struct fields at compile time. Its JSON encoder rejects an unset required nullable value, but an omitted ordinary scalar still has its Go zero value.
+
+Export pages retain the original text and raw rows. Use `page.typedRows()` in TypeScript, `page.typed_rows()` in Python and Rust, or `page.TypedRows()` in Go and C# for the five export row variants. These readers convert numeric and JSON-valued CSV columns on demand. An empty nullable CSV cell is interpreted as null. Use the raw rows when that distinction matters.
 
 ## Contributing
 

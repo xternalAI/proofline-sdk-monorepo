@@ -6,5228 +6,6648 @@ namespace Proofline;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
+public sealed class ConfigurationReplacement : Dictionary<string, JsonElement> { }
+
 public sealed class ActiveSecurityPolicy
 {
     [JsonPropertyName("active")]
-    public ActiveSecurityPolicyRevision? Active { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ActiveSecurityPolicyRevision>))]
+    public Optional<ActiveSecurityPolicyRevision?> Active { get; init; }
 }
 
 public sealed class ActiveSecurityPolicyRevision
 {
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("criteria")]
-    public JsonElement? Criteria { get; init; }
+    public required JsonElement Criteria { get; init; }
 
     [JsonPropertyName("criteria_version")]
-    public string? CriteriaVersion { get; init; }
+    public required string CriteriaVersion { get; init; }
 
     [JsonPropertyName("digest")]
-    public string? Digest { get; init; }
+    public required string Digest { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    public required long Revision { get; init; }
 
     [JsonPropertyName("untrusted_reason")]
-    public string? UntrustedReason { get; init; }
+    public required string UntrustedReason { get; init; }
 }
 
 public sealed class ActorView
 {
     [JsonPropertyName("github_user_id")]
-    public long? GithubUserId { get; init; }
+    public required long GithubUserId { get; init; }
 
     [JsonPropertyName("login")]
-    public string? Login { get; init; }
+    public required string Login { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Name { get; init; }
 
     [JsonPropertyName("profile_url")]
-    public string? ProfileUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ProfileUrl { get; init; }
 }
 
 public sealed class AgentAccountCandidate
 {
     [JsonPropertyName("github_user_id")]
-    public long? GithubUserId { get; init; }
+    public required long GithubUserId { get; init; }
 
     [JsonPropertyName("login")]
-    public string? Login { get; init; }
+    public required string Login { get; init; }
 }
 
 public sealed class AgentCatalogEntry
 {
     [JsonPropertyName("evidence")]
-    public string? Evidence { get; init; }
+    public required string Evidence { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required AgentIdentityKind Kind { get; init; }
 
     [JsonPropertyName("label")]
-    public string? Label { get; init; }
+    public required string Label { get; init; }
 
     [JsonPropertyName("value")]
-    public string? Value { get; init; }
+    public required string Value { get; init; }
 }
 
 public sealed class AgentIdentities
 {
     [JsonPropertyName("candidates")]
-    public AgentAccountCandidate[]? Candidates { get; init; }
+    public required AgentAccountCandidate[] Candidates { get; init; }
 
     [JsonPropertyName("catalog")]
-    public AgentCatalogEntry[]? Catalog { get; init; }
+    public required AgentCatalogEntry[] Catalog { get; init; }
 
     [JsonPropertyName("catalog_digest")]
-    public string? CatalogDigest { get; init; }
+    public required string CatalogDigest { get; init; }
 
     [JsonPropertyName("catalog_version")]
-    public string? CatalogVersion { get; init; }
+    public required string CatalogVersion { get; init; }
 
     [JsonPropertyName("declared")]
-    public AgentIdentity[]? Declared { get; init; }
+    public required AgentIdentity[] Declared { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    public required long Revision { get; init; }
 }
 
 public sealed class AgentIdentity
 {
     [JsonPropertyName("active")]
-    public bool? Active { get; init; }
+    public required bool Active { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required AgentIdentityKind Kind { get; init; }
 
     [JsonPropertyName("label")]
-    public string? Label { get; init; }
+    public required string Label { get; init; }
 
     [JsonPropertyName("login")]
-    public string? Login { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Login { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    public required long Revision { get; init; }
 
     [JsonPropertyName("value")]
-    public string? Value { get; init; }
+    public required string Value { get; init; }
 }
 
 public sealed class AgentSession
 {
     [JsonPropertyName("attempt")]
-    public long? Attempt { get; init; }
+    public required long Attempt { get; init; }
 
     [JsonPropertyName("cause")]
-    public string? Cause { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Cause { get; init; }
 
     [JsonPropertyName("connection_id")]
-    public string? ConnectionId { get; init; }
+    public required string ConnectionId { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("done")]
-    public bool? Done { get; init; }
+    public required bool Done { get; init; }
 
     [JsonPropertyName("finding_id")]
-    public string? FindingId { get; init; }
+    public required string FindingId { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("observed_head_sha")]
-    public string? ObservedHeadSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ObservedHeadSha { get; init; }
 
     [JsonPropertyName("pull_request_url")]
-    public string? PullRequestUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestUrl { get; init; }
 
     [JsonPropertyName("requested_by_user_id")]
-    public string? RequestedByUserId { get; init; }
+    public required string RequestedByUserId { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 
     [JsonPropertyName("target")]
-    public AgentSessionTarget? Target { get; init; }
+    public required AgentSessionTarget Target { get; init; }
 
     [JsonPropertyName("untrusted_vendor_summary")]
-    public string? UntrustedVendorSummary { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> UntrustedVendorSummary { get; init; }
 
     [JsonPropertyName("updated_at")]
-    public string? UpdatedAt { get; init; }
+    public required string UpdatedAt { get; init; }
 
     [JsonPropertyName("vendor")]
-    public string? Vendor { get; init; }
+    public required AgentVendor Vendor { get; init; }
 
     [JsonPropertyName("vendor_status")]
-    public string? VendorStatus { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> VendorStatus { get; init; }
 
     [JsonPropertyName("vendor_url")]
-    public string? VendorUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> VendorUrl { get; init; }
 }
 
 public sealed class AgentSessionConnection
 {
     [JsonPropertyName("billing_account")]
-    public string? BillingAccount { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> BillingAccount { get; init; }
 
     [JsonPropertyName("credential_generation")]
-    public string? CredentialGeneration { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CredentialGeneration { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("vendor")]
-    public string? Vendor { get; init; }
+    public required AgentVendor Vendor { get; init; }
+}
+
+public sealed class AgentSessionPromptAvailable
+{
+    [JsonPropertyName("connections")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AgentSessionConnection[]? Connections { get; init; }
+
+    [JsonPropertyName("prompt_digest")]
+    public required string PromptDigest { get; init; }
+
+    [JsonPropertyName("target")]
+    public required AgentSessionTarget Target { get; init; }
+
+    [JsonPropertyName("untrusted_text")]
+    public required string UntrustedText { get; init; }
+
+    [JsonPropertyName("withheld_values")]
+    public required long WithheldValues { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get => "AVAILABLE"; init { if (value != "AVAILABLE") throw new JsonException(); } }
+}
+
+public sealed class AgentSessionPromptUnavailable
+{
+    [JsonPropertyName("reason")]
+    public required string Reason { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get => "UNAVAILABLE"; init { if (value != "UNAVAILABLE") throw new JsonException(); } }
 }
 
 public sealed class AgentSessionTarget
 {
     [JsonPropertyName("github_repository_id")]
-    public long? GithubRepositoryId { get; init; }
+    public required long GithubRepositoryId { get; init; }
 
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    public required string HeadSha { get; init; }
 
     [JsonPropertyName("pull_request_number")]
-    public long? PullRequestNumber { get; init; }
+    public required long PullRequestNumber { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    public required string RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class AgentVendorConnection
 {
     [JsonPropertyName("billing_account")]
-    public string? BillingAccount { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> BillingAccount { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("devin_organization_id")]
-    public string? DevinOrganizationId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DevinOrganizationId { get; init; }
 
     [JsonPropertyName("github_repository_ids")]
-    public long[]? GithubRepositoryIds { get; init; }
+    public required long[] GithubRepositoryIds { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 
     [JsonPropertyName("vendor")]
-    public string? Vendor { get; init; }
+    public required AgentVendor Vendor { get; init; }
 }
 
 public sealed class AgentVendorConnectionPage
 {
     [JsonPropertyName("items")]
-    public AgentVendorConnection[]? Items { get; init; }
+    public required AgentVendorConnection[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class ApprovalRequiredProblem
 {
     [JsonPropertyName("approval_categories")]
-    public string[]? ApprovalCategories { get; init; }
+    public required string[] ApprovalCategories { get; init; }
 
     [JsonPropertyName("approval_id")]
-    public string? ApprovalId { get; init; }
+    public required string ApprovalId { get; init; }
 
     [JsonPropertyName("approval_url")]
-    public string? ApprovalUrl { get; init; }
+    public required string ApprovalUrl { get; init; }
 
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
-
-    [JsonPropertyName("status")]
-    public long? Status { get; init; }
+    public required string Detail { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
+
+    [JsonPropertyName("status")]
+    public int Status { get => 409; init { if (value != 409) throw new JsonException(); } }
 
     [JsonPropertyName("type")]
-    public string? Type { get; init; }
+    public string Type { get => "urn:proofline:api:v2:approval_required"; init { if (value != "urn:proofline:api:v2:approval_required") throw new JsonException(); } }
+}
+
+public sealed class ApprovedVerificationAws
+{
+    [JsonPropertyName("connection_id")]
+    public required string ConnectionId { get; init; }
+
+    [JsonPropertyName("verification_generation")]
+    public required long VerificationGeneration { get; init; }
+
+    [JsonPropertyName("verification_watch")]
+    public required Watch VerificationWatch { get; init; }
+
+    [JsonPropertyName("provider")]
+    public string Provider { get => "AWS"; init { if (value != "AWS") throw new JsonException(); } }
+}
+
+public sealed class ApprovedVerificationGcp
+{
+    [JsonPropertyName("report")]
+    public required VerifyReport Report { get; init; }
+
+    [JsonPropertyName("provider")]
+    public string Provider { get => "GCP"; init { if (value != "GCP") throw new JsonException(); } }
+}
+
+public sealed class ApprovedVerificationAzure
+{
+    [JsonPropertyName("report")]
+    public required AzureVerifyReport Report { get; init; }
+
+    [JsonPropertyName("provider")]
+    public string Provider { get => "AZURE"; init { if (value != "AZURE") throw new JsonException(); } }
 }
 
 public sealed class AssessmentProjection
 {
     [JsonPropertyName("assessment_id")]
-    public string? AssessmentId { get; init; }
+    public required string AssessmentId { get; init; }
 
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    public required string EnvironmentId { get; init; }
 
     [JsonPropertyName("pass_output_recorded")]
-    public bool? PassOutputRecorded { get; init; }
+    public required bool PassOutputRecorded { get; init; }
 
     [JsonPropertyName("pass_output_sha256")]
-    public string? PassOutputSha256 { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PassOutputSha256 { get; init; }
 
     [JsonPropertyName("passes")]
-    public PassProjection[]? Passes { get; init; }
+    public required PassProjection[] Passes { get; init; }
 
     [JsonPropertyName("reach")]
-    public string? Reach { get; init; }
+    public required string Reach { get; init; }
 }
 
 public sealed class AuditCadenceConfig
 {
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<bool?>))]
+    public Optional<bool?> Enabled { get; init; }
 
     [JsonPropertyName("interval_minutes")]
-    public long? IntervalMinutes { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<AuditCadenceConfigIntervalMinutes?>))]
+    public Optional<AuditCadenceConfigIntervalMinutes?> IntervalMinutes { get; init; }
 
     [JsonPropertyName("monthly_budget_credits")]
-    public long? MonthlyBudgetCredits { get; init; }
+    public required long MonthlyBudgetCredits { get; init; }
 
     [JsonPropertyName("refresh_budget_credits")]
-    public long? RefreshBudgetCredits { get; init; }
+    public required long RefreshBudgetCredits { get; init; }
 }
 
 public sealed class AuditCadenceCreate
 {
     [JsonPropertyName("baseline_review_id")]
-    public string? BaselineReviewId { get; init; }
+    public required string BaselineReviewId { get; init; }
 
     [JsonPropertyName("branch")]
-    public string? Branch { get; init; }
+    public required string Branch { get; init; }
 
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<bool?>))]
+    public Optional<bool?> Enabled { get; init; }
 
     [JsonPropertyName("interval_minutes")]
-    public long? IntervalMinutes { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<AuditCadenceCreateIntervalMinutes?>))]
+    public Optional<AuditCadenceCreateIntervalMinutes?> IntervalMinutes { get; init; }
 
     [JsonPropertyName("monthly_budget_credits")]
-    public long? MonthlyBudgetCredits { get; init; }
+    public required long MonthlyBudgetCredits { get; init; }
 
     [JsonPropertyName("refresh_budget_credits")]
-    public long? RefreshBudgetCredits { get; init; }
+    public required long RefreshBudgetCredits { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class AuditCadenceDeleted
 {
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 }
 
 public sealed class AuditCadenceFiringView
 {
     [JsonPropertyName("areas")]
-    public long? Areas { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> Areas { get; init; }
 
     [JsonPropertyName("audit_status")]
-    public string? AuditStatus { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<AuditStatus?>))]
+    public Optional<AuditStatus?> AuditStatus { get; init; }
 
     [JsonPropertyName("audited_review_id")]
-    public string? AuditedReviewId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AuditedReviewId { get; init; }
 
     [JsonPropertyName("budget_credits")]
-    public long? BudgetCredits { get; init; }
+    public required long BudgetCredits { get; init; }
 
     [JsonPropertyName("complete_areas")]
-    public long? CompleteAreas { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> CompleteAreas { get; init; }
 
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Detail { get; init; }
 
     [JsonPropertyName("ended_at")]
-    public string? EndedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> EndedAt { get; init; }
 
     [JsonPropertyName("fired_at")]
-    public string? FiredAt { get; init; }
+    public required string FiredAt { get; init; }
 
     [JsonPropertyName("head_pushed_at")]
-    public string? HeadPushedAt { get; init; }
+    public required string HeadPushedAt { get; init; }
 
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    public required string HeadSha { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required AuditCadenceOutcome Outcome { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<AuditCadenceRefusal?>))]
+    public Optional<AuditCadenceRefusal?> Reason { get; init; }
 
     [JsonPropertyName("refreshes_review_id")]
-    public string? RefreshesReviewId { get; init; }
+    public required string RefreshesReviewId { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ReviewId { get; init; }
 }
 
 public sealed class AuditCadenceMutationView
 {
     [JsonPropertyName("authorized_by_login")]
-    public string? AuthorizedByLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AuthorizedByLogin { get; init; }
 
     [JsonPropertyName("baseline_review_id")]
-    public string? BaselineReviewId { get; init; }
+    public required string BaselineReviewId { get; init; }
 
     [JsonPropertyName("branch")]
-    public string? Branch { get; init; }
+    public required string Branch { get; init; }
 
     [JsonPropertyName("cadence")]
-    public string? Cadence { get; init; }
+    public required AuditCadenceKind Cadence { get; init; }
 
     [JsonPropertyName("config_digest")]
-    public string? ConfigDigest { get; init; }
+    public required string ConfigDigest { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("created_by_login")]
-    public string? CreatedByLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CreatedByLogin { get; init; }
 
     [JsonPropertyName("created_by_platform_tier")]
-    public string? CreatedByPlatformTier { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CreatedByPlatformTier { get; init; }
 
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    public required bool Enabled { get; init; }
 
     [JsonPropertyName("firings")]
-    public AuditCadenceFiringView[]? Firings { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<AuditCadenceFiringView[]>))]
+    public Optional<AuditCadenceFiringView[]?> Firings { get; init; }
 
     [JsonPropertyName("head_pushed_at")]
-    public string? HeadPushedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadPushedAt { get; init; }
 
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadSha { get; init; }
 
     [JsonPropertyName("history_access")]
-    public string? HistoryAccess { get; init; }
+    public required AuditCadenceHistoryAccess HistoryAccess { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("interval_minutes")]
-    public long? IntervalMinutes { get; init; }
+    public required long IntervalMinutes { get; init; }
 
     [JsonPropertyName("month_budget_credits")]
-    public long? MonthBudgetCredits { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> MonthBudgetCredits { get; init; }
 
     [JsonPropertyName("monthly_budget_credits")]
-    public long? MonthlyBudgetCredits { get; init; }
+    public required long MonthlyBudgetCredits { get; init; }
 
     [JsonPropertyName("refresh_budget_credits")]
-    public long? RefreshBudgetCredits { get; init; }
+    public required long RefreshBudgetCredits { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    public required string RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 
     [JsonPropertyName("updated_at")]
-    public string? UpdatedAt { get; init; }
+    public required string UpdatedAt { get; init; }
 }
 
 public sealed class AuthorChoice
 {
     [JsonPropertyName("developer")]
-    public DeveloperIdentity? Developer { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<DeveloperIdentity>))]
+    public Optional<DeveloperIdentity?> Developer { get; init; }
 
     [JsonPropertyName("id")]
-    public long? Id { get; init; }
+    public required long Id { get; init; }
 
     [JsonPropertyName("login")]
-    public string? Login { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Login { get; init; }
 }
 
 public sealed class AutomaticFixRule
 {
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    public required bool Enabled { get; init; }
 
     [JsonPropertyName("granted_at")]
-    public string? GrantedAt { get; init; }
+    public required string GrantedAt { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("scope")]
-    public FixRuleScope? Scope { get; init; }
+    public required FixRuleScope Scope { get; init; }
 }
 
 public sealed class AutomaticFixRulePage
 {
     [JsonPropertyName("items")]
-    public AutomaticFixRule[]? Items { get; init; }
+    public required AutomaticFixRule[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class AwsConnectionRename
 {
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public required string? DisplayName { get; init; }
 }
 
 public sealed class AwsConnectionRenameReceipt
 {
     [JsonPropertyName("connection_id")]
-    public string? ConnectionId { get; init; }
+    public required string ConnectionId { get; init; }
 
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public required string? DisplayName { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 }
 
 public sealed class AzureMonitorIntake
 {
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("latest_refusal")]
-    public AzureMonitorRefusal? LatestRefusal { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<AzureMonitorRefusal>))]
+    public Optional<AzureMonitorRefusal?> LatestRefusal { get; init; }
 }
 
 public sealed class AzureMonitorIntakePage
 {
     [JsonPropertyName("items")]
-    public AzureMonitorIntake[]? Items { get; init; }
+    public required AzureMonitorIntake[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class AzureMonitorRefusal
 {
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required AzureMonitorRefusalReason Reason { get; init; }
 
     [JsonPropertyName("refused_at")]
-    public string? RefusedAt { get; init; }
+    public required string RefusedAt { get; init; }
 }
 
 public sealed class AzureVerifyReport
 {
     [JsonPropertyName("connection_id")]
-    public string? ConnectionId { get; init; }
+    public required string ConnectionId { get; init; }
 
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Detail { get; init; }
 
     [JsonPropertyName("state")]
-    public string? State { get; init; }
+    public required AzureVerifyState State { get; init; }
 }
 
 public sealed class BoundRepository
 {
     [JsonPropertyName("environment_names")]
-    public string[]? EnvironmentNames { get; init; }
+    public required string[] EnvironmentNames { get; init; }
 
     [JsonPropertyName("full_name")]
-    public string? FullName { get; init; }
+    public required string FullName { get; init; }
 
     [JsonPropertyName("participation")]
-    public string? Participation { get; init; }
+    public required string Participation { get; init; }
 
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    public required string Provider { get; init; }
 
     [JsonPropertyName("provider_host")]
-    public string? ProviderHost { get; init; }
+    public required string ProviderHost { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class CapabilityReport
 {
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required Capability Outcome { get; init; }
 
     [JsonPropertyName("permission")]
-    public string? Permission { get; init; }
+    public required string Permission { get; init; }
 
     [JsonPropertyName("purpose")]
-    public string? Purpose { get; init; }
+    public required string Purpose { get; init; }
 }
 
 public sealed class ChangeDiagramView
 {
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ChangeDiagramKindView?>))]
+    public Optional<ChangeDiagramKindView?> Kind { get; init; }
 
     [JsonPropertyName("legend")]
-    public string[]? Legend { get; init; }
+    public required string[] Legend { get; init; }
 
     [JsonPropertyName("mermaid")]
-    public string? Mermaid { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Mermaid { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required ChangeDiagramOutcome Outcome { get; init; }
 }
 
 public sealed class ChangeSummary
 {
     [JsonPropertyName("base_sha")]
-    public string? BaseSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> BaseSha { get; init; }
 
     [JsonPropertyName("files")]
-    public FileFact[]? Files { get; init; }
+    public required FileFact[] Files { get; init; }
 
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    public required string HeadSha { get; init; }
 
     [JsonPropertyName("prose")]
-    public Prose? Prose { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<Prose>))]
+    public Optional<Prose?> Prose { get; init; }
 
     [JsonPropertyName("prose_outcome")]
-    public string? ProseOutcome { get; init; }
+    public required ProseOutcome ProseOutcome { get; init; }
 
     [JsonPropertyName("route")]
-    public string? Route { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<SummaryRoute?>))]
+    public Optional<SummaryRoute?> Route { get; init; }
 }
 
 public sealed class CheckFile
 {
     [JsonPropertyName("path")]
-    public UntrustedText? Path { get; init; }
+    public required UntrustedText Path { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required CheckFileRevision Revision { get; init; }
 }
 
 public sealed class CiFailureLine
 {
     [JsonPropertyName("attribution")]
-    public string? Attribution { get; init; }
+    public required CiFailureAttribution Attribution { get; init; }
 
     [JsonPropertyName("failed_step")]
-    public string? FailedStep { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> FailedStep { get; init; }
 
     [JsonPropertyName("job_name")]
-    public string? JobName { get; init; }
+    public required string JobName { get; init; }
 
     [JsonPropertyName("run_attempt")]
-    public long? RunAttempt { get; init; }
+    public required long RunAttempt { get; init; }
 
     [JsonPropertyName("timed_out")]
-    public bool? TimedOut { get; init; }
+    public required bool TimedOut { get; init; }
 
     [JsonPropertyName("undiagnosed")]
-    public string? Undiagnosed { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CiFailureUndiagnosed?>))]
+    public Optional<CiFailureUndiagnosed?> Undiagnosed { get; init; }
+}
+
+public sealed class ClosedProposalProblemApprovalExpired
+{
+    [JsonPropertyName("status")]
+    public required long Status { get; init; }
+
+    [JsonPropertyName("title")]
+    public required string Title { get; init; }
+
+    [JsonPropertyName("type")]
+    public string Type { get => "urn:proofline:api:v2:approval_expired"; init { if (value != "urn:proofline:api:v2:approval_expired") throw new JsonException(); } }
+}
+
+public sealed class ClosedProposalProblemApprovalRejected
+{
+    [JsonPropertyName("status")]
+    public required long Status { get; init; }
+
+    [JsonPropertyName("title")]
+    public required string Title { get; init; }
+
+    [JsonPropertyName("type")]
+    public string Type { get => "urn:proofline:api:v2:approval_rejected"; init { if (value != "urn:proofline:api:v2:approval_rejected") throw new JsonException(); } }
 }
 
 public sealed class CloudMonitoringIntake
 {
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("latest_refusal")]
-    public CloudMonitoringRefusal? LatestRefusal { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CloudMonitoringRefusal>))]
+    public Optional<CloudMonitoringRefusal?> LatestRefusal { get; init; }
 }
 
 public sealed class CloudMonitoringIntakePage
 {
     [JsonPropertyName("items")]
-    public CloudMonitoringIntake[]? Items { get; init; }
+    public required CloudMonitoringIntake[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class CloudMonitoringRefusal
 {
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required CloudMonitoringRefusalReason Reason { get; init; }
 
     [JsonPropertyName("refused_at")]
-    public string? RefusedAt { get; init; }
+    public required string RefusedAt { get; init; }
 }
 
 public sealed class CodeCeilingStop
 {
     [JsonPropertyName("changed_files")]
-    public long? ChangedFiles { get; init; }
+    public required long ChangedFiles { get; init; }
 
     [JsonPropertyName("unfinished_paths")]
-    public string[]? UnfinishedPaths { get; init; }
+    public required string[] UnfinishedPaths { get; init; }
 }
 
 public sealed class CommentAddressEvaluationView
 {
     [JsonPropertyName("evaluated_at")]
-    public string? EvaluatedAt { get; init; }
+    public required string EvaluatedAt { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required CommentAddressOutcome Outcome { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required string Reason { get; init; }
 }
 
 public sealed class CommentGuidanceSource
 {
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required CommentGuidanceKind Kind { get; init; }
 
     [JsonPropertyName("pull_request_number")]
-    public long? PullRequestNumber { get; init; }
+    public required long PullRequestNumber { get; init; }
 
     [JsonPropertyName("url")]
-    public string? Url { get; init; }
+    public required string Url { get; init; }
 }
 
 public sealed class CommentReactionView
 {
     [JsonPropertyName("actor_github_user_id")]
-    public long? ActorGithubUserId { get; init; }
+    public required long ActorGithubUserId { get; init; }
 
     [JsonPropertyName("actor_login")]
-    public string? ActorLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ActorLogin { get; init; }
 
     [JsonPropertyName("github_comment_id")]
-    public long? GithubCommentId { get; init; }
+    public required long GithubCommentId { get; init; }
 
     [JsonPropertyName("reaction")]
-    public string? Reaction { get; init; }
+    public required CommentReaction Reaction { get; init; }
 }
 
 public sealed class CommitDeploy
 {
     [JsonPropertyName("aws_provider")]
-    public string? AwsProvider { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AwsProvider { get; init; }
 
     [JsonPropertyName("aws_run_id")]
-    public string? AwsRunId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AwsRunId { get; init; }
 
     [JsonPropertyName("checkpoints")]
-    public DeployCoverageCheckpoint[]? Checkpoints { get; init; }
+    public required DeployCoverageCheckpoint[] Checkpoints { get; init; }
 
     [JsonPropertyName("deploy_url")]
-    public string? DeployUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DeployUrl { get; init; }
 
     [JsonPropertyName("deployment_task")]
-    public string? DeploymentTask { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DeploymentTask { get; init; }
 
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    public required string EnvironmentId { get; init; }
 
     [JsonPropertyName("gaps")]
-    public string[]? Gaps { get; init; }
+    public required DeployVerificationGap[] Gaps { get; init; }
 
     [JsonPropertyName("github_deployment_ids")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long[]? GithubDeploymentIds { get; init; }
 
     [JsonPropertyName("github_environment")]
-    public string? GithubEnvironment { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> GithubEnvironment { get; init; }
 
     [JsonPropertyName("regressed")]
-    public bool? Regressed { get; init; }
+    public required bool Regressed { get; init; }
 
     [JsonPropertyName("rollback")]
-    public CommitDeployRollback? Rollback { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CommitDeployRollback>))]
+    public Optional<CommitDeployRollback?> Rollback { get; init; }
 
     [JsonPropertyName("rolled_back")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? RolledBack { get; init; }
 
     [JsonPropertyName("rolled_back_by")]
-    public CommitRollbackDeploy? RolledBackBy { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CommitRollbackDeploy>))]
+    public Optional<CommitRollbackDeploy?> RolledBackBy { get; init; }
 
     [JsonPropertyName("state")]
-    public string? State { get; init; }
+    public required DeployCoverageState State { get; init; }
 
     [JsonPropertyName("verification_ended")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? VerificationEnded { get; init; }
 
     [JsonPropertyName("workflow_run_attempt")]
-    public long? WorkflowRunAttempt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> WorkflowRunAttempt { get; init; }
 
     [JsonPropertyName("workflow_run_attempts")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long[]? WorkflowRunAttempts { get; init; }
 
     [JsonPropertyName("workflow_run_id")]
-    public long? WorkflowRunId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> WorkflowRunId { get; init; }
 }
 
 public sealed class CommitDeployRollback
 {
     [JsonPropertyName("restores")]
-    public CommitRollbackDeploy? Restores { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CommitRollbackDeploy>))]
+    public Optional<CommitRollbackDeploy?> Restores { get; init; }
 
     [JsonPropertyName("rolls_back")]
-    public CommitRollbackDeploy[]? RollsBack { get; init; }
+    public required CommitRollbackDeploy[] RollsBack { get; init; }
 }
 
 public sealed class CommitDeployVerifications
 {
     [JsonPropertyName("deploys")]
-    public CommitDeploy[]? Deploys { get; init; }
+    public required CommitDeploy[] Deploys { get; init; }
 
     [JsonPropertyName("recorded")]
-    public bool? Recorded { get; init; }
+    public required bool Recorded { get; init; }
 }
 
 public sealed class CommitReviewRequest
 {
     [JsonPropertyName("base_commit_sha")]
-    public string? BaseCommitSha { get; init; }
+    public required string BaseCommitSha { get; init; }
 
     [JsonPropertyName("head_commit_sha")]
-    public string? HeadCommitSha { get; init; }
+    public required string HeadCommitSha { get; init; }
 }
 
 public sealed class CommitReviewResponse
 {
     [JsonPropertyName("existing")]
-    public bool? Existing { get; init; }
+    public required bool Existing { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 }
 
 public sealed class CommitRollbackDeploy
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("deploy_url")]
-    public string? DeployUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DeployUrl { get; init; }
 
     [JsonPropertyName("landed_at")]
-    public string? LandedAt { get; init; }
+    public required string LandedAt { get; init; }
 }
 
 public sealed class Configuration
 {
     [JsonPropertyName("effective")]
-    public JsonElement? Effective { get; init; }
+    public required JsonElement Effective { get; init; }
 
     [JsonPropertyName("explain")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public JsonElement? Explain { get; init; }
 
     [JsonPropertyName("ignored")]
-    public IgnoredFileSetting[]? Ignored { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<IgnoredFileSetting[]>))]
+    public Optional<IgnoredFileSetting[]?> Ignored { get; init; }
 
     [JsonPropertyName("model_availability")]
-    public ModelAvailability? ModelAvailability { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ModelAvailability>))]
+    public Optional<ModelAvailability?> ModelAvailability { get; init; }
 
     [JsonPropertyName("model_key_status")]
-    public ModelKeyStatus? ModelKeyStatus { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ModelKeyStatus>))]
+    public Optional<ModelKeyStatus?> ModelKeyStatus { get; init; }
 
     [JsonPropertyName("overrides")]
-    public JsonElement? Overrides { get; init; }
+    public required JsonElement Overrides { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
+}
+
+public sealed class KeyOwnedByFileProblemKeyOwnedByFile
+{
+    [JsonPropertyName("detail")]
+    public required string Detail { get; init; }
+
+    [JsonPropertyName("key")]
+    public required string Key { get; init; }
+
+    [JsonPropertyName("owner")]
+    public required ConfigurationFileOwner Owner { get; init; }
+
+    [JsonPropertyName("status")]
+    public required long Status { get; init; }
+
+    [JsonPropertyName("title")]
+    public required string Title { get; init; }
+
+    [JsonPropertyName("type")]
+    public string Type { get => "urn:proofline:api:v2:key_owned_by_file"; init { if (value != "urn:proofline:api:v2:key_owned_by_file") throw new JsonException(); } }
+}
+
+public sealed class KeyLockedProblemKeyLocked
+{
+    [JsonPropertyName("detail")]
+    public required string Detail { get; init; }
+
+    [JsonPropertyName("key")]
+    public required string Key { get; init; }
+
+    [JsonPropertyName("owner")]
+    public required ConfigurationLockOwner Owner { get; init; }
+
+    [JsonPropertyName("status")]
+    public required long Status { get; init; }
+
+    [JsonPropertyName("title")]
+    public required string Title { get; init; }
+
+    [JsonPropertyName("type")]
+    public string Type { get => "urn:proofline:api:v2:key_locked"; init { if (value != "urn:proofline:api:v2:key_locked") throw new JsonException(); } }
 }
 
 public sealed class ConfigurationApplyReceipt
 {
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 
     [JsonPropertyName("warnings")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfigurationError[]? Warnings { get; init; }
 }
 
 public sealed class ConfigurationApproval
 {
     [JsonPropertyName("approval_categories")]
-    public string[]? ApprovalCategories { get; init; }
+    public required string[] ApprovalCategories { get; init; }
 
     [JsonPropertyName("base_revision")]
-    public string? BaseRevision { get; init; }
+    public required string BaseRevision { get; init; }
 
     [JsonPropertyName("changes")]
-    public JsonElement? Changes { get; init; }
+    public required JsonElement Changes { get; init; }
 
     [JsonPropertyName("expires_at")]
-    public string? ExpiresAt { get; init; }
+    public required string ExpiresAt { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryId { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required ApprovalState Status { get; init; }
 }
 
 public sealed class ConfigurationChangeCitedFile
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class ConfigurationChangeProposal
 {
     [JsonPropertyName("applied")]
-    public bool? Applied { get; init; }
+    public required bool Applied { get; init; }
 
     [JsonPropertyName("approval_url")]
-    public string? ApprovalUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ApprovalUrl { get; init; }
 
     [JsonPropertyName("change")]
-    public JsonElement? Change { get; init; }
+    public required JsonElement Change { get; init; }
 
     [JsonPropertyName("change_id")]
-    public string? ChangeId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ChangeId { get; init; }
 
     [JsonPropertyName("diff")]
-    public ConfigurationChangeProposalDiff? Diff { get; init; }
+    public required ConfigurationChangeProposalDiff Diff { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required string Reason { get; init; }
 }
 
 public sealed class ConfigurationChangeProposalDiff
 {
     [JsonPropertyName("current")]
-    public JsonElement? Current { get; init; }
+    public required JsonElement Current { get; init; }
 
     [JsonPropertyName("proposed")]
-    public JsonElement? Proposed { get; init; }
+    public required JsonElement Proposed { get; init; }
 }
 
 public sealed class ConfigurationError
 {
     [JsonPropertyName("line")]
-    public long? Line { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> Line { get; init; }
 
     [JsonPropertyName("message")]
-    public string? Message { get; init; }
+    public required string Message { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 }
 
 public sealed class ConfigurationFileOwner
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("line")]
-    public long? Line { get; init; }
+    public required long Line { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 }
 
 public sealed class ConfigurationLockOwner
 {
     [JsonPropertyName("layer")]
-    public string? Layer { get; init; }
+    public required string Layer { get; init; }
 
     [JsonPropertyName("resource_id")]
-    public string? ResourceId { get; init; }
+    public required string ResourceId { get; init; }
 }
 
 public sealed class ConfigurationOperationDescription
 {
     [JsonPropertyName("area")]
-    public string? Area { get; init; }
+    public required string Area { get; init; }
 
     [JsonPropertyName("current")]
-    public JsonElement? Current { get; init; }
+    public required JsonElement Current { get; init; }
 
     [JsonPropertyName("input_schema")]
-    public JsonElement? InputSchema { get; init; }
+    public required JsonElement InputSchema { get; init; }
 
     [JsonPropertyName("method")]
-    public string? Method { get; init; }
+    public required string Method { get; init; }
 
     [JsonPropertyName("operation")]
-    public string? Operation { get; init; }
+    public required string Operation { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Revision { get; init; }
 
     [JsonPropertyName("sensitivity")]
-    public string? Sensitivity { get; init; }
+    public required string Sensitivity { get; init; }
 
     [JsonPropertyName("summary")]
-    public string? Summary { get; init; }
+    public required string Summary { get; init; }
 
     [JsonPropertyName("unreadable")]
-    public string? Unreadable { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Unreadable { get; init; }
 }
 
 public sealed class ConfigurationOperationList
 {
     [JsonPropertyName("operations")]
-    public ConfigurationOperationSummary[]? Operations { get; init; }
+    public required ConfigurationOperationSummary[] Operations { get; init; }
 }
 
 public sealed class ConfigurationOperationSummary
 {
     [JsonPropertyName("agent_access")]
-    public string? AgentAccess { get; init; }
+    public required AgentAccess AgentAccess { get; init; }
 
     [JsonPropertyName("area")]
-    public string? Area { get; init; }
+    public required string Area { get; init; }
 
     [JsonPropertyName("method")]
-    public string? Method { get; init; }
+    public required string Method { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("parameters")]
-    public string[]? Parameters { get; init; }
+    public required string[] Parameters { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 
     [JsonPropertyName("sensitivity")]
-    public string? Sensitivity { get; init; }
+    public required string Sensitivity { get; init; }
 
     [JsonPropertyName("subject")]
-    public string? Subject { get; init; }
+    public required string Subject { get; init; }
 
     [JsonPropertyName("summary")]
-    public string? Summary { get; init; }
+    public required string Summary { get; init; }
 
     [JsonPropertyName("takes_input")]
-    public bool? TakesInput { get; init; }
+    public required bool TakesInput { get; init; }
 
     [JsonPropertyName("unreadable")]
-    public string? Unreadable { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Unreadable { get; init; }
 }
 
 public sealed class ConfigurationPatch
 {
     [JsonPropertyName("filter_bot_apps")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public FilterBotAppReference[]? FilterBotApps { get; init; }
 
     [JsonPropertyName("set")]
-    public JsonElement? Set { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<Dictionary<string, JsonElement>>))]
+    public Optional<Dictionary<string, JsonElement>?> Set { get; init; }
 
     [JsonPropertyName("unset")]
-    public string[]? Unset { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string[]>))]
+    public Optional<string[]?> Unset { get; init; }
 }
 
 public sealed class ConfigurationPlan
 {
     [JsonPropertyName("approval_categories")]
-    public string[]? ApprovalCategories { get; init; }
+    public required string[] ApprovalCategories { get; init; }
 
     [JsonPropertyName("diff")]
-    public JsonElement[]? Diff { get; init; }
+    public required Dictionary<string, JsonElement>[] Diff { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 
     [JsonPropertyName("validation")]
-    public JsonElement[]? Validation { get; init; }
+    public required Dictionary<string, JsonElement>[] Validation { get; init; }
 
     [JsonPropertyName("warnings")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfigurationError[]? Warnings { get; init; }
 }
 
 public sealed class ConfigurationPlanRequest
 {
     [JsonPropertyName("filter_bot_apps")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public FilterBotAppReference[]? FilterBotApps { get; init; }
 
     [JsonPropertyName("input")]
-    public JsonElement? Input { get; init; }
+    public required Dictionary<string, JsonElement> Input { get; init; }
 
     [JsonPropertyName("method")]
-    public string? Method { get; init; }
+    public required ConfigurationPlanMethod Method { get; init; }
+}
+
+public sealed class ConfigurationSchemaSettingsItem
+{
+    [JsonPropertyName("private_beta")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PrivateBeta { get; init; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? Extra { get; init; }
 }
 
 public sealed class ConfigurationSchema
 {
     [JsonPropertyName("$defs")]
-    public JsonElement? Defs { get; init; }
+    public required Dictionary<string, JsonElement> Defs { get; init; }
 
     [JsonPropertyName("documents")]
-    public JsonElement? Documents { get; init; }
+    public required Dictionary<string, JsonElement> Documents { get; init; }
 
     [JsonPropertyName("precedence")]
-    public string[]? Precedence { get; init; }
+    public required string[] Precedence { get; init; }
 
     [JsonPropertyName("registry_revision")]
-    public string? RegistryRevision { get; init; }
+    public required string RegistryRevision { get; init; }
 
     [JsonPropertyName("settings")]
-    public JsonElement[]? Settings { get; init; }
+    public required ConfigurationSchemaSettingsItem[] Settings { get; init; }
 }
 
 public sealed class ConfigurationViolation
 {
     [JsonPropertyName("key")]
-    public string? Key { get; init; }
+    public required string Key { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required string Reason { get; init; }
 }
 
 public sealed class CoverageRefused
 {
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    public required string Detail { get; init; }
 
     [JsonPropertyName("status")]
-    public long? Status { get; init; }
+    public required long Status { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
 }
 
 public sealed class CoverageUploadRequest
 {
     [JsonPropertyName("reports")]
-    public UploadedReport[]? Reports { get; init; }
+    public required UploadedReport[] Reports { get; init; }
 
     [JsonPropertyName("tested_sha")]
-    public string? TestedSha { get; init; }
+    public required string TestedSha { get; init; }
 }
 
 public sealed class CoverageUploadResponse
 {
     [JsonPropertyName("covered_lines")]
-    public long? CoveredLines { get; init; }
+    public required long CoveredLines { get; init; }
 
     [JsonPropertyName("created")]
-    public bool? Created { get; init; }
+    public required bool Created { get; init; }
 
     [JsonPropertyName("formats")]
-    public string[]? Formats { get; init; }
+    public required string[] Formats { get; init; }
 
     [JsonPropertyName("instrumented_lines")]
-    public long? InstrumentedLines { get; init; }
+    public required long InstrumentedLines { get; init; }
 
     [JsonPropertyName("report_id")]
-    public string? ReportId { get; init; }
+    public required string ReportId { get; init; }
 
     [JsonPropertyName("tested_sha")]
-    public string? TestedSha { get; init; }
+    public required string TestedSha { get; init; }
 }
 
 public sealed class CustomOrganizationRole
 {
     [JsonPropertyName("archived")]
-    public bool? Archived { get; init; }
+    public required bool Archived { get; init; }
 
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    public required string DisplayName { get; init; }
 
     [JsonPropertyName("grants")]
-    public CustomOrganizationRoleGrant[]? Grants { get; init; }
+    public required CustomOrganizationRoleGrant[] Grants { get; init; }
 
     [JsonPropertyName("grants_next_cursor")]
-    public string? GrantsNextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> GrantsNextCursor { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("key")]
-    public string? Key { get; init; }
+    public required string Key { get; init; }
 
     [JsonPropertyName("permissions")]
-    public string[]? Permissions { get; init; }
+    public required OrganizationPermission[] Permissions { get; init; }
 }
 
 public sealed class CustomOrganizationRoleGrant
 {
     [JsonPropertyName("active")]
-    public bool? Active { get; init; }
+    public required bool Active { get; init; }
 
     [JsonPropertyName("grantee")]
-    public CustomRoleGrantee? Grantee { get; init; }
+    public required CustomRoleGrantee Grantee { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 }
 
 public sealed class CustomOrganizationRolePage
 {
     [JsonPropertyName("items")]
-    public CustomOrganizationRole[]? Items { get; init; }
+    public required CustomOrganizationRole[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class CustomRoleGrantee
 {
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    public required string DisplayName { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required GranteeKind Kind { get; init; }
 
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    public required string Provider { get; init; }
 
     [JsonPropertyName("provider_host")]
-    public string? ProviderHost { get; init; }
+    public required string ProviderHost { get; init; }
 
     [JsonPropertyName("provider_object_id")]
-    public string? ProviderObjectId { get; init; }
+    public required string ProviderObjectId { get; init; }
 }
 
 public sealed class CustomerAssessment
 {
     [JsonPropertyName("checks")]
-    public CustomerChecks? Checks { get; init; }
+    public required CustomerChecks Checks { get; init; }
 
     [JsonPropertyName("completed_at")]
-    public string? CompletedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CompletedAt { get; init; }
 
     [JsonPropertyName("domains")]
-    public DomainView[]? Domains { get; init; }
+    public required DomainView[] Domains { get; init; }
 
     [JsonPropertyName("environment_display_name")]
-    public string? EnvironmentDisplayName { get; init; }
+    public required string EnvironmentDisplayName { get; init; }
 
     [JsonPropertyName("findings")]
-    public CustomerFinding[]? Findings { get; init; }
+    public required CustomerFinding[] Findings { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("incompleteness_kind")]
-    public string? IncompletenessKind { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> IncompletenessKind { get; init; }
 
     [JsonPropertyName("reason_codes")]
-    public string[]? ReasonCodes { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string[]>))]
+    public Optional<string[]?> ReasonCodes { get; init; }
 
     [JsonPropertyName("release_evidence_gap")]
-    public string? ReleaseEvidenceGap { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ReleaseEvidenceGap { get; init; }
 
     [JsonPropertyName("started_at")]
-    public string? StartedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> StartedAt { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 }
 
 public sealed class CustomerAssessmentDetail
 {
     [JsonPropertyName("checks")]
-    public CustomerChecks? Checks { get; init; }
+    public required CustomerChecks Checks { get; init; }
 
     [JsonPropertyName("completed_at")]
-    public string? CompletedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CompletedAt { get; init; }
 
     [JsonPropertyName("domains")]
-    public DomainView[]? Domains { get; init; }
+    public required DomainView[] Domains { get; init; }
 
     [JsonPropertyName("environment_display_name")]
-    public string? EnvironmentDisplayName { get; init; }
+    public required string EnvironmentDisplayName { get; init; }
 
     [JsonPropertyName("findings")]
-    public CustomerFinding[]? Findings { get; init; }
+    public required CustomerFinding[] Findings { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("incompleteness_kind")]
-    public string? IncompletenessKind { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> IncompletenessKind { get; init; }
 
     [JsonPropertyName("reason_codes")]
-    public string[]? ReasonCodes { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string[]>))]
+    public Optional<string[]?> ReasonCodes { get; init; }
 
     [JsonPropertyName("release_evidence_gap")]
-    public string? ReleaseEvidenceGap { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ReleaseEvidenceGap { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("started_at")]
-    public string? StartedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> StartedAt { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 
     [JsonPropertyName("subjects")]
-    public SubjectView[]? Subjects { get; init; }
+    public required SubjectView[] Subjects { get; init; }
 }
 
 public sealed class CustomerCheck
 {
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Detail { get; init; }
 
     [JsonPropertyName("evaluated_at")]
-    public string? EvaluatedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> EvaluatedAt { get; init; }
 
     [JsonPropertyName("files")]
-    public CheckFile[]? Files { get; init; }
+    public required CheckFile[] Files { get; init; }
 
     [JsonPropertyName("lifecycle")]
-    public string? Lifecycle { get; init; }
+    public required CheckLifecycle Lifecycle { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required string Outcome { get; init; }
 
     [JsonPropertyName("unresolved_reason")]
-    public string? UnresolvedReason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<UnresolvedReason?>))]
+    public Optional<UnresolvedReason?> UnresolvedReason { get; init; }
 }
 
 public sealed class CustomerChecks
 {
     [JsonPropertyName("families")]
-    public CustomerCheck[]? Families { get; init; }
+    public required CustomerCheck[] Families { get; init; }
 
     [JsonPropertyName("receipt_recorded")]
-    public bool? ReceiptRecorded { get; init; }
+    public required bool ReceiptRecorded { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 }
 
 public sealed class CustomerCodeAssessment
 {
     [JsonPropertyName("base_commit_sha")]
-    public string? BaseCommitSha { get; init; }
+    public required string BaseCommitSha { get; init; }
 
     [JsonPropertyName("ceiling_stop")]
-    public CodeCeilingStop? CeilingStop { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CodeCeilingStop>))]
+    public Optional<CodeCeilingStop?> CeilingStop { get; init; }
 
     [JsonPropertyName("completed_at")]
-    public string? CompletedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CompletedAt { get; init; }
 
     [JsonPropertyName("coverage_details")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string[]? CoverageDetails { get; init; }
 
     [JsonPropertyName("findings")]
-    public CustomerFinding[]? Findings { get; init; }
+    public required CustomerFinding[] Findings { get; init; }
 
     [JsonPropertyName("head_commit_sha")]
-    public string? HeadCommitSha { get; init; }
+    public required string HeadCommitSha { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("incompleteness_kind")]
-    public string? IncompletenessKind { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> IncompletenessKind { get; init; }
 
     [JsonPropertyName("reason_codes")]
-    public string[]? ReasonCodes { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string[]>))]
+    public Optional<string[]?> ReasonCodes { get; init; }
 
     [JsonPropertyName("started_at")]
-    public string? StartedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> StartedAt { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required CodeAssessmentStatus Status { get; init; }
 }
 
 public sealed class CustomerEvidenceRef
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CommitSha { get; init; }
 
     [JsonPropertyName("companion_repository")]
-    public string? CompanionRepository { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CompanionRepository { get; init; }
 
     [JsonPropertyName("end_line")]
-    public long? EndLine { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> EndLine { get; init; }
 
     [JsonPropertyName("file_sha256")]
-    public string? FileSha256 { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> FileSha256 { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required string Kind { get; init; }
 
     [JsonPropertyName("label")]
-    public string? Label { get; init; }
+    public required string Label { get; init; }
 
     [JsonPropertyName("legacy_text")]
-    public string? LegacyText { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> LegacyText { get; init; }
 
     [JsonPropertyName("provenance_status")]
-    public string? ProvenanceStatus { get; init; }
+    public required string ProvenanceStatus { get; init; }
 
     [JsonPropertyName("repository_path")]
-    public string? RepositoryPath { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryPath { get; init; }
 
     [JsonPropertyName("start_line")]
-    public long? StartLine { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> StartLine { get; init; }
 
     [JsonPropertyName("url")]
-    public string? Url { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Url { get; init; }
 
     [JsonPropertyName("workflow_attempt")]
-    public long? WorkflowAttempt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> WorkflowAttempt { get; init; }
 
     [JsonPropertyName("workflow_run_id")]
-    public long? WorkflowRunId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> WorkflowRunId { get; init; }
 }
 
 public sealed class CustomerFinding
 {
     [JsonPropertyName("causal_graph")]
-    public FindingCausalGraphView? CausalGraph { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FindingCausalGraphView>))]
+    public Optional<FindingCausalGraphView?> CausalGraph { get; init; }
 
     [JsonPropertyName("claim")]
-    public string? Claim { get; init; }
+    public required string Claim { get; init; }
 
     [JsonPropertyName("comment_evaluation")]
-    public CommentAddressEvaluationView? CommentEvaluation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CommentAddressEvaluationView>))]
+    public Optional<CommentAddressEvaluationView?> CommentEvaluation { get; init; }
 
     [JsonPropertyName("comment_reactions")]
-    public CommentReactionView[]? CommentReactions { get; init; }
+    public required CommentReactionView[] CommentReactions { get; init; }
 
     [JsonPropertyName("evidence_class")]
-    public string? EvidenceClass { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FindingEvidenceClass?>))]
+    public Optional<FindingEvidenceClass?> EvidenceClass { get; init; }
 
     [JsonPropertyName("evidence_refs")]
-    public CustomerEvidenceRef[]? EvidenceRefs { get; init; }
+    public required CustomerEvidenceRef[] EvidenceRefs { get; init; }
 
     [JsonPropertyName("finding_fingerprint")]
-    public string? FindingFingerprint { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> FindingFingerprint { get; init; }
 
     [JsonPropertyName("github_comment_url")]
-    public string? GithubCommentUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> GithubCommentUrl { get; init; }
 
     [JsonPropertyName("gitlab_note_url")]
-    public string? GitlabNoteUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> GitlabNoteUrl { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("impact")]
-    public string? Impact { get; init; }
+    public required string Impact { get; init; }
 
     [JsonPropertyName("latest_validation")]
-    public CustomerFindingValidation? LatestValidation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CustomerFindingValidation>))]
+    public Optional<CustomerFindingValidation?> LatestValidation { get; init; }
 
     [JsonPropertyName("lifecycle_state")]
-    public string? LifecycleState { get; init; }
+    public required string LifecycleState { get; init; }
 
     [JsonPropertyName("local_findings")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public MatchedLocalFinding[]? LocalFindings { get; init; }
 
     [JsonPropertyName("placement")]
-    public FindingPlacementView? Placement { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FindingPlacementView>))]
+    public Optional<FindingPlacementView?> Placement { get; init; }
 
     [JsonPropertyName("remediation")]
-    public string? Remediation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Remediation { get; init; }
 
     [JsonPropertyName("risk_domain")]
-    public string? RiskDomain { get; init; }
+    public required string RiskDomain { get; init; }
 
     [JsonPropertyName("rule_refs")]
-    public FindingRuleRefView[]? RuleRefs { get; init; }
+    public required FindingRuleRefView[] RuleRefs { get; init; }
 
     [JsonPropertyName("severity")]
-    public string? Severity { get; init; }
+    public required string Severity { get; init; }
 
     [JsonPropertyName("supporting_evidence")]
-    public FindingSupport? SupportingEvidence { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FindingSupport>))]
+    public Optional<FindingSupport?> SupportingEvidence { get; init; }
 
     [JsonPropertyName("symbols")]
-    public string[]? Symbols { get; init; }
+    public required string[] Symbols { get; init; }
 
     [JsonPropertyName("thread_observation")]
-    public ThreadObservationView? ThreadObservation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ThreadObservationView>))]
+    public Optional<ThreadObservationView?> ThreadObservation { get; init; }
 
     [JsonPropertyName("validation")]
-    public string? Validation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Validation { get; init; }
 }
 
 public sealed class CustomerFindingValidation
 {
     [JsonPropertyName("actor_github_user_id")]
-    public long? ActorGithubUserId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> ActorGithubUserId { get; init; }
 
     [JsonPropertyName("actor_login")]
-    public string? ActorLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ActorLogin { get; init; }
 
     [JsonPropertyName("actor_name")]
-    public string? ActorName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ActorName { get; init; }
 
     [JsonPropertyName("actor_profile_url")]
-    public string? ActorProfileUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ActorProfileUrl { get; init; }
 
     [JsonPropertyName("covering_author_kind")]
-    public string? CoveringAuthorKind { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CoveringAuthorKind { get; init; }
 
     [JsonPropertyName("covering_author_login")]
-    public string? CoveringAuthorLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CoveringAuthorLogin { get; init; }
 
     [JsonPropertyName("covering_comment_created_at")]
-    public string? CoveringCommentCreatedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CoveringCommentCreatedAt { get; init; }
 
     [JsonPropertyName("github_comment_url")]
-    public string? GithubCommentUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> GithubCommentUrl { get; init; }
 
     [JsonPropertyName("recorded_at")]
-    public string? RecordedAt { get; init; }
+    public required string RecordedAt { get; init; }
 
     [JsonPropertyName("source")]
-    public string? Source { get; init; }
+    public required string Source { get; init; }
 
     [JsonPropertyName("validation")]
-    public string? Validation { get; init; }
+    public required string Validation { get; init; }
 }
 
 public sealed class CustomerMcpServerPage
 {
     [JsonPropertyName("items")]
-    public CustomerMcpServerSummary[]? Items { get; init; }
+    public required CustomerMcpServerSummary[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class CustomerMcpServerSummary
 {
     [JsonPropertyName("endpoint_host")]
-    public string? EndpointHost { get; init; }
+    public required string EndpointHost { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 
     [JsonPropertyName("tools")]
-    public CustomerMcpToolApproval[]? Tools { get; init; }
+    public required CustomerMcpToolApproval[] Tools { get; init; }
 }
 
 public sealed class CustomerMcpToolApproval
 {
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 }
 
 public sealed class CustomerReviewDetail
 {
     [JsonPropertyName("actions")]
-    public ReviewActions? Actions { get; init; }
+    public required ReviewActions Actions { get; init; }
 
     [JsonPropertyName("assessment_count")]
-    public long? AssessmentCount { get; init; }
+    public required long AssessmentCount { get; init; }
 
     [JsonPropertyName("assessments")]
-    public CustomerAssessment[]? Assessments { get; init; }
+    public required CustomerAssessment[] Assessments { get; init; }
 
     [JsonPropertyName("audit_mode")]
-    public string? AuditMode { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AuditMode { get; init; }
 
     [JsonPropertyName("base_branch_commit_sha")]
-    public string? BaseBranchCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> BaseBranchCommitSha { get; init; }
 
     [JsonPropertyName("base_commit_sha")]
-    public string? BaseCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> BaseCommitSha { get; init; }
 
     [JsonPropertyName("base_commit_url")]
-    public string? BaseCommitUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> BaseCommitUrl { get; init; }
 
     [JsonPropertyName("base_ref")]
-    public string? BaseRef { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> BaseRef { get; init; }
 
     [JsonPropertyName("canonical_run_address_matches")]
-    public bool? CanonicalRunAddressMatches { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<bool?>))]
+    public Optional<bool?> CanonicalRunAddressMatches { get; init; }
 
     [JsonPropertyName("change_diagram")]
-    public ChangeDiagramView? ChangeDiagram { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ChangeDiagramView>))]
+    public Optional<ChangeDiagramView?> ChangeDiagram { get; init; }
 
     [JsonPropertyName("change_summary")]
-    public ChangeSummary? ChangeSummary { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ChangeSummary>))]
+    public Optional<ChangeSummary?> ChangeSummary { get; init; }
 
     [JsonPropertyName("change_url")]
-    public string? ChangeUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ChangeUrl { get; init; }
 
     [JsonPropertyName("check_run_url")]
-    public string? CheckRunUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CheckRunUrl { get; init; }
 
     [JsonPropertyName("code_assessment")]
-    public CustomerCodeAssessment? CodeAssessment { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CustomerCodeAssessment>))]
+    public Optional<CustomerCodeAssessment?> CodeAssessment { get; init; }
 
     [JsonPropertyName("comment_guidance")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RecordedCommentGuidance[]? CommentGuidance { get; init; }
 
     [JsonPropertyName("compare_url")]
-    public string? CompareUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CompareUrl { get; init; }
 
     [JsonPropertyName("completed_at")]
-    public string? CompletedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CompletedAt { get; init; }
 
     [JsonPropertyName("cost_funding")]
-    public ReviewCostFunding? CostFunding { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ReviewCostFunding>))]
+    public Optional<ReviewCostFunding?> CostFunding { get; init; }
 
     [JsonPropertyName("cost_microcredits")]
-    public long? CostMicrocredits { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> CostMicrocredits { get; init; }
 
     [JsonPropertyName("counted_incomplete_causes")]
-    public JsonElement[]? CountedIncompleteCauses { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CountedCause[]? CountedIncompleteCauses { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("current_head_commit_sha")]
-    public string? CurrentHeadCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CurrentHeadCommitSha { get; init; }
 
     [JsonPropertyName("deep_review_escalation")]
-    public DeepReviewEscalation? DeepReviewEscalation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<DeepReviewEscalation>))]
+    public Optional<DeepReviewEscalation?> DeepReviewEscalation { get; init; }
 
     [JsonPropertyName("diff_stats")]
-    public ReviewDiffStats? DiffStats { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ReviewDiffStats>))]
+    public Optional<ReviewDiffStats?> DiffStats { get; init; }
 
     [JsonPropertyName("environment_coverage")]
-    public string? EnvironmentCoverage { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<EnvironmentCoverage?>))]
+    public Optional<EnvironmentCoverage?> EnvironmentCoverage { get; init; }
 
     [JsonPropertyName("environment_display_names")]
-    public string[]? EnvironmentDisplayNames { get; init; }
+    public required string[] EnvironmentDisplayNames { get; init; }
 
     [JsonPropertyName("environments")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public EnvironmentCheck[]? Environments { get; init; }
 
     [JsonPropertyName("finding_count")]
-    public long? FindingCount { get; init; }
+    public required long FindingCount { get; init; }
 
     [JsonPropertyName("fix_generation_enabled")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? FixGenerationEnabled { get; init; }
 
     [JsonPropertyName("has_step_walkthrough")]
-    public bool? HasStepWalkthrough { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<bool?>))]
+    public Optional<bool?> HasStepWalkthrough { get; init; }
 
     [JsonPropertyName("head_commit_sha")]
-    public string? HeadCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadCommitSha { get; init; }
 
     [JsonPropertyName("head_commit_url")]
-    public string? HeadCommitUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadCommitUrl { get; init; }
 
     [JsonPropertyName("head_ref")]
-    public string? HeadRef { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadRef { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("incomplete_causes")]
-    public string[]? IncompleteCauses { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IncompleteCause[]? IncompleteCauses { get; init; }
 
     [JsonPropertyName("investigation_findings")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ReviewInvestigationFinding[]? InvestigationFindings { get; init; }
 
     [JsonPropertyName("is_deep_review")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? IsDeepReview { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required string Kind { get; init; }
 
     [JsonPropertyName("line_counts")]
-    public ReviewDiffStats? LineCounts { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ReviewDiffStats>))]
+    public Optional<ReviewDiffStats?> LineCounts { get; init; }
 
     [JsonPropertyName("linked_issues")]
-    public LinkedIssueCapture? LinkedIssues { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<LinkedIssueCapture>))]
+    public Optional<LinkedIssueCapture?> LinkedIssues { get; init; }
 
     [JsonPropertyName("local_reverifications")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public LocalReverification[]? LocalReverifications { get; init; }
 
     [JsonPropertyName("merge_gate")]
-    public PullRequestMergeGate? MergeGate { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<PullRequestMergeGate>))]
+    public Optional<PullRequestMergeGate?> MergeGate { get; init; }
 
     [JsonPropertyName("merge_group_pull_request_numbers")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long[]? MergeGroupPullRequestNumbers { get; init; }
 
     [JsonPropertyName("model_budget_bounds")]
-    public string[]? ModelBudgetBounds { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ModelBudgetBound[]? ModelBudgetBounds { get; init; }
 
     [JsonPropertyName("open_items")]
-    public OpenItemsView? OpenItems { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<OpenItemsView>))]
+    public Optional<OpenItemsView?> OpenItems { get; init; }
 
     [JsonPropertyName("open_items_observation")]
-    public ReviewOpenItems? OpenItemsObservation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ReviewOpenItems>))]
+    public Optional<ReviewOpenItems?> OpenItemsObservation { get; init; }
 
     [JsonPropertyName("provider_wait")]
-    public ProviderWait? ProviderWait { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ProviderWait>))]
+    public Optional<ProviderWait?> ProviderWait { get; init; }
 
     [JsonPropertyName("public_key")]
-    public string? PublicKey { get; init; }
+    public required string PublicKey { get; init; }
 
     [JsonPropertyName("publication")]
-    public string? Publication { get; init; }
+    public required string Publication { get; init; }
 
     [JsonPropertyName("publication_detail")]
-    public string? PublicationDetail { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PublicationDetail { get; init; }
 
     [JsonPropertyName("pull_request_author_avatar_url")]
-    public string? PullRequestAuthorAvatarUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestAuthorAvatarUrl { get; init; }
 
     [JsonPropertyName("pull_request_author_github_user_id")]
-    public long? PullRequestAuthorGithubUserId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> PullRequestAuthorGithubUserId { get; init; }
 
     [JsonPropertyName("pull_request_author_login")]
-    public string? PullRequestAuthorLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestAuthorLogin { get; init; }
 
     [JsonPropertyName("pull_request_author_name")]
-    public string? PullRequestAuthorName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestAuthorName { get; init; }
 
     [JsonPropertyName("pull_request_author_url")]
-    public string? PullRequestAuthorUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestAuthorUrl { get; init; }
 
     [JsonPropertyName("pull_request_draft")]
-    public bool? PullRequestDraft { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<bool?>))]
+    public Optional<bool?> PullRequestDraft { get; init; }
 
     [JsonPropertyName("pull_request_number")]
-    public long? PullRequestNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> PullRequestNumber { get; init; }
 
     [JsonPropertyName("pull_request_state")]
-    public string? PullRequestState { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestState { get; init; }
 
     [JsonPropertyName("pull_request_title")]
-    public string? PullRequestTitle { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestTitle { get; init; }
 
     [JsonPropertyName("pull_request_url")]
-    public string? PullRequestUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestUrl { get; init; }
 
     [JsonPropertyName("questions_unavailable_reason")]
-    public string? QuestionsUnavailableReason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<QuestionsUnavailableReason?>))]
+    public Optional<QuestionsUnavailableReason?> QuestionsUnavailableReason { get; init; }
 
     [JsonPropertyName("refresh")]
-    public RefreshView? Refresh { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<RefreshView>))]
+    public Optional<RefreshView?> Refresh { get; init; }
 
     [JsonPropertyName("related_reviews")]
-    public RelatedReview[]? RelatedReviews { get; init; }
+    public required RelatedReview[] RelatedReviews { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryId { get; init; }
 
     [JsonPropertyName("repository_name")]
-    public string? RepositoryName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryName { get; init; }
 
     [JsonPropertyName("repository_url")]
-    public string? RepositoryUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryUrl { get; init; }
 
     [JsonPropertyName("requested_by")]
-    public ActorView? RequestedBy { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ActorView>))]
+    public Optional<ActorView?> RequestedBy { get; init; }
 
     [JsonPropertyName("review_comment_url")]
-    public string? ReviewCommentUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ReviewCommentUrl { get; init; }
 
     [JsonPropertyName("review_cost_microcredits")]
-    public long? ReviewCostMicrocredits { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> ReviewCostMicrocredits { get; init; }
 
     [JsonPropertyName("review_posture")]
-    public string? ReviewPosture { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ReviewPosture?>))]
+    public Optional<ReviewPosture?> ReviewPosture { get; init; }
 
     [JsonPropertyName("review_retracted_at")]
-    public string? ReviewRetractedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ReviewRetractedAt { get; init; }
 
     [JsonPropertyName("run_number")]
-    public long? RunNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> RunNumber { get; init; }
 
     [JsonPropertyName("run_progress")]
-    public RunProgress? RunProgress { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<RunProgress>))]
+    public Optional<RunProgress?> RunProgress { get; init; }
 
     [JsonPropertyName("source_provider")]
-    public string? SourceProvider { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SourceProvider { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 
     [JsonPropertyName("stoppable")]
-    public bool? Stoppable { get; init; }
+    public required bool Stoppable { get; init; }
 
     [JsonPropertyName("stopped_at")]
-    public string? StoppedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> StoppedAt { get; init; }
 
     [JsonPropertyName("stopped_by")]
-    public ActorView? StoppedBy { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ActorView>))]
+    public Optional<ActorView?> StoppedBy { get; init; }
 
     [JsonPropertyName("stopped_from")]
-    public string? StoppedFrom { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> StoppedFrom { get; init; }
 
     [JsonPropertyName("subjects")]
-    public SubjectView[]? Subjects { get; init; }
+    public required SubjectView[] Subjects { get; init; }
 
     [JsonPropertyName("submitted_reviews")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public SubmittedReview[]? SubmittedReviews { get; init; }
 
     [JsonPropertyName("superseded_by_review_id")]
-    public string? SupersededByReviewId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SupersededByReviewId { get; init; }
 
     [JsonPropertyName("trigger_origin")]
-    public string? TriggerOrigin { get; init; }
+    public required string TriggerOrigin { get; init; }
 
     [JsonPropertyName("trigger_source")]
-    public string? TriggerSource { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<PatchTriggerSource?>))]
+    public Optional<PatchTriggerSource?> TriggerSource { get; init; }
 
     [JsonPropertyName("walkthrough")]
-    public WalkthroughView? Walkthrough { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<WalkthroughView>))]
+    public Optional<WalkthroughView?> Walkthrough { get; init; }
 }
 
 public sealed class DeepReviewEscalation
 {
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required string Reason { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required DeepReviewEscalationStatus Status { get; init; }
 }
 
 public sealed class DeployCoverageCheckpoint
 {
     [JsonPropertyName("checkpoint")]
-    public string? Checkpoint { get; init; }
+    public required DeployCheckpoint Checkpoint { get; init; }
 
     [JsonPropertyName("due_at")]
-    public string? DueAt { get; init; }
+    public required string DueAt { get; init; }
 
     [JsonPropertyName("gaps")]
-    public string[]? Gaps { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DeployVerificationGap[]? Gaps { get; init; }
 
     [JsonPropertyName("result")]
-    public string? Result { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<DeployCheckResult?>))]
+    public Optional<DeployCheckResult?> Result { get; init; }
 }
 
 public sealed class DeveloperIdentity
 {
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    public required DeveloperProvider Provider { get; init; }
 
     [JsonPropertyName("provider_host")]
-    public string? ProviderHost { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ProviderHost { get; init; }
 
     [JsonPropertyName("provider_object_id")]
-    public string? ProviderObjectId { get; init; }
+    public required string ProviderObjectId { get; init; }
+}
+
+public sealed class DisconnectConnectionRequestAws
+{
+    [JsonPropertyName("confirmation")]
+    public required string Confirmation { get; init; }
+
+    [JsonPropertyName("provider")]
+    public string Provider { get => "AWS"; init { if (value != "AWS") throw new JsonException(); } }
+
+    [JsonPropertyName("provider_cleanup_acknowledged")]
+    public required bool ProviderCleanupAcknowledged { get => true; init { if (value != true) throw new JsonException(); } }
+}
+
+public sealed class DisconnectConnectionRequestGcp
+{
+    [JsonPropertyName("provider")]
+    public string Provider { get => "GCP"; init { if (value != "GCP") throw new JsonException(); } }
+}
+
+public sealed class DisconnectConnectionRequestAzure
+{
+    [JsonPropertyName("provider")]
+    public string Provider { get => "AZURE"; init { if (value != "AZURE") throw new JsonException(); } }
+}
+
+public sealed class DisconnectConnectionRequestSlack
+{
+    [JsonPropertyName("provider")]
+    public string Provider { get => "SLACK"; init { if (value != "SLACK") throw new JsonException(); } }
+}
+
+public sealed class DisconnectConnectionRequestSentry
+{
+    [JsonPropertyName("provider")]
+    public string Provider { get => "SENTRY"; init { if (value != "SENTRY") throw new JsonException(); } }
+}
+
+public sealed class DisconnectReceiptDisconnected
+{
+    [JsonPropertyName("connection_id")]
+    public required string ConnectionId { get; init; }
+
+    [JsonPropertyName("provider")]
+    public required DisconnectProvider Provider { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get => "DISCONNECTED"; init { if (value != "DISCONNECTED") throw new JsonException(); } }
 }
 
 public sealed class DomainView
 {
     [JsonPropertyName("domain")]
-    public string? Domain { get; init; }
+    public required string Domain { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required string Reason { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 }
 
 public sealed class EarlierOpenFinding
 {
     [JsonPropertyName("finding_id")]
-    public string? FindingId { get; init; }
+    public required string FindingId { get; init; }
 
     [JsonPropertyName("finding_series_id")]
-    public string? FindingSeriesId { get; init; }
+    public required string FindingSeriesId { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("run_number")]
-    public long? RunNumber { get; init; }
+    public required long RunNumber { get; init; }
 
     [JsonPropertyName("severity")]
-    public string? Severity { get; init; }
+    public required string Severity { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Title { get; init; }
 }
 
 public sealed class EffectiveConfiguration
 {
     [JsonPropertyName("ignored")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IgnoredFileSetting[]? Ignored { get; init; }
 
     [JsonPropertyName("registry_revision")]
-    public string? RegistryRevision { get; init; }
+    public required string RegistryRevision { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryId { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 
     [JsonPropertyName("settings")]
-    public JsonElement? Settings { get; init; }
+    public required Dictionary<string, JsonElement> Settings { get; init; }
 }
 
 public sealed class EnterpriseConfiguration
 {
     [JsonPropertyName("effective")]
-    public JsonElement? Effective { get; init; }
+    public required Dictionary<string, JsonElement> Effective { get; init; }
 
     [JsonPropertyName("explain")]
-    public JsonElement? Explain { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<Dictionary<string, JsonElement>>))]
+    public Optional<Dictionary<string, JsonElement>?> Explain { get; init; }
 
     [JsonPropertyName("overrides")]
-    public JsonElement? Overrides { get; init; }
+    public required Dictionary<string, JsonElement> Overrides { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 }
 
 public sealed class EnterpriseConfigurationApproval
 {
     [JsonPropertyName("approval_categories")]
-    public string[]? ApprovalCategories { get; init; }
+    public required string[] ApprovalCategories { get; init; }
 
     [JsonPropertyName("changes")]
-    public JsonElement? Changes { get; init; }
+    public required JsonElement Changes { get; init; }
 
     [JsonPropertyName("decided_at")]
-    public string? DecidedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DecidedAt { get; init; }
 
     [JsonPropertyName("expires_at")]
-    public string? ExpiresAt { get; init; }
+    public required string ExpiresAt { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required EnterpriseApprovalState Status { get; init; }
 }
 
 public sealed class EnterpriseConfigurationPlan
 {
     [JsonPropertyName("approval_categories")]
-    public string[]? ApprovalCategories { get; init; }
+    public required string[] ApprovalCategories { get; init; }
 
     [JsonPropertyName("diff")]
-    public JsonElement[]? Diff { get; init; }
+    public required Dictionary<string, JsonElement>[] Diff { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 
     [JsonPropertyName("validation")]
-    public JsonElement[]? Validation { get; init; }
+    public required Dictionary<string, JsonElement>[] Validation { get; init; }
 }
 
 public sealed class EnterpriseConfigurationPlanRequest
 {
     [JsonPropertyName("input")]
-    public JsonElement? Input { get; init; }
+    public required Dictionary<string, JsonElement> Input { get; init; }
 
     [JsonPropertyName("method")]
-    public string? Method { get; init; }
+    public required PlanMethod Method { get; init; }
 }
 
 public sealed class EnterpriseOrganization
 {
     [JsonPropertyName("accepted_at")]
-    public string? AcceptedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AcceptedAt { get; init; }
 
     [JsonPropertyName("accepted_settings_revision")]
-    public long? AcceptedSettingsRevision { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> AcceptedSettingsRevision { get; init; }
 
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DisplayName { get; init; }
 
     [JsonPropertyName("invited_at")]
-    public string? InvitedAt { get; init; }
+    public required string InvitedAt { get; init; }
 
     [JsonPropertyName("link_id")]
-    public string? LinkId { get; init; }
+    public required string LinkId { get; init; }
 
     [JsonPropertyName("namespace")]
-    public string? Namespace { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Namespace { get; init; }
 
     [JsonPropertyName("organization_id")]
-    public string? OrganizationId { get; init; }
+    public required string OrganizationId { get; init; }
 
     [JsonPropertyName("source")]
-    public OrganizationSource? Source { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<OrganizationSource>))]
+    public Optional<OrganizationSource?> Source { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required EnterpriseOrganizationStatus Status { get; init; }
 }
 
 public sealed class EnterpriseOrganizationPage
 {
     [JsonPropertyName("items")]
-    public EnterpriseOrganization[]? Items { get; init; }
+    public required EnterpriseOrganization[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class EnterpriseRule
 {
     [JsonPropertyName("blocks_merge")]
-    public bool? BlocksMerge { get; init; }
+    public required bool BlocksMerge { get; init; }
 
     [JsonPropertyName("markdown")]
-    public string? Markdown { get; init; }
+    public required string Markdown { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("path_globs")]
-    public string[]? PathGlobs { get; init; }
+    public required string[] PathGlobs { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    public required long Revision { get; init; }
 }
 
 public sealed class EnterpriseRulePage
 {
     [JsonPropertyName("items")]
-    public EnterpriseRule[]? Items { get; init; }
+    public required EnterpriseRule[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class EnvironmentCheck
 {
     [JsonPropertyName("environment_display_name")]
-    public string? EnvironmentDisplayName { get; init; }
+    public required string EnvironmentDisplayName { get; init; }
 
     [JsonPropertyName("environment_external_key")]
-    public string? EnvironmentExternalKey { get; init; }
+    public required string EnvironmentExternalKey { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<EnvironmentCheckReason?>))]
+    public Optional<EnvironmentCheckReason?> Reason { get; init; }
 
     [JsonPropertyName("reason_unrecorded")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? ReasonUnrecorded { get; init; }
 
     [JsonPropertyName("state")]
-    public string? State { get; init; }
+    public required EnvironmentCheckState State { get; init; }
 
     [JsonPropertyName("unfinished_inventory_incomplete")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? UnfinishedInventoryIncomplete { get; init; }
 
     [JsonPropertyName("unqualified_completion")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? UnqualifiedCompletion { get; init; }
 }
 
 public sealed class EnvironmentListResponse
 {
     [JsonPropertyName("items")]
-    public EnvironmentSummaryItem[]? Items { get; init; }
+    public required EnvironmentSummaryItem[] Items { get; init; }
 }
 
 public sealed class EnvironmentSummaryItem
 {
     [JsonPropertyName("cloud_connections")]
-    public LinkedCloudConnection[]? CloudConnections { get; init; }
+    public required LinkedCloudConnection[] CloudConnections { get; init; }
 
     [JsonPropertyName("delivery_mechanism")]
-    public string? DeliveryMechanism { get; init; }
+    public required string DeliveryMechanism { get; init; }
 
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    public required string DisplayName { get; init; }
 
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    public required string EnvironmentId { get; init; }
 
     [JsonPropertyName("external_key")]
-    public string? ExternalKey { get; init; }
+    public required string ExternalKey { get; init; }
 
     [JsonPropertyName("repositories")]
-    public BoundRepository[]? Repositories { get; init; }
+    public required BoundRepository[] Repositories { get; init; }
 
     [JsonPropertyName("sync_status")]
-    public KianInventorySyncStatus? SyncStatus { get; init; }
+    public required KianInventorySyncStatus SyncStatus { get; init; }
 }
 
 public sealed class EnvironmentSyncStatusResponse
 {
     [JsonPropertyName("cloud_connections")]
-    public LinkedCloudConnection[]? CloudConnections { get; init; }
+    public required LinkedCloudConnection[] CloudConnections { get; init; }
 
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    public required string DisplayName { get; init; }
 
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    public required string EnvironmentId { get; init; }
 
     [JsonPropertyName("external_key")]
-    public string? ExternalKey { get; init; }
+    public required string ExternalKey { get; init; }
 
     [JsonPropertyName("repositories")]
-    public BoundRepository[]? Repositories { get; init; }
+    public required BoundRepository[] Repositories { get; init; }
 
     [JsonPropertyName("sync_status")]
-    public KianInventorySyncStatus? SyncStatus { get; init; }
+    public required KianInventorySyncStatus SyncStatus { get; init; }
 }
 
 public sealed class ExistingProblemChannelView
 {
     [JsonPropertyName("channel_id")]
-    public string? ChannelId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ChannelId { get; init; }
 
     [JsonPropertyName("channel_name")]
-    public string? ChannelName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ChannelName { get; init; }
 
     [JsonPropertyName("updated_at")]
-    public string? UpdatedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> UpdatedAt { get; init; }
 }
 
 public sealed class ExportEvidenceRef
 {
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required ExportEvidenceKind Kind { get; init; }
 }
 
 public sealed class FileFact
 {
     [JsonPropertyName("additions")]
-    public long? Additions { get; init; }
+    public required long Additions { get; init; }
 
     [JsonPropertyName("deletions")]
-    public long? Deletions { get; init; }
+    public required long Deletions { get; init; }
 
     [JsonPropertyName("depth")]
-    public string? Depth { get; init; }
+    public required ReviewDepth Depth { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 
     [JsonPropertyName("previous_path")]
-    public string? PreviousPath { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PreviousPath { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 }
 
 public sealed class FileProjection
 {
     [JsonPropertyName("depth")]
-    public string? Depth { get; init; }
+    public required string Depth { get; init; }
 
     [JsonPropertyName("passes")]
-    public string[]? Passes { get; init; }
+    public required string[] Passes { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 }
 
 public sealed class FileReviewRequest
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("paths")]
-    public string[]? Paths { get; init; }
+    public required string[] Paths { get; init; }
 }
 
 public sealed class FileReviewResponse
 {
     [JsonPropertyName("existing")]
-    public bool? Existing { get; init; }
+    public required bool Existing { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 }
 
 public sealed class FileScope
 {
     [JsonPropertyName("paths")]
-    public string[]? Paths { get; init; }
+    public required string[] Paths { get; init; }
 
     [JsonPropertyName("paths_digest")]
-    public string? PathsDigest { get; init; }
+    public required string PathsDigest { get; init; }
 }
 
 public sealed class FilterBotAppReference
 {
     [JsonPropertyName("app_id")]
-    public long? AppId { get; init; }
+    public required long AppId { get; init; }
 
     [JsonPropertyName("slug")]
-    public string? Slug { get; init; }
+    public required string Slug { get; init; }
 }
 
 public sealed class FilterChoice
 {
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 }
 
 public sealed class FindingCausalEdgeView
 {
     [JsonPropertyName("from")]
-    public string? From { get; init; }
+    public required string From { get; init; }
 
     [JsonPropertyName("label")]
-    public string? Label { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Label { get; init; }
 
     [JsonPropertyName("to")]
-    public string? To { get; init; }
+    public required string To { get; init; }
 }
 
 public sealed class FindingCausalGraphView
 {
     [JsonPropertyName("edges")]
-    public FindingCausalEdgeView[]? Edges { get; init; }
+    public required FindingCausalEdgeView[] Edges { get; init; }
 
     [JsonPropertyName("nodes")]
-    public FindingCausalNodeView[]? Nodes { get; init; }
+    public required FindingCausalNodeView[] Nodes { get; init; }
 }
 
 public sealed class FindingCausalNodeView
 {
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("label")]
-    public string? Label { get; init; }
+    public required string Label { get; init; }
 
     [JsonPropertyName("role")]
-    public string? Role { get; init; }
+    public required string Role { get; init; }
+}
+
+public sealed class FindingFixPromptAvailable
+{
+    [JsonPropertyName("untrusted_text")]
+    public required string UntrustedText { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get => "AVAILABLE"; init { if (value != "AVAILABLE") throw new JsonException(); } }
+}
+
+public sealed class FindingFixPromptUnavailable
+{
+    [JsonPropertyName("reason")]
+    public required string Reason { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get => "UNAVAILABLE"; init { if (value != "UNAVAILABLE") throw new JsonException(); } }
 }
 
 public sealed class FindingOutcomesCount
 {
     [JsonPropertyName("count")]
-    public long? Count { get; init; }
+    public required long Count { get; init; }
 
     [JsonPropertyName("drilldown")]
-    public FindingOutcomesDrilldown? Drilldown { get; init; }
+    public required FindingOutcomesDrilldown Drilldown { get; init; }
 }
 
 public sealed class FindingOutcomesDrilldown
 {
     [JsonPropertyName("group_key")]
-    public string? GroupKey { get; init; }
+    public required string GroupKey { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FindingOutcomesOutcome?>))]
+    public Optional<FindingOutcomesOutcome?> Outcome { get; init; }
 
     [JsonPropertyName("post_merge")]
-    public string? PostMerge { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FindingOutcomesPostMergeOutcome?>))]
+    public Optional<FindingOutcomesPostMergeOutcome?> PostMerge { get; init; }
 
     [JsonPropertyName("selector")]
-    public string? Selector { get; init; }
+    public required FindingOutcomesSelector Selector { get; init; }
 }
 
 public sealed class FindingOutcomesExportRow
 {
     [JsonPropertyName("code_changed")]
-    public FindingOutcomesCount? CodeChanged { get; init; }
+    public required FindingOutcomesCount CodeChanged { get; init; }
 
     [JsonPropertyName("dataset_version")]
-    public long? DatasetVersion { get; init; }
+    public required long DatasetVersion { get; init; }
 
     [JsonPropertyName("external_validation_denominator")]
-    public long? ExternalValidationDenominator { get; init; }
+    public required long ExternalValidationDenominator { get; init; }
 
     [JsonPropertyName("from")]
-    public string? From { get; init; }
+    public required string From { get; init; }
 
     [JsonPropertyName("group_by")]
-    public string? GroupBy { get; init; }
+    public required FindingOutcomesGroupBy GroupBy { get; init; }
 
     [JsonPropertyName("key")]
-    public string? Key { get; init; }
+    public required string Key { get; init; }
 
     [JsonPropertyName("limitations")]
-    public string[]? Limitations { get; init; }
+    public required string[] Limitations { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("organization_id")]
-    public string? OrganizationId { get; init; }
+    public required string OrganizationId { get; init; }
 
     [JsonPropertyName("outcomes")]
-    public FindingOutcomesOutcomeCount[]? Outcomes { get; init; }
+    public required FindingOutcomesOutcomeCount[] Outcomes { get; init; }
 
     [JsonPropertyName("post_merge")]
-    public FindingOutcomesPostMergeCounts? PostMerge { get; init; }
+    public required FindingOutcomesPostMergeCounts PostMerge { get; init; }
 
     [JsonPropertyName("published")]
-    public long? Published { get; init; }
+    public required long Published { get; init; }
 
     [JsonPropertyName("to")]
-    public string? To { get; init; }
+    public required string To { get; init; }
 }
 
 public sealed class FindingOutcomesFixedEvidence
 {
     [JsonPropertyName("code_changed")]
-    public long? CodeChanged { get; init; }
+    public required long CodeChanged { get; init; }
 
     [JsonPropertyName("reply_only")]
-    public long? ReplyOnly { get; init; }
+    public required long ReplyOnly { get; init; }
 
     [JsonPropertyName("verified")]
-    public long? Verified { get; init; }
+    public required long Verified { get; init; }
 }
 
 public sealed class FindingOutcomesOutcomeCount
 {
     [JsonPropertyName("count")]
-    public long? Count { get; init; }
+    public required long Count { get; init; }
 
     [JsonPropertyName("drilldown")]
-    public FindingOutcomesDrilldown? Drilldown { get; init; }
+    public required FindingOutcomesDrilldown Drilldown { get; init; }
 
     [JsonPropertyName("evidence")]
-    public FindingOutcomesFixedEvidence? Evidence { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FindingOutcomesFixedEvidence>))]
+    public Optional<FindingOutcomesFixedEvidence?> Evidence { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required FindingOutcomesOutcome Outcome { get; init; }
 
     [JsonPropertyName("validation_sources")]
-    public FindingOutcomesValidationSources? ValidationSources { get; init; }
+    public required FindingOutcomesValidationSources ValidationSources { get; init; }
 }
 
 public sealed class FindingOutcomesPostMergeCount
 {
     [JsonPropertyName("count")]
-    public long? Count { get; init; }
+    public required long Count { get; init; }
 
     [JsonPropertyName("drilldown")]
-    public FindingOutcomesDrilldown? Drilldown { get; init; }
+    public required FindingOutcomesDrilldown Drilldown { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required FindingOutcomesPostMergeOutcome Outcome { get; init; }
 }
 
 public sealed class FindingOutcomesPostMergeCounts
 {
     [JsonPropertyName("judged")]
-    public long? Judged { get; init; }
+    public required long Judged { get; init; }
 
     [JsonPropertyName("outcomes")]
-    public FindingOutcomesPostMergeCount[]? Outcomes { get; init; }
+    public required FindingOutcomesPostMergeCount[] Outcomes { get; init; }
 }
 
 public sealed class FindingOutcomesValidationSources
 {
     [JsonPropertyName("console")]
-    public long? Console { get; init; }
+    public required long Console { get; init; }
 
     [JsonPropertyName("github_reply")]
-    public long? GithubReply { get; init; }
+    public required long GithubReply { get; init; }
 
     [JsonPropertyName("gitlab_reply")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long? GitlabReply { get; init; }
 
     [JsonPropertyName("proofline")]
-    public long? Proofline { get; init; }
+    public required long Proofline { get; init; }
 }
 
 public sealed class FindingPlacementView
 {
     [JsonPropertyName("placement")]
-    public string? Placement { get; init; }
+    public required FindingPlacement Placement { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required string Reason { get; init; }
 
     [JsonPropertyName("repeated_decline")]
-    public string? RepeatedDecline { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<RepeatedDecline?>))]
+    public Optional<RepeatedDecline?> RepeatedDecline { get; init; }
 }
 
 public sealed class FindingPromotionView
 {
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Detail { get; init; }
 
     [JsonPropertyName("promoted_by_login")]
-    public string? PromotedByLogin { get; init; }
+    public required string PromotedByLogin { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 }
 
 public sealed class FindingRuleIncidentView
 {
     [JsonPropertyName("check")]
-    public string? Check { get; init; }
+    public required string Check { get; init; }
 
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("condition")]
-    public string? Condition { get; init; }
+    public required string Condition { get; init; }
 
     [JsonPropertyName("investigation_id")]
-    public string? InvestigationId { get; init; }
+    public required string InvestigationId { get; init; }
 }
 
 public sealed class FindingRuleRefView
 {
     [JsonPropertyName("key")]
-    public string? Key { get; init; }
+    public required string Key { get; init; }
 
     [JsonPropertyName("revisions")]
-    public FindingRuleRevisionView[]? Revisions { get; init; }
+    public required FindingRuleRevisionView[] Revisions { get; init; }
 }
 
 public sealed class FindingRuleRevisionView
 {
     [JsonPropertyName("blocks_merge")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? BlocksMerge { get; init; }
 
     [JsonPropertyName("enterprise_name")]
-    public string? EnterpriseName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> EnterpriseName { get; init; }
 
     [JsonPropertyName("enterprise_rule")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? EnterpriseRule { get; init; }
 
     [JsonPropertyName("incident")]
-    public FindingRuleIncidentView? Incident { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FindingRuleIncidentView>))]
+    public Optional<FindingRuleIncidentView?> Incident { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> Revision { get; init; }
 
     [JsonPropertyName("scope")]
-    public string? Scope { get; init; }
+    public required string Scope { get; init; }
 
     [JsonPropertyName("source")]
-    public string? Source { get; init; }
+    public required RuleSource Source { get; init; }
 }
 
 public sealed class FindingSupport
 {
     [JsonPropertyName("evidence_refs")]
-    public CustomerEvidenceRef[]? EvidenceRefs { get; init; }
+    public required CustomerEvidenceRef[] EvidenceRefs { get; init; }
 
     [JsonPropertyName("explanation")]
-    public UntrustedText? Explanation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<UntrustedText>))]
+    public Optional<UntrustedText?> Explanation { get; init; }
 }
 
 public sealed class FindingValidationsExportRow
 {
     [JsonPropertyName("actor_github_user_id")]
-    public long? ActorGithubUserId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> ActorGithubUserId { get; init; }
 
     [JsonPropertyName("actor_gitlab_host")]
-    public string? ActorGitlabHost { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ActorGitlabHost { get; init; }
 
     [JsonPropertyName("actor_gitlab_user_id")]
-    public long? ActorGitlabUserId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> ActorGitlabUserId { get; init; }
 
     [JsonPropertyName("actor_login")]
-    public string? ActorLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ActorLogin { get; init; }
 
     [JsonPropertyName("actor_user_id")]
-    public string? ActorUserId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ActorUserId { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("dataset_version")]
-    public long? DatasetVersion { get; init; }
+    public required long DatasetVersion { get; init; }
 
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> EnvironmentId { get; init; }
 
     [JsonPropertyName("expires_at")]
-    public string? ExpiresAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ExpiresAt { get; init; }
 
     [JsonPropertyName("finding_id")]
-    public string? FindingId { get; init; }
+    public required string FindingId { get; init; }
 
     [JsonPropertyName("lane")]
-    public string? Lane { get; init; }
+    public required ExportFindingLane Lane { get; init; }
 
     [JsonPropertyName("organization_id")]
-    public string? OrganizationId { get; init; }
+    public required string OrganizationId { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryId { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("source")]
-    public string? Source { get; init; }
+    public required ExportValidationSource Source { get; init; }
 
     [JsonPropertyName("validation")]
-    public string? Validation { get; init; }
+    public required ExportValidation Validation { get; init; }
 
     [JsonPropertyName("validation_id")]
-    public string? ValidationId { get; init; }
+    public required string ValidationId { get; init; }
 }
 
 public sealed class FindingsExportRow
 {
     [JsonPropertyName("assessment_id")]
-    public string? AssessmentId { get; init; }
+    public required string AssessmentId { get; init; }
 
     [JsonPropertyName("claim")]
-    public string? Claim { get; init; }
+    public required string Claim { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("dataset_version")]
-    public long? DatasetVersion { get; init; }
+    public required long DatasetVersion { get; init; }
 
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> EnvironmentId { get; init; }
 
     [JsonPropertyName("evidence_refs")]
-    public ExportEvidenceRef[]? EvidenceRefs { get; init; }
+    public required ExportEvidenceRef[] EvidenceRefs { get; init; }
 
     [JsonPropertyName("finding_id")]
-    public string? FindingId { get; init; }
+    public required string FindingId { get; init; }
 
     [JsonPropertyName("impact")]
-    public string? Impact { get; init; }
+    public required string Impact { get; init; }
 
     [JsonPropertyName("lane")]
-    public string? Lane { get; init; }
+    public required ExportFindingLane Lane { get; init; }
 
     [JsonPropertyName("lifecycle_state")]
-    public string? LifecycleState { get; init; }
+    public required ExportFindingLifecycle LifecycleState { get; init; }
 
     [JsonPropertyName("organization_id")]
-    public string? OrganizationId { get; init; }
+    public required string OrganizationId { get; init; }
 
     [JsonPropertyName("remediation")]
-    public string? Remediation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Remediation { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryId { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("risk_domain")]
-    public string? RiskDomain { get; init; }
+    public required string RiskDomain { get; init; }
 
     [JsonPropertyName("series_id")]
-    public string? SeriesId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SeriesId { get; init; }
 
     [JsonPropertyName("severity")]
-    public string? Severity { get; init; }
+    public required ExportFindingSeverity Severity { get; init; }
 }
 
 public sealed class FixRuleScope
 {
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    public required string EnvironmentId { get; init; }
 
     [JsonPropertyName("finding_classes")]
-    public string[]? FindingClasses { get; init; }
+    public required AutomaticFixFindingClass[] FindingClasses { get; init; }
 
     [JsonPropertyName("max_open_pull_requests")]
-    public long? MaxOpenPullRequests { get; init; }
+    public required long MaxOpenPullRequests { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 
     [JsonPropertyName("request_scan_confirmations")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? RequestScanConfirmations { get; init; }
 }
 
 public sealed class FoundReview
 {
     [JsonPropertyName("audit_mode")]
-    public string? AuditMode { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FoundReviewAuditMode?>))]
+    public Optional<FoundReviewAuditMode?> AuditMode { get; init; }
 
     [JsonPropertyName("head_commit_sha")]
-    public string? HeadCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadCommitSha { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required FoundReviewKind Kind { get; init; }
 
     [JsonPropertyName("pull_request_number")]
-    public long? PullRequestNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> PullRequestNumber { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required FoundReviewStatus Status { get; init; }
 }
 
 public sealed class FoundReviews
 {
     [JsonPropertyName("items")]
-    public FoundReview[]? Items { get; init; }
+    public required FoundReview[] Items { get; init; }
 
     [JsonPropertyName("truncated")]
-    public bool? Truncated { get; init; }
+    public required bool Truncated { get; init; }
 }
 
 public sealed class IgnoredFileSetting
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("key")]
-    public string? Key { get; init; }
+    public required string Key { get; init; }
 
     [JsonPropertyName("line")]
-    public long? Line { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> Line { get; init; }
 
     [JsonPropertyName("locked_by")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public JsonElement? LockedBy { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required string Reason { get; init; }
 }
 
 public sealed class InheritedRulePage
 {
     [JsonPropertyName("enterprise_name")]
-    public string? EnterpriseName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> EnterpriseName { get; init; }
 
     [JsonPropertyName("items")]
-    public EnterpriseRule[]? Items { get; init; }
+    public required EnterpriseRule[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
+}
+
+public sealed class InvalidConfigurationProblemInvalidConfiguration
+{
+    [JsonPropertyName("detail")]
+    public required string Detail { get; init; }
+
+    [JsonPropertyName("errors")]
+    public required ConfigurationViolation[] Errors { get; init; }
+
+    [JsonPropertyName("status")]
+    public required long Status { get; init; }
+
+    [JsonPropertyName("title")]
+    public required string Title { get; init; }
+
+    [JsonPropertyName("type")]
+    public string Type { get => "urn:proofline:api:v2:invalid_configuration"; init { if (value != "urn:proofline:api:v2:invalid_configuration") throw new JsonException(); } }
 }
 
 public sealed class InvalidFileValidationRequest
 {
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    public required string Detail { get; init; }
 
     [JsonPropertyName("status")]
-    public long? Status { get; init; }
+    public required long Status { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
 
     [JsonPropertyName("type")]
-    public string? Type { get; init; }
+    public string Type { get => "urn:proofline:api:v2:invalid_request"; init { if (value != "urn:proofline:api:v2:invalid_request") throw new JsonException(); } }
 }
 
 public sealed class InvalidPlanRequestProblem
 {
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
-
-    [JsonPropertyName("status")]
-    public long? Status { get; init; }
+    public required string Detail { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
+
+    [JsonPropertyName("status")]
+    public int Status { get => 400; init { if (value != 400) throw new JsonException(); } }
 
     [JsonPropertyName("type")]
-    public string? Type { get; init; }
+    public string Type { get => "urn:proofline:api:v2:invalid_request"; init { if (value != "urn:proofline:api:v2:invalid_request") throw new JsonException(); } }
 }
 
 public sealed class KianInventorySyncStatus
 {
     [JsonPropertyName("kian_authority_recorded_at")]
-    public string? KianAuthorityRecordedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> KianAuthorityRecordedAt { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Outcome { get; init; }
 
     [JsonPropertyName("qualified_for_authority")]
-    public bool? QualifiedForAuthority { get; init; }
+    public required bool QualifiedForAuthority { get; init; }
 
     [JsonPropertyName("resource_count")]
-    public long? ResourceCount { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> ResourceCount { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required KianSyncState Status { get; init; }
 
     [JsonPropertyName("synced_at")]
-    public string? SyncedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SyncedAt { get; init; }
 
     [JsonPropertyName("workflow_id")]
-    public string? WorkflowId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> WorkflowId { get; init; }
 }
 
 public sealed class LearningDecisionHandoff
 {
     [JsonPropertyName("confirmation_url")]
-    public string? ConfirmationUrl { get; init; }
+    public required string ConfirmationUrl { get; init; }
 
     [JsonPropertyName("decision")]
-    public string? Decision { get; init; }
+    public required LearningDecisionAction Decision { get; init; }
 
     [JsonPropertyName("learning_id")]
-    public string? LearningId { get; init; }
+    public required string LearningId { get; init; }
 
     [JsonPropertyName("learning_state")]
-    public string? LearningState { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public HandoffLearningState? LearningState { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    public required string RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 
     [JsonPropertyName("returned")]
-    public LearningReturn? Returned { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<LearningReturn>))]
+    public Optional<LearningReturn?> Returned { get; init; }
 
     [JsonPropertyName("reviews_read_review_md")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? ReviewsReadReviewMd { get; init; }
 
     [JsonPropertyName("sentence")]
-    public string? Sentence { get; init; }
+    public required string Sentence { get; init; }
 
     [JsonPropertyName("source_provider")]
-    public string? SourceProvider { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ChangeProvider? SourceProvider { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required HandoffStatus Status { get; init; }
 }
 
 public sealed class LearningDecisionRequest
 {
     [JsonPropertyName("decision")]
-    public string? Decision { get; init; }
+    public required LearningDecisionAction Decision { get; init; }
 }
 
 public sealed class LearningEvidence
 {
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required LearningEvidenceKind Kind { get; init; }
 
     [JsonPropertyName("label")]
-    public string? Label { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Label { get; init; }
 
     [JsonPropertyName("source_id")]
-    public string? SourceId { get; init; }
+    public required string SourceId { get; init; }
 
     [JsonPropertyName("url")]
-    public string? Url { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Url { get; init; }
 }
 
 public sealed class LearningItem
 {
     [JsonPropertyName("evidence")]
-    public LearningEvidence[]? Evidence { get; init; }
+    public required LearningEvidence[] Evidence { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("last_confirmed_at")]
-    public string? LastConfirmedAt { get; init; }
+    public required string LastConfirmedAt { get; init; }
 
     [JsonPropertyName("returned")]
-    public LearningReturn? Returned { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<LearningReturn>))]
+    public Optional<LearningReturn?> Returned { get; init; }
 
     [JsonPropertyName("review_md_move")]
-    public LearningMoveReference? ReviewMdMove { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<LearningMoveReference>))]
+    public Optional<LearningMoveReference?> ReviewMdMove { get; init; }
 
     [JsonPropertyName("scope")]
-    public JsonElement? Scope { get; init; }
+    public required LearningScope Scope { get; init; }
 
     [JsonPropertyName("sentence")]
-    public string? Sentence { get; init; }
+    public required string Sentence { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required LearningStatus Status { get; init; }
 }
 
 public sealed class LearningMoveReference
 {
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("pull_request_url")]
-    public string? PullRequestUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestUrl { get; init; }
 
     [JsonPropertyName("source_provider")]
-    public string? SourceProvider { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ChangeProvider? SourceProvider { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required ReviewMdMoveStatus Status { get; init; }
 }
 
 public sealed class LearningPage
 {
     [JsonPropertyName("items")]
-    public LearningItem[]? Items { get; init; }
+    public required LearningItem[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 
     [JsonPropertyName("reviews_read_review_md")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? ReviewsReadReviewMd { get; init; }
 }
 
 public sealed class LearningReturn
 {
     [JsonPropertyName("failure")]
-    public string? Failure { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Failure { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required LearningReturnReason Reason { get; init; }
 }
 
 public sealed class LearningReviewMdMove
 {
     [JsonPropertyName("failure")]
-    public string? Failure { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Failure { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("pull_request_url")]
-    public string? PullRequestUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestUrl { get; init; }
 
     [JsonPropertyName("source_provider")]
-    public string? SourceProvider { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ChangeProvider? SourceProvider { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required ReviewMdMoveStatus Status { get; init; }
+}
+
+public sealed class LearningScopeOrganization
+{
+    [JsonPropertyName("kind")]
+    public string Kind { get => "organization"; init { if (value != "organization") throw new JsonException(); } }
+}
+
+public sealed class LearningScopeRepository
+{
+    [JsonPropertyName("repository_id")]
+    public required string RepositoryId { get; init; }
+
+    [JsonPropertyName("kind")]
+    public string Kind { get => "repository"; init { if (value != "repository") throw new JsonException(); } }
 }
 
 public sealed class LinkedCloudConnection
 {
     [JsonPropertyName("account_id")]
-    public string? AccountId { get; init; }
+    public required string AccountId { get; init; }
 
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DisplayName { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    public required CloudConnectionProvider Provider { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 }
 
 public sealed class LinkedIssueCapture
 {
     [JsonPropertyName("captured_count")]
-    public long? CapturedCount { get; init; }
+    public required long CapturedCount { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required LinkedIssueOutcome Outcome { get; init; }
 }
 
 public sealed class LocalReverification
 {
     [JsonPropertyName("checks")]
-    public JsonElement? Checks { get; init; }
+    public required JsonElement Checks { get; init; }
 
     [JsonPropertyName("finding_id")]
-    public string? FindingId { get; init; }
+    public required string FindingId { get; init; }
 
     [JsonPropertyName("iteration")]
-    public long? Iteration { get; init; }
+    public required long Iteration { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required LocalReverificationOutcome Outcome { get; init; }
 
     [JsonPropertyName("stored_check")]
-    public LocalStoredCheck? StoredCheck { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<LocalStoredCheck>))]
+    public Optional<LocalStoredCheck?> StoredCheck { get; init; }
 }
 
 public sealed class LocalStoredCheck
 {
     [JsonPropertyName("check_id")]
-    public string? CheckId { get; init; }
+    public required string CheckId { get; init; }
 
     [JsonPropertyName("command")]
-    public string? Command { get; init; }
+    public required string Command { get; init; }
 
     [JsonPropertyName("last_result")]
-    public StoredCheckResult? LastResult { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<StoredCheckResult>))]
+    public Optional<StoredCheckResult?> LastResult { get; init; }
 }
 
 public sealed class MatchedLocalFinding
 {
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("finding_id")]
-    public string? FindingId { get; init; }
+    public required string FindingId { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 }
 
 public sealed class MemoryChange
 {
     [JsonPropertyName("after")]
-    public string? After { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> After { get; init; }
 
     [JsonPropertyName("before")]
-    public string? Before { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Before { get; init; }
 
     [JsonPropertyName("sha")]
-    public string? Sha { get; init; }
+    public required string Sha { get; init; }
 }
 
 public sealed class MemoryEntry
 {
     [JsonPropertyName("bytes")]
-    public long? Bytes { get; init; }
+    public required long Bytes { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 
     [JsonPropertyName("retired")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Retired { get; init; }
 
     [JsonPropertyName("scope_name")]
-    public string? ScopeName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ScopeName { get; init; }
 }
 
 public sealed class MemoryFileView
 {
     [JsonPropertyName("can_promote")]
-    public bool? CanPromote { get; init; }
+    public required bool CanPromote { get; init; }
 
     [JsonPropertyName("can_retire")]
-    public bool? CanRetire { get; init; }
+    public required bool CanRetire { get; init; }
 
     [JsonPropertyName("change")]
-    public MemoryChange? Change { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<MemoryChange>))]
+    public Optional<MemoryChange?> Change { get; init; }
 
     [JsonPropertyName("content")]
-    public string? Content { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Content { get; init; }
 
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    public required string HeadSha { get; init; }
 
     [JsonPropertyName("history")]
-    public MemoryRevision[]? History { get; init; }
+    public required MemoryRevision[] History { get; init; }
 
     [JsonPropertyName("history_position")]
-    public string? HistoryPosition { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HistoryPosition { get; init; }
 
     [JsonPropertyName("history_truncated")]
-    public bool? HistoryTruncated { get; init; }
+    public required bool HistoryTruncated { get; init; }
 
     [JsonPropertyName("next_history_cursor")]
-    public string? NextHistoryCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextHistoryCursor { get; init; }
 
     [JsonPropertyName("retired")]
-    public bool? Retired { get; init; }
+    public required bool Retired { get; init; }
 }
 
 public sealed class MemoryGroups
 {
     [JsonPropertyName("decisions")]
-    public MemoryEntry[]? Decisions { get; init; }
+    public required MemoryEntry[] Decisions { get; init; }
 
     [JsonPropertyName("helpers")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public MemoryHelperEntry[]? Helpers { get; init; }
 
     [JsonPropertyName("kian_runtime")]
-    public MemoryEntry[]? KianRuntime { get; init; }
+    public required MemoryEntry[] KianRuntime { get; init; }
 
     [JsonPropertyName("observations")]
-    public MemoryEntry[]? Observations { get; init; }
+    public required MemoryEntry[] Observations { get; init; }
 
     [JsonPropertyName("policy")]
-    public MemoryEntry[]? Policy { get; init; }
+    public required MemoryEntry[] Policy { get; init; }
 }
 
 public sealed class MemoryHelperEntry
 {
     [JsonPropertyName("bytes")]
-    public long? Bytes { get; init; }
+    public required long Bytes { get; init; }
 
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("decision")]
-    public string? Decision { get; init; }
+    public required MemoryHelperDecision Decision { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 
     [JsonPropertyName("scope_name")]
-    public string? ScopeName { get; init; }
+    public required string ScopeName { get; init; }
 
     [JsonPropertyName("source_path")]
-    public string? SourcePath { get; init; }
+    public required string SourcePath { get; init; }
 
     [JsonPropertyName("symbol")]
-    public string? Symbol { get; init; }
+    public required string Symbol { get; init; }
 }
 
 public sealed class MemoryRevision
 {
     [JsonPropertyName("committed_at")]
-    public string? CommittedAt { get; init; }
+    public required string CommittedAt { get; init; }
 
     [JsonPropertyName("sha")]
-    public string? Sha { get; init; }
+    public required string Sha { get; init; }
 }
 
 public sealed class MemoryTree
 {
     [JsonPropertyName("can_add_policy")]
-    public bool? CanAddPolicy { get; init; }
+    public required bool CanAddPolicy { get; init; }
 
     [JsonPropertyName("groups")]
-    public MemoryGroups? Groups { get; init; }
+    public required MemoryGroups Groups { get; init; }
 
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadSha { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class ModelAvailability
 {
     [JsonPropertyName("managed_model")]
-    public string? ManagedModel { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ManagedModel { get; init; }
 
     [JsonPropertyName("selectable_providers")]
-    public string[]? SelectableProviders { get; init; }
+    public required LlmProvider[] SelectableProviders { get; init; }
 }
 
 public sealed class ModelKeyStatus
 {
     [JsonPropertyName("configured")]
-    public bool? Configured { get; init; }
+    public required bool Configured { get; init; }
 
     [JsonPropertyName("provider_rejected_at")]
-    public string? ProviderRejectedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ProviderRejectedAt { get; init; }
 
     [JsonPropertyName("source")]
-    public string? Source { get; init; }
+    public required ModelKeyStatusSource Source { get; init; }
 }
 
 public sealed class ModelWarning
 {
     [JsonPropertyName("cause")]
-    public string? Cause { get; init; }
+    public required string Cause { get; init; }
 
     [JsonPropertyName("reason_code")]
-    public string? ReasonCode { get; init; }
+    public required string ReasonCode { get; init; }
 }
 
 public sealed class NotAssessedView
 {
     [JsonPropertyName("environment_display_name")]
-    public string? EnvironmentDisplayName { get; init; }
+    public required string EnvironmentDisplayName { get; init; }
 
     [JsonPropertyName("incompleteness_kind")]
-    public string? IncompletenessKind { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> IncompletenessKind { get; init; }
 }
 
 public sealed class NotificationChoiceChange
 {
     [JsonPropertyName("channel")]
-    public string? Channel { get; init; }
+    public required NotificationChannel Channel { get; init; }
 
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public required bool? Enabled { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required NotificationKind Kind { get; init; }
 }
 
 public sealed class NotificationDefault
 {
     [JsonPropertyName("catalog_default")]
-    public bool? CatalogDefault { get; init; }
+    public required bool CatalogDefault { get; init; }
 
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<bool?>))]
+    public Optional<bool?> Enabled { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required NotificationKind Kind { get; init; }
 }
 
 public sealed class NotificationDefaultPatch
 {
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<bool?>))]
+    public Optional<bool?> Enabled { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required NotificationKind Kind { get; init; }
 }
 
 public sealed class NotificationDefaults
 {
     [JsonPropertyName("defaults")]
-    public NotificationDefault[]? Defaults { get; init; }
+    public required NotificationDefault[] Defaults { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 }
 
 public sealed class NotificationEmailDomainPage
 {
     [JsonPropertyName("items")]
-    public string[]? Items { get; init; }
+    public required string[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class NotificationGoogleConsent
 {
     [JsonPropertyName("url")]
-    public string? Url { get; init; }
+    public required string Url { get; init; }
 }
 
 public sealed class NotificationGoogleLink
 {
     [JsonPropertyName("email")]
-    public string? Email { get; init; }
+    public required string Email { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("linked_at")]
-    public string? LinkedAt { get; init; }
+    public required string LinkedAt { get; init; }
 }
 
 public sealed class NotificationGoogleLinkAvailability
 {
     [JsonPropertyName("configured")]
-    public bool? Configured { get; init; }
+    public required bool Configured { get; init; }
 }
 
 public sealed class NotificationGoogleStatus
 {
     [JsonPropertyName("configured")]
-    public bool? Configured { get; init; }
+    public required bool Configured { get; init; }
 
     [JsonPropertyName("link")]
-    public NotificationGoogleLink? Link { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<NotificationGoogleLink>))]
+    public Optional<NotificationGoogleLink?> Link { get; init; }
 }
 
 public sealed class OpenFindingCounts
 {
     [JsonPropertyName("serious")]
-    public long? Serious { get; init; }
+    public required long Serious { get; init; }
 
     [JsonPropertyName("warning")]
-    public long? Warning { get; init; }
+    public required long Warning { get; init; }
 }
 
 public sealed class OpenItemEnvironment
 {
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    public required string DisplayName { get; init; }
 
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    public required string EnvironmentId { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required OpenItemsGapReason Reason { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required OpenItemsReviewStatus Status { get; init; }
+}
+
+public sealed class OpenItemsThreadsKnown
+{
+    [JsonPropertyName("observed_at")]
+    public required string ObservedAt { get; init; }
+
+    [JsonPropertyName("open_finding_threads")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? OpenFindingThreads { get; init; }
+
+    [JsonPropertyName("unresolved_count")]
+    public required long UnresolvedCount { get; init; }
+
+    [JsonPropertyName("unresolved_urls")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? UnresolvedUrls { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get => "KNOWN"; init { if (value != "KNOWN") throw new JsonException(); } }
+}
+
+public sealed class OpenItemsThreadsUnknown
+{
+    [JsonPropertyName("reason")]
+    public required OpenItemsThreadUnknown Reason { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get => "UNKNOWN"; init { if (value != "UNKNOWN") throw new JsonException(); } }
 }
 
 public sealed class OpenItemsView
 {
     [JsonPropertyName("accepted_risks")]
-    public long? AcceptedRisks { get; init; }
+    public required long AcceptedRisks { get; init; }
 
     [JsonPropertyName("earlier_findings")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public EarlierOpenFinding[]? EarlierFindings { get; init; }
 
     [JsonPropertyName("not_assessed")]
-    public NotAssessedView[]? NotAssessed { get; init; }
+    public required NotAssessedView[] NotAssessed { get; init; }
 
     [JsonPropertyName("open_findings")]
-    public long? OpenFindings { get; init; }
+    public required long OpenFindings { get; init; }
 
     [JsonPropertyName("serious_findings")]
-    public long? SeriousFindings { get; init; }
+    public required long SeriousFindings { get; init; }
 }
 
 public sealed class OrganizationApiKey
 {
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("created_by_login")]
-    public string? CreatedByLogin { get; init; }
+    public required string CreatedByLogin { get; init; }
 
     [JsonPropertyName("created_by_name")]
-    public string? CreatedByName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CreatedByName { get; init; }
 
     [JsonPropertyName("expires_at")]
-    public string? ExpiresAt { get; init; }
+    public required string ExpiresAt { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("last_used_at")]
-    public string? LastUsedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> LastUsedAt { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 }
 
 public sealed class OrganizationApiKeyPage
 {
     [JsonPropertyName("items")]
-    public OrganizationApiKey[]? Items { get; init; }
+    public required OrganizationApiKey[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class OrganizationBilling
 {
     [JsonPropertyName("monthly_credit_limit")]
-    public long? MonthlyCreditLimit { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> MonthlyCreditLimit { get; init; }
 
     [JsonPropertyName("period_start")]
-    public string? PeriodStart { get; init; }
+    public required string PeriodStart { get; init; }
 
     [JsonPropertyName("used_microcredits")]
-    public long? UsedMicrocredits { get; init; }
+    public required long UsedMicrocredits { get; init; }
 }
 
 public sealed class OrganizationConnectionRow
 {
     [JsonPropertyName("account_display_name")]
-    public string? AccountDisplayName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AccountDisplayName { get; init; }
 
     [JsonPropertyName("account_id")]
-    public string? AccountId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AccountId { get; init; }
 
     [JsonPropertyName("connection_id")]
-    public string? ConnectionId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ConnectionId { get; init; }
 
     [JsonPropertyName("group")]
-    public string? Group { get; init; }
+    public required OrganizationConnectionGroup Group { get; init; }
 
     [JsonPropertyName("installation_settings_url")]
-    public string? InstallationSettingsUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> InstallationSettingsUrl { get; init; }
 
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    public required string Provider { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Reason { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Revision { get; init; }
 
     [JsonPropertyName("service_display_name")]
-    public string? ServiceDisplayName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ServiceDisplayName { get; init; }
 
     [JsonPropertyName("state")]
-    public string? State { get; init; }
+    public required OrganizationConnectionState State { get; init; }
 }
 
 public sealed class OrganizationConnections
 {
     [JsonPropertyName("items")]
-    public OrganizationConnectionRow[]? Items { get; init; }
+    public required OrganizationConnectionRow[] Items { get; init; }
 }
 
 public sealed class OrganizationMember
 {
     [JsonPropertyName("avatar_url")]
-    public string? AvatarUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AvatarUrl { get; init; }
 
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DisplayName { get; init; }
 
     [JsonPropertyName("login")]
-    public string? Login { get; init; }
+    public required string Login { get; init; }
 
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    public required string Provider { get; init; }
 
     [JsonPropertyName("provider_host")]
-    public string? ProviderHost { get; init; }
+    public required string ProviderHost { get; init; }
 
     [JsonPropertyName("provider_object_id")]
-    public string? ProviderObjectId { get; init; }
+    public required string ProviderObjectId { get; init; }
 
     [JsonPropertyName("role")]
-    public string? Role { get; init; }
+    public required OrganizationMemberRole Role { get; init; }
 
     [JsonPropertyName("seat")]
-    public bool? Seat { get; init; }
+    public required bool Seat { get; init; }
 }
 
 public sealed class OrganizationMemberPage
 {
     [JsonPropertyName("items")]
-    public OrganizationMember[]? Items { get; init; }
+    public required OrganizationMember[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class OrganizationRule
 {
     [JsonPropertyName("blocks_merge")]
-    public bool? BlocksMerge { get; init; }
+    public required bool BlocksMerge { get; init; }
 
     [JsonPropertyName("languages")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string[]? Languages { get; init; }
 
     [JsonPropertyName("markdown")]
-    public string? Markdown { get; init; }
+    public required string Markdown { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("path_globs")]
-    public string[]? PathGlobs { get; init; }
+    public required string[] PathGlobs { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    public required long Revision { get; init; }
 }
 
 public sealed class OrganizationRuleEntry
 {
     [JsonPropertyName("blocks_merge")]
-    public bool? BlocksMerge { get; init; }
+    public required bool BlocksMerge { get; init; }
 
     [JsonPropertyName("languages")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string[]? Languages { get; init; }
 
     [JsonPropertyName("markdown")]
-    public string? Markdown { get; init; }
+    public required string Markdown { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("path_globs")]
-    public string[]? PathGlobs { get; init; }
+    public required string[] PathGlobs { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    public required long Revision { get; init; }
 
     [JsonPropertyName("shadowed_by")]
-    public string? ShadowedBy { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ShadowedBy { get; init; }
 }
 
 public sealed class OrganizationRulePage
 {
     [JsonPropertyName("items")]
-    public OrganizationRuleEntry[]? Items { get; init; }
+    public required OrganizationRuleEntry[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class OrganizationSetupStatus
 {
     [JsonPropertyName("gaps")]
-    public SetupGap[]? Gaps { get; init; }
+    public required SetupGap[] Gaps { get; init; }
 
     [JsonPropertyName("github_app_install_url")]
-    public string? GithubAppInstallUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> GithubAppInstallUrl { get; init; }
 
     [JsonPropertyName("github_repository_access_url")]
-    public string? GithubRepositoryAccessUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> GithubRepositoryAccessUrl { get; init; }
 }
 
 public sealed class OrganizationSource
 {
     [JsonPropertyName("host")]
-    public string? Host { get; init; }
+    public required string Host { get; init; }
 
     [JsonPropertyName("namespace_url")]
-    public string? NamespaceUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NamespaceUrl { get; init; }
 
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    public required string Provider { get; init; }
 }
 
 public sealed class OrganizationSsoStatus
 {
     [JsonPropertyName("configured")]
-    public bool? Configured { get; init; }
+    public required bool Configured { get; init; }
 
     [JsonPropertyName("provider_display_name")]
-    public string? ProviderDisplayName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ProviderDisplayName { get; init; }
 
     [JsonPropertyName("required")]
-    public bool? Required { get; init; }
+    public required bool Required { get; init; }
 }
 
 public sealed class OrganizationSummary
 {
     [JsonPropertyName("avatar_url")]
-    public string? AvatarUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AvatarUrl { get; init; }
 
     [JsonPropertyName("billing")]
-    public OrganizationSummaryBilling? Billing { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<OrganizationSummaryBilling>))]
+    public Optional<OrganizationSummaryBilling?> Billing { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("login")]
-    public string? Login { get; init; }
+    public required string Login { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 }
 
 public sealed class OrganizationSummaryBilling
 {
     [JsonPropertyName("credit_balance_microcredits")]
-    public long? CreditBalanceMicrocredits { get; init; }
+    public required long CreditBalanceMicrocredits { get; init; }
 
     [JsonPropertyName("plan")]
-    public string? Plan { get; init; }
+    public required string Plan { get; init; }
 
     [JsonPropertyName("seats_available")]
-    public long? SeatsAvailable { get; init; }
+    public required long SeatsAvailable { get; init; }
 
     [JsonPropertyName("seats_used")]
-    public long? SeatsUsed { get; init; }
+    public required long SeatsUsed { get; init; }
 }
 
 public sealed class PassProjection
 {
     [JsonPropertyName("model_binding")]
-    public string? ModelBinding { get; init; }
+    public required string ModelBinding { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 }
 
 public sealed class PatchReviewRequest
 {
     [JsonPropertyName("base_commit_sha")]
-    public string? BaseCommitSha { get; init; }
+    public required string BaseCommitSha { get; init; }
 
     [JsonPropertyName("patch")]
-    public string? Patch { get; init; }
+    public required string Patch { get; init; }
 
     [JsonPropertyName("trigger_source")]
-    public string? TriggerSource { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<PatchTriggerSource?>))]
+    public Optional<PatchTriggerSource?> TriggerSource { get; init; }
 
     [JsonPropertyName("verify_finding_ids")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string[]? VerifyFindingIds { get; init; }
 }
 
 public sealed class PatchReviewResponse
 {
     [JsonPropertyName("existing")]
-    public bool? Existing { get; init; }
+    public required bool Existing { get; init; }
 
     [JsonPropertyName("patch_digest")]
-    public string? PatchDigest { get; init; }
+    public required string PatchDigest { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("verify")]
-    public PatchVerification[]? Verify { get; init; }
+    public required PatchVerification[] Verify { get; init; }
 }
 
 public sealed class PatchVerification
 {
     [JsonPropertyName("finding_id")]
-    public string? FindingId { get; init; }
+    public required string FindingId { get; init; }
 
     [JsonPropertyName("iteration")]
-    public long? Iteration { get; init; }
+    public required long Iteration { get; init; }
 }
 
 public sealed class PersonalNotificationChannels
 {
     [JsonPropertyName("EMAIL")]
-    public PersonalNotificationChoice? EMAIL { get; init; }
+    public required PersonalNotificationChoice EMAIL { get; init; }
 
     [JsonPropertyName("INBOX")]
-    public PersonalNotificationChoice? INBOX { get; init; }
+    public required PersonalNotificationChoice INBOX { get; init; }
 }
 
 public sealed class PersonalNotificationChoice
 {
     [JsonPropertyName("available")]
-    public bool? Available { get; init; }
+    public required bool Available { get; init; }
 
     [JsonPropertyName("default")]
-    public bool? Default { get; init; }
+    public required bool Default { get; init; }
 
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    public required bool Enabled { get; init; }
 
     [JsonPropertyName("override")]
-    public bool? Override { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public required bool? Override { get; init; }
 }
 
 public sealed class PersonalNotificationEmail
 {
     [JsonPropertyName("address")]
-    public string? Address { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public required string? Address { get; init; }
 
     [JsonPropertyName("addresses")]
-    public string[]? Addresses { get; init; }
+    public required string[] Addresses { get; init; }
 
     [JsonPropertyName("routed")]
-    public bool? Routed { get; init; }
+    public required bool Routed { get; init; }
 }
 
 public sealed class PersonalNotificationEmailPatch
 {
     [JsonPropertyName("email")]
-    public string? Email { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public required string? Email { get; init; }
+}
+
+public sealed class PersonalNotificationPatchChange
+{
+    [JsonPropertyName("change")]
+    public required NotificationChoiceChange Change { get; init; }
 }
 
 public sealed class PersonalNotificationRevision
 {
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 }
 
 public sealed class PersonalNotificationSettings
 {
     [JsonPropertyName("choices")]
-    public JsonElement? Choices { get; init; }
+    public required Dictionary<string, PersonalNotificationChannels> Choices { get; init; }
 
     [JsonPropertyName("email")]
-    public PersonalNotificationEmail? Email { get; init; }
+    public required PersonalNotificationEmail Email { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 }
 
 public sealed class PersonalNotifications
 {
     [JsonPropertyName("announcements_available")]
-    public bool? AnnouncementsAvailable { get; init; }
+    public required bool AnnouncementsAvailable { get; init; }
 
     [JsonPropertyName("product_announcements")]
-    public bool? ProductAnnouncements { get; init; }
+    public required bool ProductAnnouncements { get; init; }
 
     [JsonPropertyName("wording")]
-    public string? Wording { get; init; }
+    public required string Wording { get; init; }
 
     [JsonPropertyName("wording_version")]
-    public long? WordingVersion { get; init; }
+    public required long WordingVersion { get; init; }
 }
 
 public sealed class PersonalNotificationsUpdate
 {
     [JsonPropertyName("product_announcements")]
-    public bool? ProductAnnouncements { get; init; }
+    public required bool ProductAnnouncements { get; init; }
 
     [JsonPropertyName("wording_version")]
-    public long? WordingVersion { get; init; }
+    public required long WordingVersion { get; init; }
 }
 
 public sealed class PersonalSubscription
 {
     [JsonPropertyName("kinds")]
-    public string[]? Kinds { get; init; }
+    public required string[] Kinds { get; init; }
 
     [JsonPropertyName("level")]
-    public string? Level { get; init; }
+    public required NotificationWatchLevel Level { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 
     [JsonPropertyName("subject")]
-    public string? Subject { get; init; }
+    public required string Subject { get; init; }
 
     [JsonPropertyName("subject_id")]
-    public string? SubjectId { get; init; }
+    public required string SubjectId { get; init; }
 
     [JsonPropertyName("subject_kind")]
-    public string? SubjectKind { get; init; }
+    public required NotificationSubjectKind SubjectKind { get; init; }
 }
 
 public sealed class PersonalSubscriptionPage
 {
     [JsonPropertyName("items")]
-    public PersonalSubscription[]? Items { get; init; }
+    public required PersonalSubscription[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class PersonalSubscriptionProblem
 {
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    public required string Detail { get; init; }
 
     [JsonPropertyName("status")]
-    public long? Status { get; init; }
+    public required long Status { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
 
     [JsonPropertyName("type")]
-    public string? Type { get; init; }
+    public required string Type { get; init; }
 }
 
 public sealed class PersonalSubscriptionUpdate
 {
     [JsonPropertyName("level")]
-    public string? Level { get; init; }
+    public required PersonalSubscriptionLevel Level { get; init; }
 }
 
 public sealed class PlanProjection
 {
     [JsonPropertyName("assessments")]
-    public AssessmentProjection[]? Assessments { get; init; }
+    public required AssessmentProjection[] Assessments { get; init; }
 
     [JsonPropertyName("base_sha")]
-    public string? BaseSha { get; init; }
+    public required string BaseSha { get; init; }
 
     [JsonPropertyName("change_digest_sha256")]
-    public string? ChangeDigestSha256 { get; init; }
+    public required string ChangeDigestSha256 { get; init; }
 
     [JsonPropertyName("fallback_causes")]
-    public string[]? FallbackCauses { get; init; }
+    public required string[] FallbackCauses { get; init; }
 
     [JsonPropertyName("files")]
-    public FileProjection[]? Files { get; init; }
+    public required FileProjection[] Files { get; init; }
 
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    public required string HeadSha { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class PopulationReport
 {
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required Population Outcome { get; init; }
 
     [JsonPropertyName("resource")]
-    public string? Resource { get; init; }
+    public required string Resource { get; init; }
 }
 
 public sealed class PostgresCatalogBindingPage
 {
     [JsonPropertyName("items")]
-    public RevisionedPostgresCatalogBinding[]? Items { get; init; }
+    public required RevisionedPostgresCatalogBinding[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
+}
+
+public sealed class PostgresCatalogBindingUploadPending
+{
+    [JsonPropertyName("observed_at")]
+    public required string ObservedAt { get; init; }
+
+    [JsonPropertyName("state")]
+    public string State { get => "pending"; init { if (value != "pending") throw new JsonException(); } }
+}
+
+public sealed class PostgresCatalogBindingUploadRefused
+{
+    [JsonPropertyName("observed_at")]
+    public required string ObservedAt { get; init; }
+
+    [JsonPropertyName("reason")]
+    public required string Reason { get; init; }
+
+    [JsonPropertyName("state")]
+    public string State { get => "refused"; init { if (value != "refused") throw new JsonException(); } }
+}
+
+public sealed class PostgresCatalogBindingUploadRegistered
+{
+    [JsonPropertyName("observed_at")]
+    public required string ObservedAt { get; init; }
+
+    [JsonPropertyName("registered_at")]
+    public required string RegisteredAt { get; init; }
+
+    [JsonPropertyName("state")]
+    public string State { get => "registered"; init { if (value != "registered") throw new JsonException(); } }
 }
 
 public sealed class PostgresCatalogConnectionDemand
 {
     [JsonPropertyName("after")]
-    public long? After { get; init; }
+    public required long After { get; init; }
 
     [JsonPropertyName("before")]
-    public long? Before { get; init; }
+    public required long Before { get; init; }
 }
 
 public sealed class Problem
 {
     [JsonPropertyName("code")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Code { get; init; }
 
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Detail { get; init; }
 
     [JsonPropertyName("status")]
-    public long? Status { get; init; }
+    public required long Status { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
 
     [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Type { get; init; }
 }
 
 public sealed class ProposeChange
 {
     [JsonPropertyName("cited_files")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ConfigurationChangeCitedFile[]? CitedFiles { get; init; }
 
     [JsonPropertyName("expected_revision")]
-    public string? ExpectedRevision { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ExpectedRevision { get; init; }
 
     [JsonPropertyName("input")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public JsonElement? Input { get; init; }
 
     [JsonPropertyName("operation")]
-    public string? Operation { get; init; }
+    public required string Operation { get; init; }
 
     [JsonPropertyName("parameters")]
-    public JsonElement? Parameters { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, string>? Parameters { get; init; }
 
     [JsonPropertyName("request_id")]
-    public string? RequestId { get; init; }
+    public required string RequestId { get; init; }
 }
 
 public sealed class Prose
 {
     [JsonPropertyName("headline")]
-    public string? Headline { get; init; }
+    public required string Headline { get; init; }
 
     [JsonPropertyName("notable_paths")]
-    public string[]? NotablePaths { get; init; }
+    public required string[] NotablePaths { get; init; }
 
     [JsonPropertyName("paragraphs")]
-    public string[]? Paragraphs { get; init; }
+    public required string[] Paragraphs { get; init; }
 }
 
 public sealed class ProviderWait
 {
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required ProviderWaitReason Reason { get; init; }
 
     [JsonPropertyName("until")]
-    public string? Until { get; init; }
+    public required string Until { get; init; }
 }
 
 public sealed class PullRequestMergeGate
 {
     [JsonPropertyName("assessment_count")]
-    public long? AssessmentCount { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> AssessmentCount { get; init; }
 
     [JsonPropertyName("blocking_severity")]
-    public string? BlockingSeverity { get; init; }
+    public required string BlockingSeverity { get; init; }
 
     [JsonPropertyName("bypassed_at")]
-    public string? BypassedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> BypassedAt { get; init; }
 
     [JsonPropertyName("coverage_digest")]
-    public string? CoverageDigest { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CoverageDigest { get; init; }
 
     [JsonPropertyName("decided_at")]
-    public string? DecidedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DecidedAt { get; init; }
 
     [JsonPropertyName("decision")]
-    public string? Decision { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<Outcome?>))]
+    public Optional<Outcome?> Decision { get; init; }
 
     [JsonPropertyName("finding_count")]
-    public long? FindingCount { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> FindingCount { get; init; }
 
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    public required string HeadSha { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("merge_commit_sha")]
-    public string? MergeCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> MergeCommitSha { get; init; }
 
     [JsonPropertyName("merged_by_github_user_id")]
-    public long? MergedByGithubUserId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> MergedByGithubUserId { get; init; }
 
     [JsonPropertyName("merged_by_login")]
-    public string? MergedByLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> MergedByLogin { get; init; }
 
     [JsonPropertyName("merged_by_name")]
-    public string? MergedByName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> MergedByName { get; init; }
 
     [JsonPropertyName("merged_pull_request_number")]
-    public long? MergedPullRequestNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> MergedPullRequestNumber { get; init; }
 
     [JsonPropertyName("policy_version")]
-    public string? PolicyVersion { get; init; }
+    public required string PolicyVersion { get; init; }
 
     [JsonPropertyName("pull_request_number")]
-    public long? PullRequestNumber { get; init; }
+    public required long PullRequestNumber { get; init; }
 
     [JsonPropertyName("reason_code")]
-    public string? ReasonCode { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ReasonCode { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ReviewId { get; init; }
 
     [JsonPropertyName("severity_applied")]
-    public string? SeverityApplied { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SeverityApplied { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required GateStatus Status { get; init; }
 }
 
 public sealed class RecheckList
 {
     [JsonPropertyName("rechecks")]
-    public RecheckResult[]? Rechecks { get; init; }
+    public required RecheckResult[] Rechecks { get; init; }
 }
 
 public sealed class RecheckRecord
 {
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required RecheckRecordKind Kind { get; init; }
 }
 
 public sealed class RecheckRequest
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CommitSha { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("subject")]
-    public string? Subject { get; init; }
+    public required RecheckSubject Subject { get; init; }
 }
 
 public sealed class RecheckResult
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required RecheckOutcome Outcome { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Reason { get; init; }
 
     [JsonPropertyName("record")]
-    public RecheckRecord? Record { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<RecheckRecord>))]
+    public Optional<RecheckRecord?> Record { get; init; }
 
     [JsonPropertyName("started_at")]
-    public string? StartedAt { get; init; }
+    public required string StartedAt { get; init; }
 
     [JsonPropertyName("subject")]
-    public string? Subject { get; init; }
+    public required RecheckSubject Subject { get; init; }
 
     [JsonPropertyName("subject_id")]
-    public string? SubjectId { get; init; }
+    public required string SubjectId { get; init; }
 }
 
 public sealed class RecordedCommentGuidance
 {
     [JsonPropertyName("source")]
-    public CommentGuidanceSource? Source { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<CommentGuidanceSource>))]
+    public Optional<CommentGuidanceSource?> Source { get; init; }
 }
 
 public sealed class RefreshView
 {
     [JsonPropertyName("decided_by")]
-    public string? DecidedBy { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DecidedBy { get; init; }
 
     [JsonPropertyName("mode")]
-    public string? Mode { get; init; }
+    public required string Mode { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Reason { get; init; }
 
     [JsonPropertyName("refreshes_review_id")]
-    public string? RefreshesReviewId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RefreshesReviewId { get; init; }
 }
 
 public sealed class RefusedEnvironment
 {
     [JsonPropertyName("display_name")]
-    public string? DisplayName { get; init; }
+    public required string DisplayName { get; init; }
 
     [JsonPropertyName("external_key")]
-    public string? ExternalKey { get; init; }
+    public required string ExternalKey { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 }
 
 public sealed class RelatedReview
 {
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("head_commit_sha")]
-    public string? HeadCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadCommitSha { get; init; }
 
     [JsonPropertyName("public_key")]
-    public string? PublicKey { get; init; }
+    public required string PublicKey { get; init; }
 
     [JsonPropertyName("relation")]
-    public string? Relation { get; init; }
+    public required string Relation { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("run_number")]
-    public long? RunNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> RunNumber { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 }
 
 public sealed class RepositoryAddress
 {
     [JsonPropertyName("full_name")]
-    public string? FullName { get; init; }
+    public required string FullName { get; init; }
 
     [JsonPropertyName("host")]
-    public string? Host { get; init; }
+    public required string Host { get; init; }
 
     [JsonPropertyName("object_id")]
-    public string? ObjectId { get; init; }
+    public required string ObjectId { get; init; }
 
     [JsonPropertyName("permalink")]
-    public string? Permalink { get; init; }
+    public required string Permalink { get; init; }
 
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    public required string Provider { get; init; }
 
     [JsonPropertyName("provider_url")]
-    public string? ProviderUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ProviderUrl { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class RepositoryCluster
 {
     [JsonPropertyName("archived")]
-    public bool? Archived { get; init; }
+    public required bool Archived { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("members")]
-    public RepositoryClusterMember[]? Members { get; init; }
+    public required RepositoryClusterMember[] Members { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    public required long Revision { get; init; }
 
     [JsonPropertyName("updated_at")]
-    public string? UpdatedAt { get; init; }
+    public required string UpdatedAt { get; init; }
 }
 
 public sealed class RepositoryClusterMember
 {
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 
     [JsonPropertyName("role")]
-    public string? Role { get; init; }
+    public required RepositoryClusterRole Role { get; init; }
 }
 
 public sealed class RepositoryClusterPage
 {
     [JsonPropertyName("items")]
-    public RepositoryCluster[]? Items { get; init; }
+    public required RepositoryCluster[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class RepositoryConfigurationOverrides
 {
     [JsonPropertyName("items")]
-    public JsonElement? Items { get; init; }
+    public required RepositoryOverrideItems Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class RepositoryFileDiagnostic
 {
     [JsonPropertyName("key")]
-    public string? Key { get; init; }
+    public required string Key { get; init; }
 
     [JsonPropertyName("line")]
-    public long? Line { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> Line { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    public required string Reason { get; init; }
 }
 
 public sealed class RepositoryFileValidation
 {
     [JsonPropertyName("notices")]
-    public RepositoryFileDiagnostic[]? Notices { get; init; }
+    public required RepositoryFileDiagnostic[] Notices { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required ConfigurationStatus Status { get; init; }
 }
 
 public sealed class RepositoryFileValidationProblem
 {
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    public required string Detail { get; init; }
 
     [JsonPropertyName("errors")]
-    public RepositoryFileDiagnostic[]? Errors { get; init; }
+    public required RepositoryFileDiagnostic[] Errors { get; init; }
 
     [JsonPropertyName("notices")]
-    public RepositoryFileDiagnostic[]? Notices { get; init; }
+    public required RepositoryFileDiagnostic[] Notices { get; init; }
 
     [JsonPropertyName("status")]
-    public long? Status { get; init; }
+    public required long Status { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
 
     [JsonPropertyName("type")]
-    public string? Type { get; init; }
+    public string Type { get => "urn:proofline:api:v2:invalid_configuration"; init { if (value != "urn:proofline:api:v2:invalid_configuration") throw new JsonException(); } }
 }
 
 public sealed class RepositoryGuidance
 {
     [JsonPropertyName("additional_prompt")]
-    public string? AdditionalPrompt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AdditionalPrompt { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 
     [JsonPropertyName("rules")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StoredRule[]? Rules { get; init; }
 }
 
 public sealed class RepositoryListItem
 {
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    public required bool Enabled { get; init; }
 
     [JsonPropertyName("file_overrides_known")]
-    public bool? FileOverridesKnown { get; init; }
+    public required bool FileOverridesKnown { get; init; }
 
     [JsonPropertyName("full_name")]
-    public string? FullName { get; init; }
+    public required string FullName { get; init; }
 
     [JsonPropertyName("overrides")]
-    public JsonElement? Overrides { get; init; }
+    public required Dictionary<string, RepositoryOverrideSource> Overrides { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class RepositoryListPage
 {
     [JsonPropertyName("items")]
-    public RepositoryListItem[]? Items { get; init; }
+    public required RepositoryListItem[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class RepositoryName
 {
     [JsonPropertyName("full_name")]
-    public string? FullName { get; init; }
+    public required string FullName { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 }
 
 public sealed class RepositoryNames
 {
     [JsonPropertyName("repositories")]
-    public RepositoryName[]? Repositories { get; init; }
+    public required RepositoryName[] Repositories { get; init; }
 }
 
 public sealed class RepositoryOverrideFileSource
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("line")]
-    public long? Line { get; init; }
+    public required long Line { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 }
 
 public sealed class RepositoryOverrideGroup
 {
     [JsonPropertyName("count")]
-    public long? Count { get; init; }
+    public required long Count { get; init; }
 
     [JsonPropertyName("key")]
-    public string? Key { get; init; }
+    public required string Key { get; init; }
 
     [JsonPropertyName("repositories")]
-    public RepositoryOverrideItem[]? Repositories { get; init; }
+    public required RepositoryOverrideItem[] Repositories { get; init; }
 }
 
 public sealed class RepositoryOverrideItem
 {
     [JsonPropertyName("file_source")]
-    public RepositoryOverrideFileSource? FileSource { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<RepositoryOverrideFileSource>))]
+    public Optional<RepositoryOverrideFileSource?> FileSource { get; init; }
 
     [JsonPropertyName("full_name")]
-    public string? FullName { get; init; }
+    public required string FullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 
     [JsonPropertyName("source")]
-    public string? Source { get; init; }
+    public required RepositoryOverrideSource Source { get; init; }
 }
 
 public sealed class RepositoryScanTicketAuthorization
 {
     [JsonPropertyName("authorization")]
-    public ScanTicketAuthorization? Authorization { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ScanTicketAuthorization>))]
+    public Optional<ScanTicketAuthorization?> Authorization { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class RequestIdConflictProblem
 {
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
-
-    [JsonPropertyName("status")]
-    public long? Status { get; init; }
+    public required string Detail { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
+
+    [JsonPropertyName("status")]
+    public int Status { get => 409; init { if (value != 409) throw new JsonException(); } }
 
     [JsonPropertyName("type")]
-    public string? Type { get; init; }
+    public string Type { get => "urn:proofline:api:v2:request_id_conflict"; init { if (value != "urn:proofline:api:v2:request_id_conflict") throw new JsonException(); } }
 }
 
 public sealed class RerunResponse
 {
     [JsonPropertyName("public_key")]
-    public string? PublicKey { get; init; }
+    public required string PublicKey { get; init; }
 
     [JsonPropertyName("pull_request_number")]
-    public long? PullRequestNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> PullRequestNumber { get; init; }
 
     [JsonPropertyName("repository_name")]
-    public string? RepositoryName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryName { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("run_number")]
-    public long? RunNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> RunNumber { get; init; }
 }
 
 public sealed class ReviewActions
 {
     [JsonPropertyName("prepare_kian_session_target")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? PrepareKianSessionTarget { get; init; }
 
     [JsonPropertyName("promote_findings")]
-    public bool? PromoteFindings { get; init; }
+    public required bool PromoteFindings { get; init; }
 
     [JsonPropertyName("publish")]
-    public bool? Publish { get; init; }
+    public required bool Publish { get; init; }
 
     [JsonPropertyName("rerun")]
-    public bool? Rerun { get; init; }
+    public required bool Rerun { get; init; }
 
     [JsonPropertyName("stop")]
-    public bool? Stop { get; init; }
+    public required bool Stop { get; init; }
 
     [JsonPropertyName("unavailable_reason")]
-    public string? UnavailableReason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ActionUnavailability?>))]
+    public Optional<ActionUnavailability?> UnavailableReason { get; init; }
 
     [JsonPropertyName("validate_findings")]
-    public bool? ValidateFindings { get; init; }
+    public required bool ValidateFindings { get; init; }
 }
 
 public sealed class ReviewCandidate
 {
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    public required string HeadSha { get; init; }
 
     [JsonPropertyName("pull_request_number")]
-    public long? PullRequestNumber { get; init; }
+    public required long PullRequestNumber { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    public required string RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
 }
 
 public sealed class ReviewCandidates
 {
     [JsonPropertyName("items")]
-    public ReviewCandidate[]? Items { get; init; }
+    public required ReviewCandidate[] Items { get; init; }
 
     [JsonPropertyName("truncated")]
-    public bool? Truncated { get; init; }
+    public required bool Truncated { get; init; }
 }
 
 public sealed class ReviewCostFunding
 {
     [JsonPropertyName("free_review_microcredits")]
-    public long? FreeReviewMicrocredits { get; init; }
+    public required long FreeReviewMicrocredits { get; init; }
 
     [JsonPropertyName("organization_microcredits")]
-    public long? OrganizationMicrocredits { get; init; }
+    public required long OrganizationMicrocredits { get; init; }
 
     [JsonPropertyName("own_key_microcredits")]
-    public long? OwnKeyMicrocredits { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> OwnKeyMicrocredits { get; init; }
 
     [JsonPropertyName("plan_microcredits")]
-    public long? PlanMicrocredits { get; init; }
+    public required long PlanMicrocredits { get; init; }
 }
 
 public sealed class ReviewDiffStats
 {
     [JsonPropertyName("additions")]
-    public long? Additions { get; init; }
+    public required long Additions { get; init; }
 
     [JsonPropertyName("deletions")]
-    public long? Deletions { get; init; }
+    public required long Deletions { get; init; }
 }
 
 public sealed class ReviewFilters
 {
     [JsonPropertyName("authors")]
-    public AuthorChoice[]? Authors { get; init; }
+    public required AuthorChoice[] Authors { get; init; }
 
     [JsonPropertyName("environments")]
-    public FilterChoice[]? Environments { get; init; }
+    public required FilterChoice[] Environments { get; init; }
 
     [JsonPropertyName("repositories")]
-    public FilterChoice[]? Repositories { get; init; }
+    public required FilterChoice[] Repositories { get; init; }
 }
 
 public sealed class ReviewInvestigationCitation
 {
     [JsonPropertyName("collection_id")]
-    public string? CollectionId { get; init; }
+    public required string CollectionId { get; init; }
 
     [JsonPropertyName("digest")]
-    public string? Digest { get; init; }
+    public required string Digest { get; init; }
 
     [JsonPropertyName("record_id")]
-    public string? RecordId { get; init; }
+    public required string RecordId { get; init; }
 
     [JsonPropertyName("table")]
-    public string? Table { get; init; }
+    public required string Table { get; init; }
 }
 
 public sealed class ReviewInvestigationFinding
 {
     [JsonPropertyName("area")]
-    public string? Area { get; init; }
+    public required string Area { get; init; }
 
     [JsonPropertyName("assessment_id")]
-    public string? AssessmentId { get; init; }
+    public required string AssessmentId { get; init; }
 
     [JsonPropertyName("citations")]
-    public ReviewInvestigationCitation[]? Citations { get; init; }
+    public required ReviewInvestigationCitation[] Citations { get; init; }
 
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    public required string Detail { get; init; }
 
     [JsonPropertyName("requirement")]
-    public ReviewRequirementTarget? Requirement { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ReviewRequirementTarget>))]
+    public Optional<ReviewRequirementTarget?> Requirement { get; init; }
 
     [JsonPropertyName("session_anchor")]
-    public string? SessionAnchor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SessionAnchor { get; init; }
 
     [JsonPropertyName("session_target_id")]
-    public string? SessionTargetId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SessionTargetId { get; init; }
 
     [JsonPropertyName("source")]
-    public string? Source { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<KianFindingSource?>))]
+    public Optional<KianFindingSource?> Source { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
 }
 
 public sealed class ReviewOpenItems
 {
     [JsonPropertyName("accepted_risk_count")]
-    public long? AcceptedRiskCount { get; init; }
+    public required long AcceptedRiskCount { get; init; }
 
     [JsonPropertyName("ci_failures")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public CiFailureLine[]? CiFailures { get; init; }
 
     [JsonPropertyName("ci_failures_omitted")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long? CiFailuresOmitted { get; init; }
 
     [JsonPropertyName("ci_runs_pending")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long? CiRunsPending { get; init; }
 
     [JsonPropertyName("ci_runs_unfinished")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long? CiRunsUnfinished { get; init; }
 
     [JsonPropertyName("current_head_provider_updated_at")]
-    public string? CurrentHeadProviderUpdatedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CurrentHeadProviderUpdatedAt { get; init; }
 
     [JsonPropertyName("current_head_sha")]
-    public string? CurrentHeadSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CurrentHeadSha { get; init; }
 
     [JsonPropertyName("earlier_findings")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public EarlierOpenFinding[]? EarlierFindings { get; init; }
 
     [JsonPropertyName("environments")]
-    public OpenItemEnvironment[]? Environments { get; init; }
+    public required OpenItemEnvironment[] Environments { get; init; }
 
     [JsonPropertyName("evaluated_scope_known")]
-    public bool? EvaluatedScopeKnown { get; init; }
+    public required bool EvaluatedScopeKnown { get; init; }
 
     [JsonPropertyName("head_state")]
-    public string? HeadState { get; init; }
+    public required OpenItemsHeadState HeadState { get; init; }
 
     [JsonPropertyName("is_latest_review")]
-    public bool? IsLatestReview { get; init; }
+    public required bool IsLatestReview { get; init; }
 
     [JsonPropertyName("latest_review_head_sha")]
-    public string? LatestReviewHeadSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> LatestReviewHeadSha { get; init; }
 
     [JsonPropertyName("latest_review_head_state")]
-    public string? LatestReviewHeadState { get; init; }
+    public required OpenItemsHeadState LatestReviewHeadState { get; init; }
 
     [JsonPropertyName("observed_at")]
-    public string? ObservedAt { get; init; }
+    public required string ObservedAt { get; init; }
 
     [JsonPropertyName("open_findings")]
-    public OpenFindingCounts? OpenFindings { get; init; }
+    public required OpenFindingCounts OpenFindings { get; init; }
 
     [JsonPropertyName("review_status")]
-    public string? ReviewStatus { get; init; }
+    public required OpenItemsReviewStatus ReviewStatus { get; init; }
 
     [JsonPropertyName("reviewed_head_sha")]
-    public string? ReviewedHeadSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ReviewedHeadSha { get; init; }
 
     [JsonPropertyName("threads")]
-    public JsonElement? Threads { get; init; }
+    public required OpenItemsThreads Threads { get; init; }
 }
 
 public sealed class ReviewPage
 {
     [JsonPropertyName("applied_query")]
-    public string? AppliedQuery { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AppliedQuery { get; init; }
 
     [JsonPropertyName("excluded_count")]
-    public long? ExcludedCount { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> ExcludedCount { get; init; }
 
     [JsonPropertyName("excluded_truncated")]
-    public bool? ExcludedTruncated { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<bool?>))]
+    public Optional<bool?> ExcludedTruncated { get; init; }
 
     [JsonPropertyName("filters")]
-    public ReviewFilters? Filters { get; init; }
+    public required ReviewFilters Filters { get; init; }
 
     [JsonPropertyName("items")]
-    public ReviewSummary[]? Items { get; init; }
+    public required ReviewSummary[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 
     [JsonPropertyName("truncated")]
-    public bool? Truncated { get; init; }
+    public required bool Truncated { get; init; }
 }
 
 public sealed class ReviewRequirementTarget
 {
     [JsonPropertyName("delivery_target_id")]
-    public string? DeliveryTargetId { get; init; }
+    public required string DeliveryTargetId { get; init; }
 
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    public required string EnvironmentId { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    public required string RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_name")]
-    public string? RepositoryName { get; init; }
+    public required string RepositoryName { get; init; }
+}
+
+public sealed class ReviewRoutingViewNotRecorded
+{
+    [JsonPropertyName("status")]
+    public string Status { get => "NOT_RECORDED"; init { if (value != "NOT_RECORDED") throw new JsonException(); } }
+}
+
+public sealed class ReviewRoutingViewUnsupported
+{
+    [JsonPropertyName("version")]
+    public required string Version { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get => "UNSUPPORTED"; init { if (value != "UNSUPPORTED") throw new JsonException(); } }
+}
+
+public sealed class ReviewRoutingViewSupported
+{
+    [JsonPropertyName("findings")]
+    public required RoutingFindingView[] Findings { get; init; }
+
+    [JsonPropertyName("plan")]
+    public required PlanProjection Plan { get; init; }
+
+    [JsonPropertyName("version")]
+    public required string Version { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get => "SUPPORTED"; init { if (value != "SUPPORTED") throw new JsonException(); } }
 }
 
 public sealed class ReviewRulesApplied
 {
     [JsonPropertyName("rules")]
-    public RuleApplied[]? Rules { get; init; }
+    public required RuleApplied[] Rules { get; init; }
 
     [JsonPropertyName("unread_guideline_files")]
-    public long? UnreadGuidelineFiles { get; init; }
+    public required long UnreadGuidelineFiles { get; init; }
 }
 
 public sealed class ReviewSummary
 {
     [JsonPropertyName("assessment_count")]
-    public long? AssessmentCount { get; init; }
+    public required long AssessmentCount { get; init; }
 
     [JsonPropertyName("audit_mode")]
-    public string? AuditMode { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AuditMode { get; init; }
 
     [JsonPropertyName("change_url")]
-    public string? ChangeUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ChangeUrl { get; init; }
 
     [JsonPropertyName("completed_at")]
-    public string? CompletedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CompletedAt { get; init; }
 
     [JsonPropertyName("counted_incomplete_causes")]
-    public JsonElement[]? CountedIncompleteCauses { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CountedCause[]? CountedIncompleteCauses { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("current_head_commit_sha")]
-    public string? CurrentHeadCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CurrentHeadCommitSha { get; init; }
 
     [JsonPropertyName("environment_display_names")]
-    public string[]? EnvironmentDisplayNames { get; init; }
+    public required string[] EnvironmentDisplayNames { get; init; }
 
     [JsonPropertyName("finding_count")]
-    public long? FindingCount { get; init; }
+    public required long FindingCount { get; init; }
 
     [JsonPropertyName("head_commit_sha")]
-    public string? HeadCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadCommitSha { get; init; }
 
     [JsonPropertyName("head_commit_url")]
-    public string? HeadCommitUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadCommitUrl { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("incomplete_causes")]
-    public string[]? IncompleteCauses { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IncompleteCause[]? IncompleteCauses { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required string Kind { get; init; }
 
     [JsonPropertyName("line_counts")]
-    public ReviewDiffStats? LineCounts { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ReviewDiffStats>))]
+    public Optional<ReviewDiffStats?> LineCounts { get; init; }
 
     [JsonPropertyName("merge_group_pull_request_numbers")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long[]? MergeGroupPullRequestNumbers { get; init; }
 
     [JsonPropertyName("model_budget_bounds")]
-    public string[]? ModelBudgetBounds { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ModelBudgetBound[]? ModelBudgetBounds { get; init; }
 
     [JsonPropertyName("public_key")]
-    public string? PublicKey { get; init; }
+    public required string PublicKey { get; init; }
 
     [JsonPropertyName("publication")]
-    public string? Publication { get; init; }
+    public required string Publication { get; init; }
 
     [JsonPropertyName("publication_detail")]
-    public string? PublicationDetail { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PublicationDetail { get; init; }
 
     [JsonPropertyName("pull_request_author_avatar_url")]
-    public string? PullRequestAuthorAvatarUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestAuthorAvatarUrl { get; init; }
 
     [JsonPropertyName("pull_request_author_github_user_id")]
-    public long? PullRequestAuthorGithubUserId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> PullRequestAuthorGithubUserId { get; init; }
 
     [JsonPropertyName("pull_request_author_login")]
-    public string? PullRequestAuthorLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestAuthorLogin { get; init; }
 
     [JsonPropertyName("pull_request_author_name")]
-    public string? PullRequestAuthorName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestAuthorName { get; init; }
 
     [JsonPropertyName("pull_request_author_url")]
-    public string? PullRequestAuthorUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestAuthorUrl { get; init; }
 
     [JsonPropertyName("pull_request_draft")]
-    public bool? PullRequestDraft { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<bool?>))]
+    public Optional<bool?> PullRequestDraft { get; init; }
 
     [JsonPropertyName("pull_request_number")]
-    public long? PullRequestNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> PullRequestNumber { get; init; }
 
     [JsonPropertyName("pull_request_state")]
-    public string? PullRequestState { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestState { get; init; }
 
     [JsonPropertyName("pull_request_title")]
-    public string? PullRequestTitle { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestTitle { get; init; }
 
     [JsonPropertyName("pull_request_url")]
-    public string? PullRequestUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PullRequestUrl { get; init; }
 
     [JsonPropertyName("refresh")]
-    public RefreshView? Refresh { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<RefreshView>))]
+    public Optional<RefreshView?> Refresh { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryId { get; init; }
 
     [JsonPropertyName("repository_name")]
-    public string? RepositoryName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryName { get; init; }
 
     [JsonPropertyName("repository_url")]
-    public string? RepositoryUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryUrl { get; init; }
 
     [JsonPropertyName("requested_by")]
-    public ActorView? RequestedBy { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ActorView>))]
+    public Optional<ActorView?> RequestedBy { get; init; }
 
     [JsonPropertyName("run_number")]
-    public long? RunNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> RunNumber { get; init; }
 
     [JsonPropertyName("source_provider")]
-    public string? SourceProvider { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SourceProvider { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 
     [JsonPropertyName("trigger_origin")]
-    public string? TriggerOrigin { get; init; }
+    public required string TriggerOrigin { get; init; }
 }
 
 public sealed class ReviewsExportRow
 {
     [JsonPropertyName("base_commit_sha")]
-    public string? BaseCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> BaseCommitSha { get; init; }
 
     [JsonPropertyName("completed_at")]
-    public string? CompletedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CompletedAt { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("dataset_version")]
-    public long? DatasetVersion { get; init; }
+    public required long DatasetVersion { get; init; }
 
     [JsonPropertyName("github_repository_id")]
-    public long? GithubRepositoryId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> GithubRepositoryId { get; init; }
 
     [JsonPropertyName("head_commit_sha")]
-    public string? HeadCommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> HeadCommitSha { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required ExportReviewKind Kind { get; init; }
 
     [JsonPropertyName("organization_id")]
-    public string? OrganizationId { get; init; }
+    public required string OrganizationId { get; init; }
 
     [JsonPropertyName("pull_request_number")]
-    public long? PullRequestNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> PullRequestNumber { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryId { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("run_number")]
-    public long? RunNumber { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> RunNumber { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required ExportReviewStatus Status { get; init; }
 
     [JsonPropertyName("trigger_origin")]
-    public string? TriggerOrigin { get; init; }
+    public required string TriggerOrigin { get; init; }
 }
 
 public sealed class RevisionedPostgresCatalogBinding
 {
     [JsonPropertyName("branch")]
-    public string? Branch { get; init; }
+    public required string Branch { get; init; }
 
     [JsonPropertyName("connection_demand")]
-    public PostgresCatalogConnectionDemand? ConnectionDemand { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<PostgresCatalogConnectionDemand>))]
+    public Optional<PostgresCatalogConnectionDemand?> ConnectionDemand { get; init; }
 
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("default_schema")]
-    public string? DefaultSchema { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DefaultSchema { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("migrations_path")]
-    public string? MigrationsPath { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> MigrationsPath { get; init; }
 
     [JsonPropertyName("newest_upload")]
-    public JsonElement? NewestUpload { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<PostgresCatalogBindingUpload>))]
+    public Optional<PostgresCatalogBindingUpload?> NewestUpload { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 
     [JsonPropertyName("repository_name")]
-    public string? RepositoryName { get; init; }
+    public required string RepositoryName { get; init; }
 
     [JsonPropertyName("revision")]
-    public string? Revision { get; init; }
+    public required string Revision { get; init; }
 
     [JsonPropertyName("transactional")]
-    public bool? Transactional { get; init; }
+    public required bool Transactional { get; init; }
 
     [JsonPropertyName("workflow_path")]
-    public string? WorkflowPath { get; init; }
+    public required string WorkflowPath { get; init; }
 }
 
 public sealed class RoutingFindingView
 {
     [JsonPropertyName("fallback_cause")]
-    public string? FallbackCause { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> FallbackCause { get; init; }
 
     [JsonPropertyName("finding_id")]
-    public string? FindingId { get; init; }
+    public required string FindingId { get; init; }
 
     [JsonPropertyName("floor_reason")]
-    public string? FloorReason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> FloorReason { get; init; }
 
     [JsonPropertyName("inline_limit_exceeded")]
-    public bool? InlineLimitExceeded { get; init; }
+    public required bool InlineLimitExceeded { get; init; }
 
     [JsonPropertyName("inline_reason")]
-    public string? InlineReason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> InlineReason { get; init; }
 
     [JsonPropertyName("placement")]
-    public string? Placement { get; init; }
+    public required string Placement { get; init; }
 
     [JsonPropertyName("promotion")]
-    public FindingPromotionView? Promotion { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FindingPromotionView>))]
+    public Optional<FindingPromotionView?> Promotion { get; init; }
 
     [JsonPropertyName("publication_group")]
-    public string? PublicationGroup { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PublicationGroup { get; init; }
 
     [JsonPropertyName("reason_codes")]
-    public string[]? ReasonCodes { get; init; }
+    public required string[] ReasonCodes { get; init; }
 
     [JsonPropertyName("rule")]
-    public string? Rule { get; init; }
+    public required string Rule { get; init; }
 }
 
 public sealed class RuleApplied
 {
     [JsonPropertyName("applies_to")]
-    public string? AppliesTo { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> AppliesTo { get; init; }
 
     [JsonPropertyName("file")]
-    public RulePinnedFile? File { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<RulePinnedFile>))]
+    public Optional<RulePinnedFile?> File { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("owner")]
-    public string? Owner { get; init; }
+    public required RuleOwner Owner { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> Revision { get; init; }
 
     [JsonPropertyName("skipped")]
-    public string? Skipped { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Skipped { get; init; }
 
     [JsonPropertyName("source_lines")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RuleCheckedLine[]? SourceLines { get; init; }
 }
 
 public sealed class RuleCheckedLine
 {
     [JsonPropertyName("line")]
-    public long? Line { get; init; }
+    public required long Line { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 }
 
 public sealed class RulePinnedFile
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    public required string CommitSha { get; init; }
 
     [JsonPropertyName("line")]
-    public long? Line { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> Line { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
+}
+
+public sealed class RunNowRefusalViewTriggerDisabled
+{
+    [JsonPropertyName("reason")]
+    public string Reason { get => "TRIGGER_DISABLED"; init { if (value != "TRIGGER_DISABLED") throw new JsonException(); } }
+}
+
+public sealed class RunNowRefusalViewRepositoryDisabled
+{
+    [JsonPropertyName("reason")]
+    public string Reason { get => "REPOSITORY_DISABLED"; init { if (value != "REPOSITORY_DISABLED") throw new JsonException(); } }
+}
+
+public sealed class RunNowRefusalViewNoLinkedEnvironment
+{
+    [JsonPropertyName("reason")]
+    public string Reason { get => "NO_LINKED_ENVIRONMENT"; init { if (value != "NO_LINKED_ENVIRONMENT") throw new JsonException(); } }
+}
+
+public sealed class RunNowRefusalViewEnvironmentReviewsOff
+{
+    [JsonPropertyName("environment")]
+    public required RefusedEnvironment Environment { get; init; }
+
+    [JsonPropertyName("reason")]
+    public string Reason { get => "ENVIRONMENT_REVIEWS_OFF"; init { if (value != "ENVIRONMENT_REVIEWS_OFF") throw new JsonException(); } }
+}
+
+public sealed class RunNowRefusalViewEnvironmentNotReady
+{
+    [JsonPropertyName("environment")]
+    public required RefusedEnvironment Environment { get; init; }
+
+    [JsonPropertyName("status_detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> StatusDetail { get; init; }
+
+    [JsonPropertyName("reason")]
+    public string Reason { get => "ENVIRONMENT_NOT_READY"; init { if (value != "ENVIRONMENT_NOT_READY") throw new JsonException(); } }
+}
+
+public sealed class RunNowRefusalViewEnvironmentEvidenceUnavailable
+{
+    [JsonPropertyName("environment")]
+    public required RefusedEnvironment Environment { get; init; }
+
+    [JsonPropertyName("reason")]
+    public string Reason { get => "ENVIRONMENT_EVIDENCE_UNAVAILABLE"; init { if (value != "ENVIRONMENT_EVIDENCE_UNAVAILABLE") throw new JsonException(); } }
+}
+
+public sealed class RunNowRefusalViewInvalidDeliveryConfiguration
+{
+    [JsonPropertyName("detail")]
+    public required string Detail { get; init; }
+
+    [JsonPropertyName("environment")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<RefusedEnvironment>))]
+    public Optional<RefusedEnvironment?> Environment { get; init; }
+
+    [JsonPropertyName("reason")]
+    public string Reason { get => "INVALID_DELIVERY_CONFIGURATION"; init { if (value != "INVALID_DELIVERY_CONFIGURATION") throw new JsonException(); } }
+}
+
+public sealed class RunNowRefusalViewPullRequestUnknown
+{
+    [JsonPropertyName("reason")]
+    public string Reason { get => "PULL_REQUEST_UNKNOWN"; init { if (value != "PULL_REQUEST_UNKNOWN") throw new JsonException(); } }
+}
+
+public sealed class RunNowRefusalViewAuthorHasNoSeat
+{
+    [JsonPropertyName("reason")]
+    public string Reason { get => "AUTHOR_HAS_NO_SEAT"; init { if (value != "AUTHOR_HAS_NO_SEAT") throw new JsonException(); } }
+}
+
+public sealed class RunNowRefusalViewPullRequestClosed
+{
+    [JsonPropertyName("reason")]
+    public string Reason { get => "PULL_REQUEST_CLOSED"; init { if (value != "PULL_REQUEST_CLOSED") throw new JsonException(); } }
 }
 
 public sealed class RunNowRefused
 {
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    public required string Detail { get; init; }
 
     [JsonPropertyName("refusal")]
-    public JsonElement? Refusal { get; init; }
+    public required RunNowRefusalView Refusal { get; init; }
 
     [JsonPropertyName("repository_name")]
-    public string? RepositoryName { get; init; }
+    public required string RepositoryName { get; init; }
 
     [JsonPropertyName("status")]
-    public long? Status { get; init; }
+    public required long Status { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
 }
 
 public sealed class RunNowRequest
 {
     [JsonPropertyName("mode")]
-    public string? Mode { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public RunNowMode? Mode { get; init; }
 }
 
 public sealed class RunNowResponse
 {
     [JsonPropertyName("automatic_reviews_paused")]
-    public bool? AutomaticReviewsPaused { get; init; }
+    public required bool AutomaticReviewsPaused { get; init; }
 
     [JsonPropertyName("existing")]
-    public bool? Existing { get; init; }
+    public required bool Existing { get; init; }
 
     [JsonPropertyName("model_warning")]
-    public ModelWarning? ModelWarning { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ModelWarning>))]
+    public Optional<ModelWarning?> ModelWarning { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("run_number")]
-    public long? RunNumber { get; init; }
+    public required long RunNumber { get; init; }
 }
 
 public sealed class RunProgress
 {
     [JsonPropertyName("attempts")]
-    public long? Attempts { get; init; }
+    public required long Attempts { get; init; }
 
     [JsonPropertyName("due_at")]
-    public string? DueAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DueAt { get; init; }
 
     [JsonPropertyName("last_progress_at")]
-    public string? LastProgressAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> LastProgressAt { get; init; }
 
     [JsonPropertyName("state")]
-    public string? State { get; init; }
+    public required RunProgressState State { get; init; }
 }
 
 public sealed class ScanRequestBody
 {
     [JsonPropertyName("budget_credits")]
-    public long? BudgetCredits { get; init; }
+    public required long BudgetCredits { get; init; }
 
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CommitSha { get; init; }
 
     [JsonPropertyName("ref")]
-    public string? Ref { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Ref { get; init; }
 
     [JsonPropertyName("request_id")]
-    public string? RequestId { get; init; }
+    public required string RequestId { get; init; }
 }
 
 public sealed class ScanResponse
 {
     [JsonPropertyName("outcome")]
-    public string? Outcome { get; init; }
+    public required string Outcome { get; init; }
 
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Provider { get; init; }
 
     [JsonPropertyName("resolution_id")]
-    public string? ResolutionId { get; init; }
+    public required string ResolutionId { get; init; }
 
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ReviewId { get; init; }
 }
 
 public sealed class ScanTicketAuthorization
 {
     [JsonPropertyName("github_repository_id")]
-    public long? GithubRepositoryId { get; init; }
+    public required long GithubRepositoryId { get; init; }
 
     [JsonPropertyName("granted_at")]
-    public string? GrantedAt { get; init; }
+    public required string GrantedAt { get; init; }
 
     [JsonPropertyName("granted_by_login")]
-    public string? GrantedByLogin { get; init; }
+    public required string GrantedByLogin { get; init; }
 
     [JsonPropertyName("granted_by_name")]
-    public string? GrantedByName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> GrantedByName { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    public required string RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class ScanTicketDestination
 {
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    public required bool Enabled { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("is_default")]
-    public bool? IsDefault { get; init; }
+    public required bool IsDefault { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("target")]
-    public JsonElement? Target { get; init; }
+    public required TicketDestinationTarget Target { get; init; }
 }
 
 public sealed class ScanTicketDestinationPage
 {
     [JsonPropertyName("existing_problem_channel")]
-    public ExistingProblemChannelView? ExistingProblemChannel { get; init; }
+    public required ExistingProblemChannelView ExistingProblemChannel { get; init; }
 
     [JsonPropertyName("items")]
-    public ScanTicketDestination[]? Items { get; init; }
+    public required ScanTicketDestination[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class ScimToken
 {
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("display_prefix")]
-    public string? DisplayPrefix { get; init; }
+    public required string DisplayPrefix { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("last_used_at")]
-    public string? LastUsedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> LastUsedAt { get; init; }
 
     [JsonPropertyName("revoked")]
-    public bool? Revoked { get; init; }
+    public required bool Revoked { get; init; }
 
     [JsonPropertyName("revoked_at")]
-    public string? RevokedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RevokedAt { get; init; }
 }
 
 public sealed class ScimTokenPage
 {
     [JsonPropertyName("items")]
-    public ScimToken[]? Items { get; init; }
+    public required ScimToken[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class SecretValue
 {
     [JsonPropertyName("value")]
-    public string? Value { get; init; }
+    public required string Value { get; init; }
 }
 
 public sealed class ServiceAccountInventoryItem
 {
     [JsonPropertyName("enabled")]
-    public bool? Enabled { get; init; }
+    public required bool Enabled { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("keys")]
-    public ServiceAccountKeyMetadata[]? Keys { get; init; }
+    public required ServiceAccountKeyMetadata[] Keys { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("repository_grants")]
-    public ServiceAccountRepositoryAccess[]? RepositoryGrants { get; init; }
+    public required ServiceAccountRepositoryAccess[] RepositoryGrants { get; init; }
 }
 
 public sealed class ServiceAccountInventoryPage
 {
     [JsonPropertyName("items")]
-    public ServiceAccountInventoryItem[]? Items { get; init; }
+    public required ServiceAccountInventoryItem[] Items { get; init; }
 
     [JsonPropertyName("next_cursor")]
-    public string? NextCursor { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> NextCursor { get; init; }
 }
 
 public sealed class ServiceAccountKeyMetadata
 {
     [JsonPropertyName("created_at")]
-    public string? CreatedAt { get; init; }
+    public required string CreatedAt { get; init; }
 
     [JsonPropertyName("expires_at")]
-    public string? ExpiresAt { get; init; }
+    public required string ExpiresAt { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("last_used_at")]
-    public string? LastUsedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> LastUsedAt { get; init; }
 
     [JsonPropertyName("revoked_at")]
-    public string? RevokedAt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RevokedAt { get; init; }
 }
 
 public sealed class ServiceAccountRepositoryAccess
 {
     [JsonPropertyName("access")]
-    public string? Access { get; init; }
+    public required ServiceAccountGrantAccess Access { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    public required string RepositoryId { get; init; }
 }
 
 public sealed class SetupGap
 {
     [JsonPropertyName("code")]
-    public string? Code { get; init; }
+    public required SetupGapCode Code { get; init; }
 
     [JsonPropertyName("command")]
-    public string? Command { get; init; }
+    public required string Command { get; init; }
 
     [JsonPropertyName("scope")]
-    public JsonElement? Scope { get; init; }
+    public required SetupGapScope Scope { get; init; }
 
     [JsonPropertyName("sentence")]
-    public string? Sentence { get; init; }
+    public required string Sentence { get; init; }
+}
+
+public sealed class SetupGapScopeOrganization
+{
+    [JsonPropertyName("kind")]
+    public string Kind { get => "organization"; init { if (value != "organization") throw new JsonException(); } }
+}
+
+public sealed class SetupGapScopeRepository
+{
+    [JsonPropertyName("full_name")]
+    public required string FullName { get; init; }
+
+    [JsonPropertyName("repository_id")]
+    public required string RepositoryId { get; init; }
+
+    [JsonPropertyName("kind")]
+    public string Kind { get => "repository"; init { if (value != "repository") throw new JsonException(); } }
 }
 
 public sealed class SpendExportRow
 {
     [JsonPropertyName("account")]
-    public string? Account { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Account { get; init; }
 
     [JsonPropertyName("account_kind")]
-    public string? AccountKind { get; init; }
+    public required SpendAccountKind AccountKind { get; init; }
 
     [JsonPropertyName("dataset_version")]
-    public long? DatasetVersion { get; init; }
+    public required long DatasetVersion { get; init; }
 
     [JsonPropertyName("day")]
-    public string? Day { get; init; }
+    public required string Day { get; init; }
 
     [JsonPropertyName("debits")]
-    public long? Debits { get; init; }
+    public required long Debits { get; init; }
 
     [JsonPropertyName("free_review_microcredits")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long? FreeReviewMicrocredits { get; init; }
 
     [JsonPropertyName("microcredits")]
-    public long? Microcredits { get; init; }
+    public required long Microcredits { get; init; }
 
     [JsonPropertyName("organization_id")]
-    public string? OrganizationId { get; init; }
+    public required string OrganizationId { get; init; }
 
     [JsonPropertyName("organization_microcredits")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long? OrganizationMicrocredits { get; init; }
 
     [JsonPropertyName("own_key_microcredits")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long? OwnKeyMicrocredits { get; init; }
 
     [JsonPropertyName("plan_microcredits")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long? PlanMicrocredits { get; init; }
 
     [JsonPropertyName("transport")]
-    public string? Transport { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Transport { get; init; }
 }
 
 public sealed class StartSession
 {
     [JsonPropertyName("connection_id")]
-    public string? ConnectionId { get; init; }
+    public required string ConnectionId { get; init; }
 
     [JsonPropertyName("credential_generation")]
-    public string? CredentialGeneration { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CredentialGeneration { get; init; }
 
     [JsonPropertyName("prompt_digest")]
-    public string? PromptDigest { get; init; }
+    public required string PromptDigest { get; init; }
 }
 
 public sealed class StopResponse
 {
     [JsonPropertyName("review_id")]
-    public string? ReviewId { get; init; }
+    public required string ReviewId { get; init; }
 
     [JsonPropertyName("status")]
-    public string? Status { get; init; }
+    public required string Status { get; init; }
 
     [JsonPropertyName("stopped_at")]
-    public string? StoppedAt { get; init; }
+    public required string StoppedAt { get; init; }
 
     [JsonPropertyName("stopped_by")]
-    public ActorView? StoppedBy { get; init; }
+    public required ActorView StoppedBy { get; init; }
 }
 
 public sealed class StoredCheckResult
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CommitSha { get; init; }
 
     [JsonPropertyName("reason")]
-    public string? Reason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Reason { get; init; }
 
     [JsonPropertyName("result")]
-    public string? Result { get; init; }
+    public required StoredCheckOutcome Result { get; init; }
 
     [JsonPropertyName("source")]
-    public string? Source { get; init; }
+    public required StoredCheckResultSource Source { get; init; }
 }
 
 public sealed class StoredRule
 {
     [JsonPropertyName("blocks_merge")]
-    public bool? BlocksMerge { get; init; }
+    public required bool BlocksMerge { get; init; }
 
     [JsonPropertyName("languages")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string[]? Languages { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 
     [JsonPropertyName("owner")]
-    public string? Owner { get; init; }
+    public required StoredRuleOwner Owner { get; init; }
 
     [JsonPropertyName("path_globs")]
-    public string[]? PathGlobs { get; init; }
+    public required string[] PathGlobs { get; init; }
 
     [JsonPropertyName("revision")]
-    public long? Revision { get; init; }
+    public required long Revision { get; init; }
 
     [JsonPropertyName("untrusted_text")]
-    public string? UntrustedText { get; init; }
+    public required string UntrustedText { get; init; }
 }
 
 public sealed class StoredSecret
 {
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 }
 
 public sealed class SubjectAuthorization
 {
     [JsonPropertyName("assessment_id")]
-    public string? AssessmentId { get; init; }
+    public required string AssessmentId { get; init; }
 
     [JsonPropertyName("environment_display_name")]
-    public string? EnvironmentDisplayName { get; init; }
+    public required string EnvironmentDisplayName { get; init; }
 
     [JsonPropertyName("environment_external_key")]
-    public string? EnvironmentExternalKey { get; init; }
+    public required string EnvironmentExternalKey { get; init; }
 
     [JsonPropertyName("environment_id")]
-    public string? EnvironmentId { get; init; }
+    public required string EnvironmentId { get; init; }
 }
 
 public sealed class SubjectView
 {
     [JsonPropertyName("artifact_digest")]
-    public string? ArtifactDigest { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ArtifactDigest { get; init; }
 
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CommitSha { get; init; }
 
     [JsonPropertyName("deployment_external_id")]
-    public string? DeploymentExternalId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> DeploymentExternalId { get; init; }
 
     [JsonPropertyName("file_scope")]
-    public FileScope? FileScope { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<FileScope>))]
+    public Optional<FileScope?> FileScope { get; init; }
 
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public required string Id { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required string Kind { get; init; }
 
     [JsonPropertyName("patch_digest")]
-    public string? PatchDigest { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PatchDigest { get; init; }
 
     [JsonPropertyName("release_authorizations")]
-    public SubjectAuthorization[]? ReleaseAuthorizations { get; init; }
+    public required SubjectAuthorization[] ReleaseAuthorizations { get; init; }
 
     [JsonPropertyName("repository_full_name")]
-    public string? RepositoryFullName { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryFullName { get; init; }
 
     [JsonPropertyName("repository_id")]
-    public string? RepositoryId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryId { get; init; }
 
     [JsonPropertyName("role")]
-    public string? Role { get; init; }
+    public required string Role { get; init; }
 
     [JsonPropertyName("url")]
-    public string? Url { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Url { get; init; }
 
     [JsonPropertyName("workflow_attempt")]
-    public long? WorkflowAttempt { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> WorkflowAttempt { get; init; }
 
     [JsonPropertyName("workflow_run_id")]
-    public long? WorkflowRunId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> WorkflowRunId { get; init; }
 }
 
 public sealed class SubmittedReview
 {
     [JsonPropertyName("commit_sha")]
-    public string? CommitSha { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> CommitSha { get; init; }
 
     [JsonPropertyName("url")]
-    public string? Url { get; init; }
+    public required string Url { get; init; }
 }
 
 public sealed class ThreadObservationView
 {
     [JsonPropertyName("freshness")]
-    public string? Freshness { get; init; }
+    public required ThreadObservationFreshness Freshness { get; init; }
 
     [JsonPropertyName("github_comment_url")]
-    public string? GithubCommentUrl { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> GithubCommentUrl { get; init; }
 
     [JsonPropertyName("observed_at")]
-    public string? ObservedAt { get; init; }
+    public required string ObservedAt { get; init; }
 
     [JsonPropertyName("provider_state")]
-    public string? ProviderState { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<ThreadProviderState?>))]
+    public Optional<ThreadProviderState?> ProviderState { get; init; }
 
     [JsonPropertyName("reply_evidence")]
-    public string? ReplyEvidence { get; init; }
+    public required ThreadReplyEvidence ReplyEvidence { get; init; }
 
     [JsonPropertyName("resolver_github_user_id")]
-    public long? ResolverGithubUserId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<long?>))]
+    public Optional<long?> ResolverGithubUserId { get; init; }
 
     [JsonPropertyName("resolver_login")]
-    public string? ResolverLogin { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> ResolverLogin { get; init; }
+}
+
+public sealed class TicketDestinationTargetGithubIssues
+{
+    [JsonPropertyName("github_repository_id")]
+    public required long GithubRepositoryId { get; init; }
+
+    [JsonPropertyName("repository_full_name")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> RepositoryFullName { get; init; }
+
+    [JsonPropertyName("repository_id")]
+    public required string RepositoryId { get; init; }
+
+    [JsonPropertyName("kind")]
+    public string Kind { get => "GITHUB_ISSUES"; init { if (value != "GITHUB_ISSUES") throw new JsonException(); } }
+}
+
+public sealed class TicketDestinationTargetJira
+{
+    [JsonPropertyName("close_transition_id")]
+    public required string CloseTransitionId { get; init; }
+
+    [JsonPropertyName("connection_id")]
+    public required string ConnectionId { get; init; }
+
+    [JsonPropertyName("project_id")]
+    public required string ProjectId { get; init; }
+
+    [JsonPropertyName("site_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SiteId { get; init; }
+
+    [JsonPropertyName("kind")]
+    public string Kind { get => "JIRA"; init { if (value != "JIRA") throw new JsonException(); } }
+}
+
+public sealed class TicketDestinationTargetLinear
+{
+    [JsonPropertyName("close_state_id")]
+    public required string CloseStateId { get; init; }
+
+    [JsonPropertyName("connection_id")]
+    public required string ConnectionId { get; init; }
+
+    [JsonPropertyName("team_id")]
+    public required string TeamId { get; init; }
+
+    [JsonPropertyName("kind")]
+    public string Kind { get => "LINEAR"; init { if (value != "LINEAR") throw new JsonException(); } }
 }
 
 public sealed class UntrustedText
 {
     [JsonPropertyName("untrusted_text")]
-    public string? UntrustedTextValue { get; init; }
+    public required string UntrustedTextValue { get; init; }
 }
 
 public sealed class UploadedReport
 {
     [JsonPropertyName("content")]
-    public string? Content { get; init; }
+    public required string Content { get; init; }
 
     [JsonPropertyName("name")]
-    public string? Name { get; init; }
+    public required string Name { get; init; }
 }
 
 public sealed class ValidateRepositoryConfiguration
 {
     [JsonPropertyName("yaml")]
-    public string? Yaml { get; init; }
+    public required string Yaml { get; init; }
 }
 
 public sealed class VerifyConnectionRequest
 {
     [JsonPropertyName("connection_id")]
-    public string? ConnectionId { get; init; }
+    public required string ConnectionId { get; init; }
 
     [JsonPropertyName("provider")]
-    public string? Provider { get; init; }
+    public required VerificationProvider Provider { get; init; }
 }
 
 public sealed class VerifyReport
 {
     [JsonPropertyName("capabilities")]
-    public CapabilityReport[]? Capabilities { get; init; }
+    public required CapabilityReport[] Capabilities { get; init; }
 
     [JsonPropertyName("connection_id")]
-    public string? ConnectionId { get; init; }
+    public required string ConnectionId { get; init; }
 
     [JsonPropertyName("detail")]
-    public string? Detail { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Detail { get; init; }
 
     [JsonPropertyName("population")]
-    public PopulationReport[]? Population { get; init; }
+    public required PopulationReport[] Population { get; init; }
 
     [JsonPropertyName("state")]
-    public string? State { get; init; }
+    public required VerifyState State { get; init; }
 }
 
 public sealed class WalkthroughFileView
 {
     [JsonPropertyName("additions")]
-    public long? Additions { get; init; }
+    public required long Additions { get; init; }
 
     [JsonPropertyName("change")]
-    public string? Change { get; init; }
+    public required string Change { get; init; }
 
     [JsonPropertyName("deletions")]
-    public long? Deletions { get; init; }
+    public required long Deletions { get; init; }
 
     [JsonPropertyName("depth")]
-    public string? Depth { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Depth { get; init; }
 
     [JsonPropertyName("generated")]
-    public bool? Generated { get; init; }
+    public required bool Generated { get; init; }
 
     [JsonPropertyName("line")]
-    public string? Line { get; init; }
+    public required string Line { get; init; }
 
     [JsonPropertyName("path")]
-    public string? Path { get; init; }
+    public required string Path { get; init; }
 
     [JsonPropertyName("previous_path")]
-    public string? PreviousPath { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> PreviousPath { get; init; }
 
     [JsonPropertyName("skip_class")]
-    public string? SkipClass { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> SkipClass { get; init; }
 }
 
 public sealed class WalkthroughGroupView
 {
     [JsonPropertyName("description")]
-    public string? Description { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalConverter<string>))]
+    public Optional<string?> Description { get; init; }
 
     [JsonPropertyName("files")]
-    public WalkthroughFileView[]? Files { get; init; }
+    public required WalkthroughFileView[] Files { get; init; }
 
     [JsonPropertyName("kind")]
-    public string? Kind { get; init; }
+    public required string Kind { get; init; }
 
     [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
 }
 
 public sealed class WalkthroughView
 {
     [JsonPropertyName("groups")]
-    public WalkthroughGroupView[]? Groups { get; init; }
+    public required WalkthroughGroupView[] Groups { get; init; }
 
     [JsonPropertyName("head_sha")]
-    public string? HeadSha { get; init; }
+    public required string HeadSha { get; init; }
 }

@@ -16,9 +16,11 @@ setup:
 
 generate:
 	python3 generator/generate.py
+	python3 generator/type_coverage.py
 
 check-generated:
 	python3 generator/generate.py --check
+	python3 generator/type_coverage.py --check
 
 verify:
 	python3 -m unittest discover -s generator
@@ -37,6 +39,7 @@ build:
 	$(DOTNET) build sdks/csharp
 
 test: build verify
+	python3 conformance/typecheck.py
 	cd sdks/python && .venv/bin/python -m pytest -q
 	cd sdks/typescript && npm test
 	python3 conformance/run.py

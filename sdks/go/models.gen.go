@@ -6,2332 +6,2532 @@ import (
 	"encoding/json"
 )
 
+type ConfigurationReplacement map[string]json.RawMessage
+
 type ActiveSecurityPolicy struct {
-	Active *ActiveSecurityPolicyRevision `json:"active,omitzero"`
+	Active Nullable[ActiveSecurityPolicyRevision] `json:"active,omitzero" nullable:"true"`
 }
 
 type ActiveSecurityPolicyRevision struct {
-	CreatedAt       *string         `json:"created_at,omitzero"`
-	Criteria        json.RawMessage `json:"criteria,omitzero"`
-	CriteriaVersion *string         `json:"criteria_version,omitzero"`
-	Digest          *string         `json:"digest,omitzero"`
-	Id              *string         `json:"id,omitzero"`
-	Revision        *int64          `json:"revision,omitzero"`
-	UntrustedReason *string         `json:"untrusted_reason,omitzero"`
+	CreatedAt       string          `json:"created_at"`
+	Criteria        json.RawMessage `json:"criteria" nullable:"true"`
+	CriteriaVersion string          `json:"criteria_version"`
+	Digest          string          `json:"digest"`
+	Id              string          `json:"id"`
+	Revision        int64           `json:"revision"`
+	UntrustedReason string          `json:"untrusted_reason"`
 }
 
 type ActorView struct {
-	GithubUserId *int64  `json:"github_user_id,omitzero"`
-	Login        *string `json:"login,omitzero"`
-	Name         *string `json:"name,omitzero"`
-	ProfileUrl   *string `json:"profile_url,omitzero"`
+	GithubUserId int64            `json:"github_user_id"`
+	Login        string           `json:"login"`
+	Name         Nullable[string] `json:"name,omitzero" nullable:"true"`
+	ProfileUrl   Nullable[string] `json:"profile_url,omitzero" nullable:"true"`
 }
 
 type AgentAccountCandidate struct {
-	GithubUserId *int64  `json:"github_user_id,omitzero"`
-	Login        *string `json:"login,omitzero"`
+	GithubUserId int64  `json:"github_user_id"`
+	Login        string `json:"login"`
 }
 
 type AgentCatalogEntry struct {
-	Evidence *string `json:"evidence,omitzero"`
-	Kind     *string `json:"kind,omitzero"`
-	Label    *string `json:"label,omitzero"`
-	Value    *string `json:"value,omitzero"`
+	Evidence string            `json:"evidence"`
+	Kind     AgentIdentityKind `json:"kind"`
+	Label    string            `json:"label"`
+	Value    string            `json:"value"`
 }
 
 type AgentIdentities struct {
-	Candidates     []AgentAccountCandidate `json:"candidates,omitzero"`
-	Catalog        []AgentCatalogEntry     `json:"catalog,omitzero"`
-	CatalogDigest  *string                 `json:"catalog_digest,omitzero"`
-	CatalogVersion *string                 `json:"catalog_version,omitzero"`
-	Declared       []AgentIdentity         `json:"declared,omitzero"`
-	Revision       *int64                  `json:"revision,omitzero"`
+	Candidates     []AgentAccountCandidate `json:"candidates"`
+	Catalog        []AgentCatalogEntry     `json:"catalog"`
+	CatalogDigest  string                  `json:"catalog_digest"`
+	CatalogVersion string                  `json:"catalog_version"`
+	Declared       []AgentIdentity         `json:"declared"`
+	Revision       int64                   `json:"revision"`
 }
 
 type AgentIdentity struct {
-	Active    *bool   `json:"active,omitzero"`
-	CreatedAt *string `json:"created_at,omitzero"`
-	Kind      *string `json:"kind,omitzero"`
-	Label     *string `json:"label,omitzero"`
-	Login     *string `json:"login,omitzero"`
-	Revision  *int64  `json:"revision,omitzero"`
-	Value     *string `json:"value,omitzero"`
+	Active    bool              `json:"active"`
+	CreatedAt string            `json:"created_at"`
+	Kind      AgentIdentityKind `json:"kind"`
+	Label     string            `json:"label"`
+	Login     Nullable[string]  `json:"login,omitzero" nullable:"true"`
+	Revision  int64             `json:"revision"`
+	Value     string            `json:"value"`
 }
 
 type AgentSession struct {
-	Attempt                *int64              `json:"attempt,omitzero"`
-	Cause                  *string             `json:"cause,omitzero"`
-	ConnectionId           *string             `json:"connection_id,omitzero"`
-	CreatedAt              *string             `json:"created_at,omitzero"`
-	Done                   *bool               `json:"done,omitzero"`
-	FindingId              *string             `json:"finding_id,omitzero"`
-	Id                     *string             `json:"id,omitzero"`
-	ObservedHeadSha        *string             `json:"observed_head_sha,omitzero"`
-	PullRequestUrl         *string             `json:"pull_request_url,omitzero"`
-	RequestedByUserId      *string             `json:"requested_by_user_id,omitzero"`
-	ReviewId               *string             `json:"review_id,omitzero"`
-	Status                 *string             `json:"status,omitzero"`
-	Target                 *AgentSessionTarget `json:"target,omitzero"`
-	UntrustedVendorSummary *string             `json:"untrusted_vendor_summary,omitzero"`
-	UpdatedAt              *string             `json:"updated_at,omitzero"`
-	Vendor                 *string             `json:"vendor,omitzero"`
-	VendorStatus           *string             `json:"vendor_status,omitzero"`
-	VendorUrl              *string             `json:"vendor_url,omitzero"`
+	Attempt                int64              `json:"attempt"`
+	Cause                  Nullable[string]   `json:"cause,omitzero" nullable:"true"`
+	ConnectionId           string             `json:"connection_id"`
+	CreatedAt              string             `json:"created_at"`
+	Done                   bool               `json:"done"`
+	FindingId              string             `json:"finding_id"`
+	Id                     string             `json:"id"`
+	ObservedHeadSha        Nullable[string]   `json:"observed_head_sha,omitzero" nullable:"true"`
+	PullRequestUrl         Nullable[string]   `json:"pull_request_url,omitzero" nullable:"true"`
+	RequestedByUserId      string             `json:"requested_by_user_id"`
+	ReviewId               string             `json:"review_id"`
+	Status                 string             `json:"status"`
+	Target                 AgentSessionTarget `json:"target"`
+	UntrustedVendorSummary Nullable[string]   `json:"untrusted_vendor_summary,omitzero" nullable:"true"`
+	UpdatedAt              string             `json:"updated_at"`
+	Vendor                 AgentVendor        `json:"vendor"`
+	VendorStatus           Nullable[string]   `json:"vendor_status,omitzero" nullable:"true"`
+	VendorUrl              Nullable[string]   `json:"vendor_url,omitzero" nullable:"true"`
 }
 
 type AgentSessionConnection struct {
-	BillingAccount       *string `json:"billing_account,omitzero"`
-	CredentialGeneration *string `json:"credential_generation,omitzero"`
-	Id                   *string `json:"id,omitzero"`
-	Vendor               *string `json:"vendor,omitzero"`
+	BillingAccount       Nullable[string] `json:"billing_account,omitzero" nullable:"true"`
+	CredentialGeneration Nullable[string] `json:"credential_generation,omitzero" nullable:"true"`
+	Id                   string           `json:"id"`
+	Vendor               AgentVendor      `json:"vendor"`
+}
+
+type AgentSessionPromptAvailable struct {
+	Connections    []AgentSessionConnection `json:"connections,omitzero"`
+	PromptDigest   string                   `json:"prompt_digest"`
+	Target         AgentSessionTarget       `json:"target"`
+	UntrustedText  string                   `json:"untrusted_text"`
+	WithheldValues int64                    `json:"withheld_values"`
+}
+
+type AgentSessionPromptUnavailable struct {
+	Reason string `json:"reason"`
 }
 
 type AgentSessionTarget struct {
-	GithubRepositoryId *int64  `json:"github_repository_id,omitzero"`
-	HeadSha            *string `json:"head_sha,omitzero"`
-	PullRequestNumber  *int64  `json:"pull_request_number,omitzero"`
-	RepositoryFullName *string `json:"repository_full_name,omitzero"`
-	RepositoryId       *string `json:"repository_id,omitzero"`
+	GithubRepositoryId int64  `json:"github_repository_id"`
+	HeadSha            string `json:"head_sha"`
+	PullRequestNumber  int64  `json:"pull_request_number"`
+	RepositoryFullName string `json:"repository_full_name"`
+	RepositoryId       string `json:"repository_id"`
 }
 
 type AgentVendorConnection struct {
-	BillingAccount      *string `json:"billing_account,omitzero"`
-	CreatedAt           *string `json:"created_at,omitzero"`
-	DevinOrganizationId *string `json:"devin_organization_id,omitzero"`
-	GithubRepositoryIds []int64 `json:"github_repository_ids,omitzero"`
-	Id                  *string `json:"id,omitzero"`
-	Status              *string `json:"status,omitzero"`
-	Vendor              *string `json:"vendor,omitzero"`
+	BillingAccount      Nullable[string] `json:"billing_account,omitzero" nullable:"true"`
+	CreatedAt           string           `json:"created_at"`
+	DevinOrganizationId Nullable[string] `json:"devin_organization_id,omitzero" nullable:"true"`
+	GithubRepositoryIds []int64          `json:"github_repository_ids"`
+	Id                  string           `json:"id"`
+	Status              string           `json:"status"`
+	Vendor              AgentVendor      `json:"vendor"`
 }
 
 type AgentVendorConnectionPage struct {
-	Items      []AgentVendorConnection `json:"items,omitzero"`
-	NextCursor *string                 `json:"next_cursor,omitzero"`
+	Items      []AgentVendorConnection `json:"items"`
+	NextCursor Nullable[string]        `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type ApprovalRequiredProblem struct {
-	ApprovalCategories []string `json:"approval_categories,omitzero"`
-	ApprovalId         *string  `json:"approval_id,omitzero"`
-	ApprovalUrl        *string  `json:"approval_url,omitzero"`
-	Detail             *string  `json:"detail,omitzero"`
-	Status             *int64   `json:"status,omitzero"`
-	Title              *string  `json:"title,omitzero"`
-	Type               *string  `json:"type,omitzero"`
+	ApprovalCategories []string `json:"approval_categories"`
+	ApprovalId         string   `json:"approval_id"`
+	ApprovalUrl        string   `json:"approval_url"`
+	Detail             string   `json:"detail"`
+	Title              string   `json:"title"`
+}
+
+type ApprovedVerificationAws struct {
+	ConnectionId           string `json:"connection_id"`
+	VerificationGeneration int64  `json:"verification_generation"`
+	VerificationWatch      Watch  `json:"verification_watch"`
+}
+
+type ApprovedVerificationGcp struct {
+	Report VerifyReport `json:"report"`
+}
+
+type ApprovedVerificationAzure struct {
+	Report AzureVerifyReport `json:"report"`
 }
 
 type AssessmentProjection struct {
-	AssessmentId       *string          `json:"assessment_id,omitzero"`
-	EnvironmentId      *string          `json:"environment_id,omitzero"`
-	PassOutputRecorded *bool            `json:"pass_output_recorded,omitzero"`
-	PassOutputSha256   *string          `json:"pass_output_sha256,omitzero"`
-	Passes             []PassProjection `json:"passes,omitzero"`
-	Reach              *string          `json:"reach,omitzero"`
+	AssessmentId       string           `json:"assessment_id"`
+	EnvironmentId      string           `json:"environment_id"`
+	PassOutputRecorded bool             `json:"pass_output_recorded"`
+	PassOutputSha256   Nullable[string] `json:"pass_output_sha256,omitzero" nullable:"true"`
+	Passes             []PassProjection `json:"passes"`
+	Reach              string           `json:"reach"`
 }
 
 type AuditCadenceConfig struct {
-	Enabled              *bool  `json:"enabled,omitzero"`
-	IntervalMinutes      *int64 `json:"interval_minutes,omitzero"`
-	MonthlyBudgetCredits *int64 `json:"monthly_budget_credits,omitzero"`
-	RefreshBudgetCredits *int64 `json:"refresh_budget_credits,omitzero"`
+	Enabled              Nullable[bool]                              `json:"enabled,omitzero" nullable:"true"`
+	IntervalMinutes      Nullable[AuditCadenceConfigIntervalMinutes] `json:"interval_minutes,omitzero" nullable:"true"`
+	MonthlyBudgetCredits int64                                       `json:"monthly_budget_credits"`
+	RefreshBudgetCredits int64                                       `json:"refresh_budget_credits"`
 }
 
 type AuditCadenceCreate struct {
-	BaselineReviewId     *string `json:"baseline_review_id,omitzero"`
-	Branch               *string `json:"branch,omitzero"`
-	Enabled              *bool   `json:"enabled,omitzero"`
-	IntervalMinutes      *int64  `json:"interval_minutes,omitzero"`
-	MonthlyBudgetCredits *int64  `json:"monthly_budget_credits,omitzero"`
-	RefreshBudgetCredits *int64  `json:"refresh_budget_credits,omitzero"`
-	RepositoryId         *string `json:"repository_id,omitzero"`
+	BaselineReviewId     string                                      `json:"baseline_review_id"`
+	Branch               string                                      `json:"branch"`
+	Enabled              Nullable[bool]                              `json:"enabled,omitzero" nullable:"true"`
+	IntervalMinutes      Nullable[AuditCadenceCreateIntervalMinutes] `json:"interval_minutes,omitzero" nullable:"true"`
+	MonthlyBudgetCredits int64                                       `json:"monthly_budget_credits"`
+	RefreshBudgetCredits int64                                       `json:"refresh_budget_credits"`
+	RepositoryId         string                                      `json:"repository_id"`
 }
 
 type AuditCadenceDeleted struct {
-	Id *string `json:"id,omitzero"`
+	Id string `json:"id"`
 }
 
 type AuditCadenceFiringView struct {
-	Areas             *int64  `json:"areas,omitzero"`
-	AuditStatus       *string `json:"audit_status,omitzero"`
-	AuditedReviewId   *string `json:"audited_review_id,omitzero"`
-	BudgetCredits     *int64  `json:"budget_credits,omitzero"`
-	CompleteAreas     *int64  `json:"complete_areas,omitzero"`
-	Detail            *string `json:"detail,omitzero"`
-	EndedAt           *string `json:"ended_at,omitzero"`
-	FiredAt           *string `json:"fired_at,omitzero"`
-	HeadPushedAt      *string `json:"head_pushed_at,omitzero"`
-	HeadSha           *string `json:"head_sha,omitzero"`
-	Id                *string `json:"id,omitzero"`
-	Outcome           *string `json:"outcome,omitzero"`
-	Reason            *string `json:"reason,omitzero"`
-	RefreshesReviewId *string `json:"refreshes_review_id,omitzero"`
-	ReviewId          *string `json:"review_id,omitzero"`
+	Areas             Nullable[int64]               `json:"areas,omitzero" nullable:"true"`
+	AuditStatus       Nullable[AuditStatus]         `json:"audit_status,omitzero" nullable:"true"`
+	AuditedReviewId   Nullable[string]              `json:"audited_review_id,omitzero" nullable:"true"`
+	BudgetCredits     int64                         `json:"budget_credits"`
+	CompleteAreas     Nullable[int64]               `json:"complete_areas,omitzero" nullable:"true"`
+	Detail            Nullable[string]              `json:"detail,omitzero" nullable:"true"`
+	EndedAt           Nullable[string]              `json:"ended_at,omitzero" nullable:"true"`
+	FiredAt           string                        `json:"fired_at"`
+	HeadPushedAt      string                        `json:"head_pushed_at"`
+	HeadSha           string                        `json:"head_sha"`
+	Id                string                        `json:"id"`
+	Outcome           AuditCadenceOutcome           `json:"outcome"`
+	Reason            Nullable[AuditCadenceRefusal] `json:"reason,omitzero" nullable:"true"`
+	RefreshesReviewId string                        `json:"refreshes_review_id"`
+	ReviewId          Nullable[string]              `json:"review_id,omitzero" nullable:"true"`
 }
 
 type AuditCadenceMutationView struct {
-	AuthorizedByLogin     *string                  `json:"authorized_by_login,omitzero"`
-	BaselineReviewId      *string                  `json:"baseline_review_id,omitzero"`
-	Branch                *string                  `json:"branch,omitzero"`
-	Cadence               *string                  `json:"cadence,omitzero"`
-	ConfigDigest          *string                  `json:"config_digest,omitzero"`
-	CreatedAt             *string                  `json:"created_at,omitzero"`
-	CreatedByLogin        *string                  `json:"created_by_login,omitzero"`
-	CreatedByPlatformTier *string                  `json:"created_by_platform_tier,omitzero"`
-	Enabled               *bool                    `json:"enabled,omitzero"`
-	Firings               []AuditCadenceFiringView `json:"firings,omitzero"`
-	HeadPushedAt          *string                  `json:"head_pushed_at,omitzero"`
-	HeadSha               *string                  `json:"head_sha,omitzero"`
-	HistoryAccess         *string                  `json:"history_access,omitzero"`
-	Id                    *string                  `json:"id,omitzero"`
-	IntervalMinutes       *int64                   `json:"interval_minutes,omitzero"`
-	MonthBudgetCredits    *int64                   `json:"month_budget_credits,omitzero"`
-	MonthlyBudgetCredits  *int64                   `json:"monthly_budget_credits,omitzero"`
-	RefreshBudgetCredits  *int64                   `json:"refresh_budget_credits,omitzero"`
-	RepositoryFullName    *string                  `json:"repository_full_name,omitzero"`
-	RepositoryId          *string                  `json:"repository_id,omitzero"`
-	UpdatedAt             *string                  `json:"updated_at,omitzero"`
+	AuthorizedByLogin     Nullable[string]                   `json:"authorized_by_login,omitzero" nullable:"true"`
+	BaselineReviewId      string                             `json:"baseline_review_id"`
+	Branch                string                             `json:"branch"`
+	Cadence               AuditCadenceKind                   `json:"cadence"`
+	ConfigDigest          string                             `json:"config_digest"`
+	CreatedAt             string                             `json:"created_at"`
+	CreatedByLogin        Nullable[string]                   `json:"created_by_login,omitzero" nullable:"true"`
+	CreatedByPlatformTier Nullable[string]                   `json:"created_by_platform_tier,omitzero" nullable:"true"`
+	Enabled               bool                               `json:"enabled"`
+	Firings               Nullable[[]AuditCadenceFiringView] `json:"firings,omitzero" nullable:"true"`
+	HeadPushedAt          Nullable[string]                   `json:"head_pushed_at,omitzero" nullable:"true"`
+	HeadSha               Nullable[string]                   `json:"head_sha,omitzero" nullable:"true"`
+	HistoryAccess         AuditCadenceHistoryAccess          `json:"history_access"`
+	Id                    string                             `json:"id"`
+	IntervalMinutes       int64                              `json:"interval_minutes"`
+	MonthBudgetCredits    Nullable[int64]                    `json:"month_budget_credits,omitzero" nullable:"true"`
+	MonthlyBudgetCredits  int64                              `json:"monthly_budget_credits"`
+	RefreshBudgetCredits  int64                              `json:"refresh_budget_credits"`
+	RepositoryFullName    string                             `json:"repository_full_name"`
+	RepositoryId          string                             `json:"repository_id"`
+	UpdatedAt             string                             `json:"updated_at"`
 }
 
 type AuthorChoice struct {
-	Developer *DeveloperIdentity `json:"developer,omitzero"`
-	Id        *int64             `json:"id,omitzero"`
-	Login     *string            `json:"login,omitzero"`
+	Developer Nullable[DeveloperIdentity] `json:"developer,omitzero" nullable:"true"`
+	Id        int64                       `json:"id"`
+	Login     Nullable[string]            `json:"login,omitzero" nullable:"true"`
 }
 
 type AutomaticFixRule struct {
-	Enabled   *bool         `json:"enabled,omitzero"`
-	GrantedAt *string       `json:"granted_at,omitzero"`
-	Id        *string       `json:"id,omitzero"`
-	Scope     *FixRuleScope `json:"scope,omitzero"`
+	Enabled   bool         `json:"enabled"`
+	GrantedAt string       `json:"granted_at"`
+	Id        string       `json:"id"`
+	Scope     FixRuleScope `json:"scope"`
 }
 
 type AutomaticFixRulePage struct {
-	Items      []AutomaticFixRule `json:"items,omitzero"`
-	NextCursor *string            `json:"next_cursor,omitzero"`
+	Items      []AutomaticFixRule `json:"items"`
+	NextCursor Nullable[string]   `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type AwsConnectionRename struct {
-	DisplayName *string `json:"display_name,omitzero"`
+	DisplayName Nullable[string] `json:"display_name" nullable:"true"`
 }
 
 type AwsConnectionRenameReceipt struct {
-	ConnectionId *string `json:"connection_id,omitzero"`
-	DisplayName  *string `json:"display_name,omitzero"`
-	Revision     *string `json:"revision,omitzero"`
+	ConnectionId string           `json:"connection_id"`
+	DisplayName  Nullable[string] `json:"display_name" nullable:"true"`
+	Revision     string           `json:"revision"`
 }
 
 type AzureMonitorIntake struct {
-	CreatedAt     *string              `json:"created_at,omitzero"`
-	Id            *string              `json:"id,omitzero"`
-	LatestRefusal *AzureMonitorRefusal `json:"latest_refusal,omitzero"`
+	CreatedAt     string                        `json:"created_at"`
+	Id            string                        `json:"id"`
+	LatestRefusal Nullable[AzureMonitorRefusal] `json:"latest_refusal,omitzero" nullable:"true"`
 }
 
 type AzureMonitorIntakePage struct {
-	Items      []AzureMonitorIntake `json:"items,omitzero"`
-	NextCursor *string              `json:"next_cursor,omitzero"`
+	Items      []AzureMonitorIntake `json:"items"`
+	NextCursor Nullable[string]     `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type AzureMonitorRefusal struct {
-	Reason    *string `json:"reason,omitzero"`
-	RefusedAt *string `json:"refused_at,omitzero"`
+	Reason    AzureMonitorRefusalReason `json:"reason"`
+	RefusedAt string                    `json:"refused_at"`
 }
 
 type AzureVerifyReport struct {
-	ConnectionId *string `json:"connection_id,omitzero"`
-	Detail       *string `json:"detail,omitzero"`
-	State        *string `json:"state,omitzero"`
+	ConnectionId string           `json:"connection_id"`
+	Detail       Nullable[string] `json:"detail,omitzero" nullable:"true"`
+	State        AzureVerifyState `json:"state"`
 }
 
 type BoundRepository struct {
-	EnvironmentNames []string `json:"environment_names,omitzero"`
-	FullName         *string  `json:"full_name,omitzero"`
-	Participation    *string  `json:"participation,omitzero"`
-	Provider         *string  `json:"provider,omitzero"`
-	ProviderHost     *string  `json:"provider_host,omitzero"`
-	RepositoryId     *string  `json:"repository_id,omitzero"`
+	EnvironmentNames []string `json:"environment_names"`
+	FullName         string   `json:"full_name"`
+	Participation    string   `json:"participation"`
+	Provider         string   `json:"provider"`
+	ProviderHost     string   `json:"provider_host"`
+	RepositoryId     string   `json:"repository_id"`
 }
 
 type CapabilityReport struct {
-	Outcome    *string `json:"outcome,omitzero"`
-	Permission *string `json:"permission,omitzero"`
-	Purpose    *string `json:"purpose,omitzero"`
+	Outcome    Capability `json:"outcome"`
+	Permission string     `json:"permission"`
+	Purpose    string     `json:"purpose"`
 }
 
 type ChangeDiagramView struct {
-	Kind    *string  `json:"kind,omitzero"`
-	Legend  []string `json:"legend,omitzero"`
-	Mermaid *string  `json:"mermaid,omitzero"`
-	Outcome *string  `json:"outcome,omitzero"`
+	Kind    Nullable[ChangeDiagramKindView] `json:"kind,omitzero" nullable:"true"`
+	Legend  []string                        `json:"legend"`
+	Mermaid Nullable[string]                `json:"mermaid,omitzero" nullable:"true"`
+	Outcome ChangeDiagramOutcome            `json:"outcome"`
 }
 
 type ChangeSummary struct {
-	BaseSha      *string    `json:"base_sha,omitzero"`
-	Files        []FileFact `json:"files,omitzero"`
-	HeadSha      *string    `json:"head_sha,omitzero"`
-	Prose        *Prose     `json:"prose,omitzero"`
-	ProseOutcome *string    `json:"prose_outcome,omitzero"`
-	Route        *string    `json:"route,omitzero"`
+	BaseSha      Nullable[string]       `json:"base_sha,omitzero" nullable:"true"`
+	Files        []FileFact             `json:"files"`
+	HeadSha      string                 `json:"head_sha"`
+	Prose        Nullable[Prose]        `json:"prose,omitzero" nullable:"true"`
+	ProseOutcome ProseOutcome           `json:"prose_outcome"`
+	Route        Nullable[SummaryRoute] `json:"route,omitzero" nullable:"true"`
 }
 
 type CheckFile struct {
-	Path     *UntrustedText `json:"path,omitzero"`
-	Revision *string        `json:"revision,omitzero"`
+	Path     UntrustedText     `json:"path"`
+	Revision CheckFileRevision `json:"revision"`
 }
 
 type CiFailureLine struct {
-	Attribution *string `json:"attribution,omitzero"`
-	FailedStep  *string `json:"failed_step,omitzero"`
-	JobName     *string `json:"job_name,omitzero"`
-	RunAttempt  *int64  `json:"run_attempt,omitzero"`
-	TimedOut    *bool   `json:"timed_out,omitzero"`
-	Undiagnosed *string `json:"undiagnosed,omitzero"`
+	Attribution CiFailureAttribution           `json:"attribution"`
+	FailedStep  Nullable[string]               `json:"failed_step,omitzero" nullable:"true"`
+	JobName     string                         `json:"job_name"`
+	RunAttempt  int64                          `json:"run_attempt"`
+	TimedOut    bool                           `json:"timed_out"`
+	Undiagnosed Nullable[CiFailureUndiagnosed] `json:"undiagnosed,omitzero" nullable:"true"`
+}
+
+type ClosedProposalProblemApprovalExpired struct {
+	Status int64  `json:"status"`
+	Title  string `json:"title"`
+}
+
+type ClosedProposalProblemApprovalRejected struct {
+	Status int64  `json:"status"`
+	Title  string `json:"title"`
 }
 
 type CloudMonitoringIntake struct {
-	CreatedAt     *string                 `json:"created_at,omitzero"`
-	Id            *string                 `json:"id,omitzero"`
-	LatestRefusal *CloudMonitoringRefusal `json:"latest_refusal,omitzero"`
+	CreatedAt     string                           `json:"created_at"`
+	Id            string                           `json:"id"`
+	LatestRefusal Nullable[CloudMonitoringRefusal] `json:"latest_refusal,omitzero" nullable:"true"`
 }
 
 type CloudMonitoringIntakePage struct {
-	Items      []CloudMonitoringIntake `json:"items,omitzero"`
-	NextCursor *string                 `json:"next_cursor,omitzero"`
+	Items      []CloudMonitoringIntake `json:"items"`
+	NextCursor Nullable[string]        `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type CloudMonitoringRefusal struct {
-	Reason    *string `json:"reason,omitzero"`
-	RefusedAt *string `json:"refused_at,omitzero"`
+	Reason    CloudMonitoringRefusalReason `json:"reason"`
+	RefusedAt string                       `json:"refused_at"`
 }
 
 type CodeCeilingStop struct {
-	ChangedFiles    *int64   `json:"changed_files,omitzero"`
-	UnfinishedPaths []string `json:"unfinished_paths,omitzero"`
+	ChangedFiles    int64    `json:"changed_files"`
+	UnfinishedPaths []string `json:"unfinished_paths"`
 }
 
 type CommentAddressEvaluationView struct {
-	EvaluatedAt *string `json:"evaluated_at,omitzero"`
-	Outcome     *string `json:"outcome,omitzero"`
-	Reason      *string `json:"reason,omitzero"`
+	EvaluatedAt string                `json:"evaluated_at"`
+	Outcome     CommentAddressOutcome `json:"outcome"`
+	Reason      string                `json:"reason"`
 }
 
 type CommentGuidanceSource struct {
-	Kind              *string `json:"kind,omitzero"`
-	PullRequestNumber *int64  `json:"pull_request_number,omitzero"`
-	Url               *string `json:"url,omitzero"`
+	Kind              CommentGuidanceKind `json:"kind"`
+	PullRequestNumber int64               `json:"pull_request_number"`
+	Url               string              `json:"url"`
 }
 
 type CommentReactionView struct {
-	ActorGithubUserId *int64  `json:"actor_github_user_id,omitzero"`
-	ActorLogin        *string `json:"actor_login,omitzero"`
-	GithubCommentId   *int64  `json:"github_comment_id,omitzero"`
-	Reaction          *string `json:"reaction,omitzero"`
+	ActorGithubUserId int64            `json:"actor_github_user_id"`
+	ActorLogin        Nullable[string] `json:"actor_login,omitzero" nullable:"true"`
+	GithubCommentId   int64            `json:"github_comment_id"`
+	Reaction          CommentReaction  `json:"reaction"`
 }
 
 type CommitDeploy struct {
-	AwsProvider         *string                    `json:"aws_provider,omitzero"`
-	AwsRunId            *string                    `json:"aws_run_id,omitzero"`
-	Checkpoints         []DeployCoverageCheckpoint `json:"checkpoints,omitzero"`
-	DeployUrl           *string                    `json:"deploy_url,omitzero"`
-	DeploymentTask      *string                    `json:"deployment_task,omitzero"`
-	EnvironmentId       *string                    `json:"environment_id,omitzero"`
-	Gaps                []string                   `json:"gaps,omitzero"`
-	GithubDeploymentIds []int64                    `json:"github_deployment_ids,omitzero"`
-	GithubEnvironment   *string                    `json:"github_environment,omitzero"`
-	Regressed           *bool                      `json:"regressed,omitzero"`
-	Rollback            *CommitDeployRollback      `json:"rollback,omitzero"`
-	RolledBack          *bool                      `json:"rolled_back,omitzero"`
-	RolledBackBy        *CommitRollbackDeploy      `json:"rolled_back_by,omitzero"`
-	State               *string                    `json:"state,omitzero"`
-	VerificationEnded   *bool                      `json:"verification_ended,omitzero"`
-	WorkflowRunAttempt  *int64                     `json:"workflow_run_attempt,omitzero"`
-	WorkflowRunAttempts []int64                    `json:"workflow_run_attempts,omitzero"`
-	WorkflowRunId       *int64                     `json:"workflow_run_id,omitzero"`
+	AwsProvider         Nullable[string]               `json:"aws_provider,omitzero" nullable:"true"`
+	AwsRunId            Nullable[string]               `json:"aws_run_id,omitzero" nullable:"true"`
+	Checkpoints         []DeployCoverageCheckpoint     `json:"checkpoints"`
+	DeployUrl           Nullable[string]               `json:"deploy_url,omitzero" nullable:"true"`
+	DeploymentTask      Nullable[string]               `json:"deployment_task,omitzero" nullable:"true"`
+	EnvironmentId       string                         `json:"environment_id"`
+	Gaps                []DeployVerificationGap        `json:"gaps"`
+	GithubDeploymentIds []int64                        `json:"github_deployment_ids,omitzero"`
+	GithubEnvironment   Nullable[string]               `json:"github_environment,omitzero" nullable:"true"`
+	Regressed           bool                           `json:"regressed"`
+	Rollback            Nullable[CommitDeployRollback] `json:"rollback,omitzero" nullable:"true"`
+	RolledBack          *bool                          `json:"rolled_back,omitzero"`
+	RolledBackBy        Nullable[CommitRollbackDeploy] `json:"rolled_back_by,omitzero" nullable:"true"`
+	State               DeployCoverageState            `json:"state"`
+	VerificationEnded   *bool                          `json:"verification_ended,omitzero"`
+	WorkflowRunAttempt  Nullable[int64]                `json:"workflow_run_attempt,omitzero" nullable:"true"`
+	WorkflowRunAttempts []int64                        `json:"workflow_run_attempts,omitzero"`
+	WorkflowRunId       Nullable[int64]                `json:"workflow_run_id,omitzero" nullable:"true"`
 }
 
 type CommitDeployRollback struct {
-	Restores  *CommitRollbackDeploy  `json:"restores,omitzero"`
-	RollsBack []CommitRollbackDeploy `json:"rolls_back,omitzero"`
+	Restores  Nullable[CommitRollbackDeploy] `json:"restores,omitzero" nullable:"true"`
+	RollsBack []CommitRollbackDeploy         `json:"rolls_back"`
 }
 
 type CommitDeployVerifications struct {
-	Deploys  []CommitDeploy `json:"deploys,omitzero"`
-	Recorded *bool          `json:"recorded,omitzero"`
+	Deploys  []CommitDeploy `json:"deploys"`
+	Recorded bool           `json:"recorded"`
 }
 
 type CommitReviewRequest struct {
-	BaseCommitSha *string `json:"base_commit_sha,omitzero"`
-	HeadCommitSha *string `json:"head_commit_sha,omitzero"`
+	BaseCommitSha string `json:"base_commit_sha"`
+	HeadCommitSha string `json:"head_commit_sha"`
 }
 
 type CommitReviewResponse struct {
-	Existing *bool   `json:"existing,omitzero"`
-	ReviewId *string `json:"review_id,omitzero"`
+	Existing bool   `json:"existing"`
+	ReviewId string `json:"review_id"`
 }
 
 type CommitRollbackDeploy struct {
-	CommitSha *string `json:"commit_sha,omitzero"`
-	DeployUrl *string `json:"deploy_url,omitzero"`
-	LandedAt  *string `json:"landed_at,omitzero"`
+	CommitSha string           `json:"commit_sha"`
+	DeployUrl Nullable[string] `json:"deploy_url,omitzero" nullable:"true"`
+	LandedAt  string           `json:"landed_at"`
 }
 
 type Configuration struct {
-	Effective         json.RawMessage      `json:"effective,omitzero"`
-	Explain           json.RawMessage      `json:"explain,omitzero"`
-	Ignored           []IgnoredFileSetting `json:"ignored,omitzero"`
-	ModelAvailability *ModelAvailability   `json:"model_availability,omitzero"`
-	ModelKeyStatus    *ModelKeyStatus      `json:"model_key_status,omitzero"`
-	Overrides         json.RawMessage      `json:"overrides,omitzero"`
-	Revision          *string              `json:"revision,omitzero"`
+	Effective         json.RawMessage                `json:"effective" nullable:"true"`
+	Explain           json.RawMessage                `json:"explain,omitzero" nullable:"true"`
+	Ignored           Nullable[[]IgnoredFileSetting] `json:"ignored,omitzero" nullable:"true"`
+	ModelAvailability Nullable[ModelAvailability]    `json:"model_availability,omitzero" nullable:"true"`
+	ModelKeyStatus    Nullable[ModelKeyStatus]       `json:"model_key_status,omitzero" nullable:"true"`
+	Overrides         json.RawMessage                `json:"overrides" nullable:"true"`
+	Revision          string                         `json:"revision"`
+}
+
+type KeyOwnedByFileProblemKeyOwnedByFile struct {
+	Detail string                 `json:"detail"`
+	Key    string                 `json:"key"`
+	Owner  ConfigurationFileOwner `json:"owner"`
+	Status int64                  `json:"status"`
+	Title  string                 `json:"title"`
+}
+
+type KeyLockedProblemKeyLocked struct {
+	Detail string                 `json:"detail"`
+	Key    string                 `json:"key"`
+	Owner  ConfigurationLockOwner `json:"owner"`
+	Status int64                  `json:"status"`
+	Title  string                 `json:"title"`
 }
 
 type ConfigurationApplyReceipt struct {
-	Revision *string              `json:"revision,omitzero"`
+	Revision string               `json:"revision"`
 	Warnings []ConfigurationError `json:"warnings,omitzero"`
 }
 
 type ConfigurationApproval struct {
-	ApprovalCategories []string        `json:"approval_categories,omitzero"`
-	BaseRevision       *string         `json:"base_revision,omitzero"`
-	Changes            json.RawMessage `json:"changes,omitzero"`
-	ExpiresAt          *string         `json:"expires_at,omitzero"`
-	Id                 *string         `json:"id,omitzero"`
-	RepositoryId       *string         `json:"repository_id,omitzero"`
-	Status             *string         `json:"status,omitzero"`
+	ApprovalCategories []string         `json:"approval_categories"`
+	BaseRevision       string           `json:"base_revision"`
+	Changes            json.RawMessage  `json:"changes" nullable:"true"`
+	ExpiresAt          string           `json:"expires_at"`
+	Id                 string           `json:"id"`
+	RepositoryId       Nullable[string] `json:"repository_id,omitzero" nullable:"true"`
+	Status             ApprovalState    `json:"status"`
 }
 
 type ConfigurationChangeCitedFile struct {
-	CommitSha    *string `json:"commit_sha,omitzero"`
-	Path         *string `json:"path,omitzero"`
-	RepositoryId *string `json:"repository_id,omitzero"`
+	CommitSha    string `json:"commit_sha"`
+	Path         string `json:"path"`
+	RepositoryId string `json:"repository_id"`
 }
 
 type ConfigurationChangeProposal struct {
-	Applied     *bool                            `json:"applied,omitzero"`
-	ApprovalUrl *string                          `json:"approval_url,omitzero"`
-	Change      json.RawMessage                  `json:"change,omitzero"`
-	ChangeId    *string                          `json:"change_id,omitzero"`
-	Diff        *ConfigurationChangeProposalDiff `json:"diff,omitzero"`
-	Reason      *string                          `json:"reason,omitzero"`
+	Applied     bool                            `json:"applied"`
+	ApprovalUrl Nullable[string]                `json:"approval_url,omitzero" nullable:"true"`
+	Change      json.RawMessage                 `json:"change" nullable:"true"`
+	ChangeId    Nullable[string]                `json:"change_id,omitzero" nullable:"true"`
+	Diff        ConfigurationChangeProposalDiff `json:"diff"`
+	Reason      string                          `json:"reason"`
 }
 
 type ConfigurationChangeProposalDiff struct {
-	Current  json.RawMessage `json:"current,omitzero"`
-	Proposed json.RawMessage `json:"proposed,omitzero"`
+	Current  json.RawMessage `json:"current" nullable:"true"`
+	Proposed json.RawMessage `json:"proposed" nullable:"true"`
 }
 
 type ConfigurationError struct {
-	Line    *int64  `json:"line,omitzero"`
-	Message *string `json:"message,omitzero"`
-	Path    *string `json:"path,omitzero"`
+	Line    Nullable[int64] `json:"line,omitzero" nullable:"true"`
+	Message string          `json:"message"`
+	Path    string          `json:"path"`
 }
 
 type ConfigurationFileOwner struct {
-	CommitSha *string `json:"commit_sha,omitzero"`
-	Line      *int64  `json:"line,omitzero"`
-	Path      *string `json:"path,omitzero"`
+	CommitSha string `json:"commit_sha"`
+	Line      int64  `json:"line"`
+	Path      string `json:"path"`
 }
 
 type ConfigurationLockOwner struct {
-	Layer      *string `json:"layer,omitzero"`
-	ResourceId *string `json:"resource_id,omitzero"`
+	Layer      string `json:"layer"`
+	ResourceId string `json:"resource_id"`
 }
 
 type ConfigurationOperationDescription struct {
-	Area        *string         `json:"area,omitzero"`
-	Current     json.RawMessage `json:"current,omitzero"`
-	InputSchema json.RawMessage `json:"input_schema,omitzero"`
-	Method      *string         `json:"method,omitzero"`
-	Operation   *string         `json:"operation,omitzero"`
-	Path        *string         `json:"path,omitzero"`
-	Revision    *string         `json:"revision,omitzero"`
-	Sensitivity *string         `json:"sensitivity,omitzero"`
-	Summary     *string         `json:"summary,omitzero"`
-	Unreadable  *string         `json:"unreadable,omitzero"`
+	Area        string           `json:"area"`
+	Current     json.RawMessage  `json:"current" nullable:"true"`
+	InputSchema json.RawMessage  `json:"input_schema" nullable:"true"`
+	Method      string           `json:"method"`
+	Operation   string           `json:"operation"`
+	Path        string           `json:"path"`
+	Revision    Nullable[string] `json:"revision,omitzero" nullable:"true"`
+	Sensitivity string           `json:"sensitivity"`
+	Summary     string           `json:"summary"`
+	Unreadable  Nullable[string] `json:"unreadable,omitzero" nullable:"true"`
 }
 
 type ConfigurationOperationList struct {
-	Operations []ConfigurationOperationSummary `json:"operations,omitzero"`
+	Operations []ConfigurationOperationSummary `json:"operations"`
 }
 
 type ConfigurationOperationSummary struct {
-	AgentAccess *string  `json:"agent_access,omitzero"`
-	Area        *string  `json:"area,omitzero"`
-	Method      *string  `json:"method,omitzero"`
-	Name        *string  `json:"name,omitzero"`
-	Parameters  []string `json:"parameters,omitzero"`
-	Path        *string  `json:"path,omitzero"`
-	Sensitivity *string  `json:"sensitivity,omitzero"`
-	Subject     *string  `json:"subject,omitzero"`
-	Summary     *string  `json:"summary,omitzero"`
-	TakesInput  *bool    `json:"takes_input,omitzero"`
-	Unreadable  *string  `json:"unreadable,omitzero"`
+	AgentAccess AgentAccess      `json:"agent_access"`
+	Area        string           `json:"area"`
+	Method      string           `json:"method"`
+	Name        string           `json:"name"`
+	Parameters  []string         `json:"parameters"`
+	Path        string           `json:"path"`
+	Sensitivity string           `json:"sensitivity"`
+	Subject     string           `json:"subject"`
+	Summary     string           `json:"summary"`
+	TakesInput  bool             `json:"takes_input"`
+	Unreadable  Nullable[string] `json:"unreadable,omitzero" nullable:"true"`
 }
 
 type ConfigurationPatch struct {
-	FilterBotApps []FilterBotAppReference `json:"filter_bot_apps,omitzero"`
-	Set           json.RawMessage         `json:"set,omitzero"`
-	Unset         []string                `json:"unset,omitzero"`
+	FilterBotApps []FilterBotAppReference              `json:"filter_bot_apps,omitzero"`
+	Set           Nullable[map[string]json.RawMessage] `json:"set,omitzero" nullable:"true"`
+	Unset         Nullable[[]string]                   `json:"unset,omitzero" nullable:"true"`
 }
 
 type ConfigurationPlan struct {
-	ApprovalCategories []string             `json:"approval_categories,omitzero"`
-	Diff               []json.RawMessage    `json:"diff,omitzero"`
-	Revision           *string              `json:"revision,omitzero"`
-	Validation         []json.RawMessage    `json:"validation,omitzero"`
-	Warnings           []ConfigurationError `json:"warnings,omitzero"`
+	ApprovalCategories []string                     `json:"approval_categories"`
+	Diff               []map[string]json.RawMessage `json:"diff"`
+	Revision           string                       `json:"revision"`
+	Validation         []map[string]json.RawMessage `json:"validation"`
+	Warnings           []ConfigurationError         `json:"warnings,omitzero"`
 }
 
 type ConfigurationPlanRequest struct {
-	FilterBotApps []FilterBotAppReference `json:"filter_bot_apps,omitzero"`
-	Input         json.RawMessage         `json:"input,omitzero"`
-	Method        *string                 `json:"method,omitzero"`
+	FilterBotApps []FilterBotAppReference    `json:"filter_bot_apps,omitzero"`
+	Input         map[string]json.RawMessage `json:"input"`
+	Method        ConfigurationPlanMethod    `json:"method"`
+}
+
+type ConfigurationSchemaSettingsItem struct {
+	PrivateBeta *string                    `json:"private_beta,omitzero"`
+	Extra       map[string]json.RawMessage `json:"-"`
 }
 
 type ConfigurationSchema struct {
-	Defs             json.RawMessage   `json:"$defs,omitzero"`
-	Documents        json.RawMessage   `json:"documents,omitzero"`
-	Precedence       []string          `json:"precedence,omitzero"`
-	RegistryRevision *string           `json:"registry_revision,omitzero"`
-	Settings         []json.RawMessage `json:"settings,omitzero"`
+	Defs             map[string]json.RawMessage        `json:"$defs"`
+	Documents        map[string]json.RawMessage        `json:"documents"`
+	Precedence       []string                          `json:"precedence"`
+	RegistryRevision string                            `json:"registry_revision"`
+	Settings         []ConfigurationSchemaSettingsItem `json:"settings"`
 }
 
 type ConfigurationViolation struct {
-	Key    *string `json:"key,omitzero"`
-	Reason *string `json:"reason,omitzero"`
+	Key    string `json:"key"`
+	Reason string `json:"reason"`
 }
 
 type CoverageRefused struct {
-	Detail *string `json:"detail,omitzero"`
-	Status *int64  `json:"status,omitzero"`
-	Title  *string `json:"title,omitzero"`
+	Detail string `json:"detail"`
+	Status int64  `json:"status"`
+	Title  string `json:"title"`
 }
 
 type CoverageUploadRequest struct {
-	Reports   []UploadedReport `json:"reports,omitzero"`
-	TestedSha *string          `json:"tested_sha,omitzero"`
+	Reports   []UploadedReport `json:"reports"`
+	TestedSha string           `json:"tested_sha"`
 }
 
 type CoverageUploadResponse struct {
-	CoveredLines      *int64   `json:"covered_lines,omitzero"`
-	Created           *bool    `json:"created,omitzero"`
-	Formats           []string `json:"formats,omitzero"`
-	InstrumentedLines *int64   `json:"instrumented_lines,omitzero"`
-	ReportId          *string  `json:"report_id,omitzero"`
-	TestedSha         *string  `json:"tested_sha,omitzero"`
+	CoveredLines      int64    `json:"covered_lines"`
+	Created           bool     `json:"created"`
+	Formats           []string `json:"formats"`
+	InstrumentedLines int64    `json:"instrumented_lines"`
+	ReportId          string   `json:"report_id"`
+	TestedSha         string   `json:"tested_sha"`
 }
 
 type CustomOrganizationRole struct {
-	Archived         *bool                         `json:"archived,omitzero"`
-	DisplayName      *string                       `json:"display_name,omitzero"`
-	Grants           []CustomOrganizationRoleGrant `json:"grants,omitzero"`
-	GrantsNextCursor *string                       `json:"grants_next_cursor,omitzero"`
-	Id               *string                       `json:"id,omitzero"`
-	Key              *string                       `json:"key,omitzero"`
-	Permissions      []string                      `json:"permissions,omitzero"`
+	Archived         bool                          `json:"archived"`
+	DisplayName      string                        `json:"display_name"`
+	Grants           []CustomOrganizationRoleGrant `json:"grants"`
+	GrantsNextCursor Nullable[string]              `json:"grants_next_cursor,omitzero" nullable:"true"`
+	Id               string                        `json:"id"`
+	Key              string                        `json:"key"`
+	Permissions      []OrganizationPermission      `json:"permissions"`
 }
 
 type CustomOrganizationRoleGrant struct {
-	Active  *bool              `json:"active,omitzero"`
-	Grantee *CustomRoleGrantee `json:"grantee,omitzero"`
-	Id      *string            `json:"id,omitzero"`
+	Active  bool              `json:"active"`
+	Grantee CustomRoleGrantee `json:"grantee"`
+	Id      string            `json:"id"`
 }
 
 type CustomOrganizationRolePage struct {
-	Items      []CustomOrganizationRole `json:"items,omitzero"`
-	NextCursor *string                  `json:"next_cursor,omitzero"`
+	Items      []CustomOrganizationRole `json:"items"`
+	NextCursor Nullable[string]         `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type CustomRoleGrantee struct {
-	DisplayName      *string `json:"display_name,omitzero"`
-	Kind             *string `json:"kind,omitzero"`
-	Provider         *string `json:"provider,omitzero"`
-	ProviderHost     *string `json:"provider_host,omitzero"`
-	ProviderObjectId *string `json:"provider_object_id,omitzero"`
+	DisplayName      string      `json:"display_name"`
+	Kind             GranteeKind `json:"kind"`
+	Provider         string      `json:"provider"`
+	ProviderHost     string      `json:"provider_host"`
+	ProviderObjectId string      `json:"provider_object_id"`
 }
 
 type CustomerAssessment struct {
-	Checks                 *CustomerChecks   `json:"checks,omitzero"`
-	CompletedAt            *string           `json:"completed_at,omitzero"`
-	Domains                []DomainView      `json:"domains,omitzero"`
-	EnvironmentDisplayName *string           `json:"environment_display_name,omitzero"`
-	Findings               []CustomerFinding `json:"findings,omitzero"`
-	Id                     *string           `json:"id,omitzero"`
-	IncompletenessKind     *string           `json:"incompleteness_kind,omitzero"`
-	ReasonCodes            []string          `json:"reason_codes,omitzero"`
-	ReleaseEvidenceGap     *string           `json:"release_evidence_gap,omitzero"`
-	StartedAt              *string           `json:"started_at,omitzero"`
-	Status                 *string           `json:"status,omitzero"`
+	Checks                 CustomerChecks     `json:"checks"`
+	CompletedAt            Nullable[string]   `json:"completed_at,omitzero" nullable:"true"`
+	Domains                []DomainView       `json:"domains"`
+	EnvironmentDisplayName string             `json:"environment_display_name"`
+	Findings               []CustomerFinding  `json:"findings"`
+	Id                     string             `json:"id"`
+	IncompletenessKind     Nullable[string]   `json:"incompleteness_kind,omitzero" nullable:"true"`
+	ReasonCodes            Nullable[[]string] `json:"reason_codes,omitzero" nullable:"true"`
+	ReleaseEvidenceGap     Nullable[string]   `json:"release_evidence_gap,omitzero" nullable:"true"`
+	StartedAt              Nullable[string]   `json:"started_at,omitzero" nullable:"true"`
+	Status                 string             `json:"status"`
 }
 
 type CustomerAssessmentDetail struct {
-	Checks                 *CustomerChecks   `json:"checks,omitzero"`
-	CompletedAt            *string           `json:"completed_at,omitzero"`
-	Domains                []DomainView      `json:"domains,omitzero"`
-	EnvironmentDisplayName *string           `json:"environment_display_name,omitzero"`
-	Findings               []CustomerFinding `json:"findings,omitzero"`
-	Id                     *string           `json:"id,omitzero"`
-	IncompletenessKind     *string           `json:"incompleteness_kind,omitzero"`
-	ReasonCodes            []string          `json:"reason_codes,omitzero"`
-	ReleaseEvidenceGap     *string           `json:"release_evidence_gap,omitzero"`
-	ReviewId               *string           `json:"review_id,omitzero"`
-	StartedAt              *string           `json:"started_at,omitzero"`
-	Status                 *string           `json:"status,omitzero"`
-	Subjects               []SubjectView     `json:"subjects,omitzero"`
+	Checks                 CustomerChecks     `json:"checks"`
+	CompletedAt            Nullable[string]   `json:"completed_at,omitzero" nullable:"true"`
+	Domains                []DomainView       `json:"domains"`
+	EnvironmentDisplayName string             `json:"environment_display_name"`
+	Findings               []CustomerFinding  `json:"findings"`
+	Id                     string             `json:"id"`
+	IncompletenessKind     Nullable[string]   `json:"incompleteness_kind,omitzero" nullable:"true"`
+	ReasonCodes            Nullable[[]string] `json:"reason_codes,omitzero" nullable:"true"`
+	ReleaseEvidenceGap     Nullable[string]   `json:"release_evidence_gap,omitzero" nullable:"true"`
+	ReviewId               string             `json:"review_id"`
+	StartedAt              Nullable[string]   `json:"started_at,omitzero" nullable:"true"`
+	Status                 string             `json:"status"`
+	Subjects               []SubjectView      `json:"subjects"`
 }
 
 type CustomerCheck struct {
-	Detail           *string     `json:"detail,omitzero"`
-	EvaluatedAt      *string     `json:"evaluated_at,omitzero"`
-	Files            []CheckFile `json:"files,omitzero"`
-	Lifecycle        *string     `json:"lifecycle,omitzero"`
-	Name             *string     `json:"name,omitzero"`
-	Outcome          *string     `json:"outcome,omitzero"`
-	UnresolvedReason *string     `json:"unresolved_reason,omitzero"`
+	Detail           Nullable[string]           `json:"detail,omitzero" nullable:"true"`
+	EvaluatedAt      Nullable[string]           `json:"evaluated_at,omitzero" nullable:"true"`
+	Files            []CheckFile                `json:"files"`
+	Lifecycle        CheckLifecycle             `json:"lifecycle"`
+	Name             string                     `json:"name"`
+	Outcome          string                     `json:"outcome"`
+	UnresolvedReason Nullable[UnresolvedReason] `json:"unresolved_reason,omitzero" nullable:"true"`
 }
 
 type CustomerChecks struct {
-	Families        []CustomerCheck `json:"families,omitzero"`
-	ReceiptRecorded *bool           `json:"receipt_recorded,omitzero"`
-	Status          *string         `json:"status,omitzero"`
+	Families        []CustomerCheck `json:"families"`
+	ReceiptRecorded bool            `json:"receipt_recorded"`
+	Status          string          `json:"status"`
 }
 
 type CustomerCodeAssessment struct {
-	BaseCommitSha      *string           `json:"base_commit_sha,omitzero"`
-	CeilingStop        *CodeCeilingStop  `json:"ceiling_stop,omitzero"`
-	CompletedAt        *string           `json:"completed_at,omitzero"`
-	CoverageDetails    []string          `json:"coverage_details,omitzero"`
-	Findings           []CustomerFinding `json:"findings,omitzero"`
-	HeadCommitSha      *string           `json:"head_commit_sha,omitzero"`
-	Id                 *string           `json:"id,omitzero"`
-	IncompletenessKind *string           `json:"incompleteness_kind,omitzero"`
-	ReasonCodes        []string          `json:"reason_codes,omitzero"`
-	StartedAt          *string           `json:"started_at,omitzero"`
-	Status             *string           `json:"status,omitzero"`
+	BaseCommitSha      string                    `json:"base_commit_sha"`
+	CeilingStop        Nullable[CodeCeilingStop] `json:"ceiling_stop,omitzero" nullable:"true"`
+	CompletedAt        Nullable[string]          `json:"completed_at,omitzero" nullable:"true"`
+	CoverageDetails    []string                  `json:"coverage_details,omitzero"`
+	Findings           []CustomerFinding         `json:"findings"`
+	HeadCommitSha      string                    `json:"head_commit_sha"`
+	Id                 string                    `json:"id"`
+	IncompletenessKind Nullable[string]          `json:"incompleteness_kind,omitzero" nullable:"true"`
+	ReasonCodes        Nullable[[]string]        `json:"reason_codes,omitzero" nullable:"true"`
+	StartedAt          Nullable[string]          `json:"started_at,omitzero" nullable:"true"`
+	Status             CodeAssessmentStatus      `json:"status"`
 }
 
 type CustomerEvidenceRef struct {
-	CommitSha           *string `json:"commit_sha,omitzero"`
-	CompanionRepository *string `json:"companion_repository,omitzero"`
-	EndLine             *int64  `json:"end_line,omitzero"`
-	FileSha256          *string `json:"file_sha256,omitzero"`
-	Kind                *string `json:"kind,omitzero"`
-	Label               *string `json:"label,omitzero"`
-	LegacyText          *string `json:"legacy_text,omitzero"`
-	ProvenanceStatus    *string `json:"provenance_status,omitzero"`
-	RepositoryPath      *string `json:"repository_path,omitzero"`
-	StartLine           *int64  `json:"start_line,omitzero"`
-	Url                 *string `json:"url,omitzero"`
-	WorkflowAttempt     *int64  `json:"workflow_attempt,omitzero"`
-	WorkflowRunId       *int64  `json:"workflow_run_id,omitzero"`
+	CommitSha           Nullable[string] `json:"commit_sha,omitzero" nullable:"true"`
+	CompanionRepository Nullable[string] `json:"companion_repository,omitzero" nullable:"true"`
+	EndLine             Nullable[int64]  `json:"end_line,omitzero" nullable:"true"`
+	FileSha256          Nullable[string] `json:"file_sha256,omitzero" nullable:"true"`
+	Kind                string           `json:"kind"`
+	Label               string           `json:"label"`
+	LegacyText          Nullable[string] `json:"legacy_text,omitzero" nullable:"true"`
+	ProvenanceStatus    string           `json:"provenance_status"`
+	RepositoryPath      Nullable[string] `json:"repository_path,omitzero" nullable:"true"`
+	StartLine           Nullable[int64]  `json:"start_line,omitzero" nullable:"true"`
+	Url                 Nullable[string] `json:"url,omitzero" nullable:"true"`
+	WorkflowAttempt     Nullable[int64]  `json:"workflow_attempt,omitzero" nullable:"true"`
+	WorkflowRunId       Nullable[int64]  `json:"workflow_run_id,omitzero" nullable:"true"`
 }
 
 type CustomerFinding struct {
-	CausalGraph        *FindingCausalGraphView       `json:"causal_graph,omitzero"`
-	Claim              *string                       `json:"claim,omitzero"`
-	CommentEvaluation  *CommentAddressEvaluationView `json:"comment_evaluation,omitzero"`
-	CommentReactions   []CommentReactionView         `json:"comment_reactions,omitzero"`
-	EvidenceClass      *string                       `json:"evidence_class,omitzero"`
-	EvidenceRefs       []CustomerEvidenceRef         `json:"evidence_refs,omitzero"`
-	FindingFingerprint *string                       `json:"finding_fingerprint,omitzero"`
-	GithubCommentUrl   *string                       `json:"github_comment_url,omitzero"`
-	GitlabNoteUrl      *string                       `json:"gitlab_note_url,omitzero"`
-	Id                 *string                       `json:"id,omitzero"`
-	Impact             *string                       `json:"impact,omitzero"`
-	LatestValidation   *CustomerFindingValidation    `json:"latest_validation,omitzero"`
-	LifecycleState     *string                       `json:"lifecycle_state,omitzero"`
-	LocalFindings      []MatchedLocalFinding         `json:"local_findings,omitzero"`
-	Placement          *FindingPlacementView         `json:"placement,omitzero"`
-	Remediation        *string                       `json:"remediation,omitzero"`
-	RiskDomain         *string                       `json:"risk_domain,omitzero"`
-	RuleRefs           []FindingRuleRefView          `json:"rule_refs,omitzero"`
-	Severity           *string                       `json:"severity,omitzero"`
-	SupportingEvidence *FindingSupport               `json:"supporting_evidence,omitzero"`
-	Symbols            []string                      `json:"symbols,omitzero"`
-	ThreadObservation  *ThreadObservationView        `json:"thread_observation,omitzero"`
-	Validation         *string                       `json:"validation,omitzero"`
+	CausalGraph        Nullable[FindingCausalGraphView]       `json:"causal_graph,omitzero" nullable:"true"`
+	Claim              string                                 `json:"claim"`
+	CommentEvaluation  Nullable[CommentAddressEvaluationView] `json:"comment_evaluation,omitzero" nullable:"true"`
+	CommentReactions   []CommentReactionView                  `json:"comment_reactions"`
+	EvidenceClass      Nullable[FindingEvidenceClass]         `json:"evidence_class,omitzero" nullable:"true"`
+	EvidenceRefs       []CustomerEvidenceRef                  `json:"evidence_refs"`
+	FindingFingerprint Nullable[string]                       `json:"finding_fingerprint,omitzero" nullable:"true"`
+	GithubCommentUrl   Nullable[string]                       `json:"github_comment_url,omitzero" nullable:"true"`
+	GitlabNoteUrl      Nullable[string]                       `json:"gitlab_note_url,omitzero" nullable:"true"`
+	Id                 string                                 `json:"id"`
+	Impact             string                                 `json:"impact"`
+	LatestValidation   Nullable[CustomerFindingValidation]    `json:"latest_validation,omitzero" nullable:"true"`
+	LifecycleState     string                                 `json:"lifecycle_state"`
+	LocalFindings      []MatchedLocalFinding                  `json:"local_findings,omitzero"`
+	Placement          Nullable[FindingPlacementView]         `json:"placement,omitzero" nullable:"true"`
+	Remediation        Nullable[string]                       `json:"remediation,omitzero" nullable:"true"`
+	RiskDomain         string                                 `json:"risk_domain"`
+	RuleRefs           []FindingRuleRefView                   `json:"rule_refs"`
+	Severity           string                                 `json:"severity"`
+	SupportingEvidence Nullable[FindingSupport]               `json:"supporting_evidence,omitzero" nullable:"true"`
+	Symbols            []string                               `json:"symbols"`
+	ThreadObservation  Nullable[ThreadObservationView]        `json:"thread_observation,omitzero" nullable:"true"`
+	Validation         Nullable[string]                       `json:"validation,omitzero" nullable:"true"`
 }
 
 type CustomerFindingValidation struct {
-	ActorGithubUserId        *int64  `json:"actor_github_user_id,omitzero"`
-	ActorLogin               *string `json:"actor_login,omitzero"`
-	ActorName                *string `json:"actor_name,omitzero"`
-	ActorProfileUrl          *string `json:"actor_profile_url,omitzero"`
-	CoveringAuthorKind       *string `json:"covering_author_kind,omitzero"`
-	CoveringAuthorLogin      *string `json:"covering_author_login,omitzero"`
-	CoveringCommentCreatedAt *string `json:"covering_comment_created_at,omitzero"`
-	GithubCommentUrl         *string `json:"github_comment_url,omitzero"`
-	RecordedAt               *string `json:"recorded_at,omitzero"`
-	Source                   *string `json:"source,omitzero"`
-	Validation               *string `json:"validation,omitzero"`
+	ActorGithubUserId        Nullable[int64]  `json:"actor_github_user_id,omitzero" nullable:"true"`
+	ActorLogin               Nullable[string] `json:"actor_login,omitzero" nullable:"true"`
+	ActorName                Nullable[string] `json:"actor_name,omitzero" nullable:"true"`
+	ActorProfileUrl          Nullable[string] `json:"actor_profile_url,omitzero" nullable:"true"`
+	CoveringAuthorKind       Nullable[string] `json:"covering_author_kind,omitzero" nullable:"true"`
+	CoveringAuthorLogin      Nullable[string] `json:"covering_author_login,omitzero" nullable:"true"`
+	CoveringCommentCreatedAt Nullable[string] `json:"covering_comment_created_at,omitzero" nullable:"true"`
+	GithubCommentUrl         Nullable[string] `json:"github_comment_url,omitzero" nullable:"true"`
+	RecordedAt               string           `json:"recorded_at"`
+	Source                   string           `json:"source"`
+	Validation               string           `json:"validation"`
 }
 
 type CustomerMcpServerPage struct {
-	Items      []CustomerMcpServerSummary `json:"items,omitzero"`
-	NextCursor *string                    `json:"next_cursor,omitzero"`
+	Items      []CustomerMcpServerSummary `json:"items"`
+	NextCursor Nullable[string]           `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type CustomerMcpServerSummary struct {
-	EndpointHost *string                   `json:"endpoint_host,omitzero"`
-	Id           *string                   `json:"id,omitzero"`
-	Name         *string                   `json:"name,omitzero"`
-	Status       *string                   `json:"status,omitzero"`
-	Tools        []CustomerMcpToolApproval `json:"tools,omitzero"`
+	EndpointHost string                    `json:"endpoint_host"`
+	Id           string                    `json:"id"`
+	Name         string                    `json:"name"`
+	Status       string                    `json:"status"`
+	Tools        []CustomerMcpToolApproval `json:"tools"`
 }
 
 type CustomerMcpToolApproval struct {
-	Id     *string `json:"id,omitzero"`
-	Name   *string `json:"name,omitzero"`
-	Status *string `json:"status,omitzero"`
+	Id     string `json:"id"`
+	Name   string `json:"name"`
+	Status string `json:"status"`
 }
 
 type CustomerReviewDetail struct {
-	Actions                       *ReviewActions               `json:"actions,omitzero"`
-	AssessmentCount               *int64                       `json:"assessment_count,omitzero"`
-	Assessments                   []CustomerAssessment         `json:"assessments,omitzero"`
-	AuditMode                     *string                      `json:"audit_mode,omitzero"`
-	BaseBranchCommitSha           *string                      `json:"base_branch_commit_sha,omitzero"`
-	BaseCommitSha                 *string                      `json:"base_commit_sha,omitzero"`
-	BaseCommitUrl                 *string                      `json:"base_commit_url,omitzero"`
-	BaseRef                       *string                      `json:"base_ref,omitzero"`
-	CanonicalRunAddressMatches    *bool                        `json:"canonical_run_address_matches,omitzero"`
-	ChangeDiagram                 *ChangeDiagramView           `json:"change_diagram,omitzero"`
-	ChangeSummary                 *ChangeSummary               `json:"change_summary,omitzero"`
-	ChangeUrl                     *string                      `json:"change_url,omitzero"`
-	CheckRunUrl                   *string                      `json:"check_run_url,omitzero"`
-	CodeAssessment                *CustomerCodeAssessment      `json:"code_assessment,omitzero"`
-	CommentGuidance               []RecordedCommentGuidance    `json:"comment_guidance,omitzero"`
-	CompareUrl                    *string                      `json:"compare_url,omitzero"`
-	CompletedAt                   *string                      `json:"completed_at,omitzero"`
-	CostFunding                   *ReviewCostFunding           `json:"cost_funding,omitzero"`
-	CostMicrocredits              *int64                       `json:"cost_microcredits,omitzero"`
-	CountedIncompleteCauses       []json.RawMessage            `json:"counted_incomplete_causes,omitzero"`
-	CreatedAt                     *string                      `json:"created_at,omitzero"`
-	CurrentHeadCommitSha          *string                      `json:"current_head_commit_sha,omitzero"`
-	DeepReviewEscalation          *DeepReviewEscalation        `json:"deep_review_escalation,omitzero"`
-	DiffStats                     *ReviewDiffStats             `json:"diff_stats,omitzero"`
-	EnvironmentCoverage           *string                      `json:"environment_coverage,omitzero"`
-	EnvironmentDisplayNames       []string                     `json:"environment_display_names,omitzero"`
-	Environments                  []EnvironmentCheck           `json:"environments,omitzero"`
-	FindingCount                  *int64                       `json:"finding_count,omitzero"`
-	FixGenerationEnabled          *bool                        `json:"fix_generation_enabled,omitzero"`
-	HasStepWalkthrough            *bool                        `json:"has_step_walkthrough,omitzero"`
-	HeadCommitSha                 *string                      `json:"head_commit_sha,omitzero"`
-	HeadCommitUrl                 *string                      `json:"head_commit_url,omitzero"`
-	HeadRef                       *string                      `json:"head_ref,omitzero"`
-	Id                            *string                      `json:"id,omitzero"`
-	IncompleteCauses              []string                     `json:"incomplete_causes,omitzero"`
-	InvestigationFindings         []ReviewInvestigationFinding `json:"investigation_findings,omitzero"`
-	IsDeepReview                  *bool                        `json:"is_deep_review,omitzero"`
-	Kind                          *string                      `json:"kind,omitzero"`
-	LineCounts                    *ReviewDiffStats             `json:"line_counts,omitzero"`
-	LinkedIssues                  *LinkedIssueCapture          `json:"linked_issues,omitzero"`
-	LocalReverifications          []LocalReverification        `json:"local_reverifications,omitzero"`
-	MergeGate                     *PullRequestMergeGate        `json:"merge_gate,omitzero"`
-	MergeGroupPullRequestNumbers  []int64                      `json:"merge_group_pull_request_numbers,omitzero"`
-	ModelBudgetBounds             []string                     `json:"model_budget_bounds,omitzero"`
-	OpenItems                     *OpenItemsView               `json:"open_items,omitzero"`
-	OpenItemsObservation          *ReviewOpenItems             `json:"open_items_observation,omitzero"`
-	ProviderWait                  *ProviderWait                `json:"provider_wait,omitzero"`
-	PublicKey                     *string                      `json:"public_key,omitzero"`
-	Publication                   *string                      `json:"publication,omitzero"`
-	PublicationDetail             *string                      `json:"publication_detail,omitzero"`
-	PullRequestAuthorAvatarUrl    *string                      `json:"pull_request_author_avatar_url,omitzero"`
-	PullRequestAuthorGithubUserId *int64                       `json:"pull_request_author_github_user_id,omitzero"`
-	PullRequestAuthorLogin        *string                      `json:"pull_request_author_login,omitzero"`
-	PullRequestAuthorName         *string                      `json:"pull_request_author_name,omitzero"`
-	PullRequestAuthorUrl          *string                      `json:"pull_request_author_url,omitzero"`
-	PullRequestDraft              *bool                        `json:"pull_request_draft,omitzero"`
-	PullRequestNumber             *int64                       `json:"pull_request_number,omitzero"`
-	PullRequestState              *string                      `json:"pull_request_state,omitzero"`
-	PullRequestTitle              *string                      `json:"pull_request_title,omitzero"`
-	PullRequestUrl                *string                      `json:"pull_request_url,omitzero"`
-	QuestionsUnavailableReason    *string                      `json:"questions_unavailable_reason,omitzero"`
-	Refresh                       *RefreshView                 `json:"refresh,omitzero"`
-	RelatedReviews                []RelatedReview              `json:"related_reviews,omitzero"`
-	RepositoryFullName            *string                      `json:"repository_full_name,omitzero"`
-	RepositoryId                  *string                      `json:"repository_id,omitzero"`
-	RepositoryName                *string                      `json:"repository_name,omitzero"`
-	RepositoryUrl                 *string                      `json:"repository_url,omitzero"`
-	RequestedBy                   *ActorView                   `json:"requested_by,omitzero"`
-	ReviewCommentUrl              *string                      `json:"review_comment_url,omitzero"`
-	ReviewCostMicrocredits        *int64                       `json:"review_cost_microcredits,omitzero"`
-	ReviewPosture                 *string                      `json:"review_posture,omitzero"`
-	ReviewRetractedAt             *string                      `json:"review_retracted_at,omitzero"`
-	RunNumber                     *int64                       `json:"run_number,omitzero"`
-	RunProgress                   *RunProgress                 `json:"run_progress,omitzero"`
-	SourceProvider                *string                      `json:"source_provider,omitzero"`
-	Status                        *string                      `json:"status,omitzero"`
-	Stoppable                     *bool                        `json:"stoppable,omitzero"`
-	StoppedAt                     *string                      `json:"stopped_at,omitzero"`
-	StoppedBy                     *ActorView                   `json:"stopped_by,omitzero"`
-	StoppedFrom                   *string                      `json:"stopped_from,omitzero"`
-	Subjects                      []SubjectView                `json:"subjects,omitzero"`
-	SubmittedReviews              []SubmittedReview            `json:"submitted_reviews,omitzero"`
-	SupersededByReviewId          *string                      `json:"superseded_by_review_id,omitzero"`
-	TriggerOrigin                 *string                      `json:"trigger_origin,omitzero"`
-	TriggerSource                 *string                      `json:"trigger_source,omitzero"`
-	Walkthrough                   *WalkthroughView             `json:"walkthrough,omitzero"`
+	Actions                       ReviewActions                        `json:"actions"`
+	AssessmentCount               int64                                `json:"assessment_count"`
+	Assessments                   []CustomerAssessment                 `json:"assessments"`
+	AuditMode                     Nullable[string]                     `json:"audit_mode,omitzero" nullable:"true"`
+	BaseBranchCommitSha           Nullable[string]                     `json:"base_branch_commit_sha,omitzero" nullable:"true"`
+	BaseCommitSha                 Nullable[string]                     `json:"base_commit_sha,omitzero" nullable:"true"`
+	BaseCommitUrl                 Nullable[string]                     `json:"base_commit_url,omitzero" nullable:"true"`
+	BaseRef                       Nullable[string]                     `json:"base_ref,omitzero" nullable:"true"`
+	CanonicalRunAddressMatches    Nullable[bool]                       `json:"canonical_run_address_matches,omitzero" nullable:"true"`
+	ChangeDiagram                 Nullable[ChangeDiagramView]          `json:"change_diagram,omitzero" nullable:"true"`
+	ChangeSummary                 Nullable[ChangeSummary]              `json:"change_summary,omitzero" nullable:"true"`
+	ChangeUrl                     Nullable[string]                     `json:"change_url,omitzero" nullable:"true"`
+	CheckRunUrl                   Nullable[string]                     `json:"check_run_url,omitzero" nullable:"true"`
+	CodeAssessment                Nullable[CustomerCodeAssessment]     `json:"code_assessment,omitzero" nullable:"true"`
+	CommentGuidance               []RecordedCommentGuidance            `json:"comment_guidance,omitzero"`
+	CompareUrl                    Nullable[string]                     `json:"compare_url,omitzero" nullable:"true"`
+	CompletedAt                   Nullable[string]                     `json:"completed_at,omitzero" nullable:"true"`
+	CostFunding                   Nullable[ReviewCostFunding]          `json:"cost_funding,omitzero" nullable:"true"`
+	CostMicrocredits              Nullable[int64]                      `json:"cost_microcredits,omitzero" nullable:"true"`
+	CountedIncompleteCauses       []CountedCause                       `json:"counted_incomplete_causes,omitzero"`
+	CreatedAt                     string                               `json:"created_at"`
+	CurrentHeadCommitSha          Nullable[string]                     `json:"current_head_commit_sha,omitzero" nullable:"true"`
+	DeepReviewEscalation          Nullable[DeepReviewEscalation]       `json:"deep_review_escalation,omitzero" nullable:"true"`
+	DiffStats                     Nullable[ReviewDiffStats]            `json:"diff_stats,omitzero" nullable:"true"`
+	EnvironmentCoverage           Nullable[EnvironmentCoverage]        `json:"environment_coverage,omitzero" nullable:"true"`
+	EnvironmentDisplayNames       []string                             `json:"environment_display_names"`
+	Environments                  []EnvironmentCheck                   `json:"environments,omitzero"`
+	FindingCount                  int64                                `json:"finding_count"`
+	FixGenerationEnabled          *bool                                `json:"fix_generation_enabled,omitzero"`
+	HasStepWalkthrough            Nullable[bool]                       `json:"has_step_walkthrough,omitzero" nullable:"true"`
+	HeadCommitSha                 Nullable[string]                     `json:"head_commit_sha,omitzero" nullable:"true"`
+	HeadCommitUrl                 Nullable[string]                     `json:"head_commit_url,omitzero" nullable:"true"`
+	HeadRef                       Nullable[string]                     `json:"head_ref,omitzero" nullable:"true"`
+	Id                            string                               `json:"id"`
+	IncompleteCauses              []IncompleteCause                    `json:"incomplete_causes,omitzero"`
+	InvestigationFindings         []ReviewInvestigationFinding         `json:"investigation_findings,omitzero"`
+	IsDeepReview                  *bool                                `json:"is_deep_review,omitzero"`
+	Kind                          string                               `json:"kind"`
+	LineCounts                    Nullable[ReviewDiffStats]            `json:"line_counts,omitzero" nullable:"true"`
+	LinkedIssues                  Nullable[LinkedIssueCapture]         `json:"linked_issues,omitzero" nullable:"true"`
+	LocalReverifications          []LocalReverification                `json:"local_reverifications,omitzero"`
+	MergeGate                     Nullable[PullRequestMergeGate]       `json:"merge_gate,omitzero" nullable:"true"`
+	MergeGroupPullRequestNumbers  []int64                              `json:"merge_group_pull_request_numbers,omitzero"`
+	ModelBudgetBounds             []ModelBudgetBound                   `json:"model_budget_bounds,omitzero"`
+	OpenItems                     Nullable[OpenItemsView]              `json:"open_items,omitzero" nullable:"true"`
+	OpenItemsObservation          Nullable[ReviewOpenItems]            `json:"open_items_observation,omitzero" nullable:"true"`
+	ProviderWait                  Nullable[ProviderWait]               `json:"provider_wait,omitzero" nullable:"true"`
+	PublicKey                     string                               `json:"public_key"`
+	Publication                   string                               `json:"publication"`
+	PublicationDetail             Nullable[string]                     `json:"publication_detail,omitzero" nullable:"true"`
+	PullRequestAuthorAvatarUrl    Nullable[string]                     `json:"pull_request_author_avatar_url,omitzero" nullable:"true"`
+	PullRequestAuthorGithubUserId Nullable[int64]                      `json:"pull_request_author_github_user_id,omitzero" nullable:"true"`
+	PullRequestAuthorLogin        Nullable[string]                     `json:"pull_request_author_login,omitzero" nullable:"true"`
+	PullRequestAuthorName         Nullable[string]                     `json:"pull_request_author_name,omitzero" nullable:"true"`
+	PullRequestAuthorUrl          Nullable[string]                     `json:"pull_request_author_url,omitzero" nullable:"true"`
+	PullRequestDraft              Nullable[bool]                       `json:"pull_request_draft,omitzero" nullable:"true"`
+	PullRequestNumber             Nullable[int64]                      `json:"pull_request_number,omitzero" nullable:"true"`
+	PullRequestState              Nullable[string]                     `json:"pull_request_state,omitzero" nullable:"true"`
+	PullRequestTitle              Nullable[string]                     `json:"pull_request_title,omitzero" nullable:"true"`
+	PullRequestUrl                Nullable[string]                     `json:"pull_request_url,omitzero" nullable:"true"`
+	QuestionsUnavailableReason    Nullable[QuestionsUnavailableReason] `json:"questions_unavailable_reason,omitzero" nullable:"true"`
+	Refresh                       Nullable[RefreshView]                `json:"refresh,omitzero" nullable:"true"`
+	RelatedReviews                []RelatedReview                      `json:"related_reviews"`
+	RepositoryFullName            Nullable[string]                     `json:"repository_full_name,omitzero" nullable:"true"`
+	RepositoryId                  Nullable[string]                     `json:"repository_id,omitzero" nullable:"true"`
+	RepositoryName                Nullable[string]                     `json:"repository_name,omitzero" nullable:"true"`
+	RepositoryUrl                 Nullable[string]                     `json:"repository_url,omitzero" nullable:"true"`
+	RequestedBy                   Nullable[ActorView]                  `json:"requested_by,omitzero" nullable:"true"`
+	ReviewCommentUrl              Nullable[string]                     `json:"review_comment_url,omitzero" nullable:"true"`
+	ReviewCostMicrocredits        Nullable[int64]                      `json:"review_cost_microcredits,omitzero" nullable:"true"`
+	ReviewPosture                 Nullable[ReviewPosture]              `json:"review_posture,omitzero" nullable:"true"`
+	ReviewRetractedAt             Nullable[string]                     `json:"review_retracted_at,omitzero" nullable:"true"`
+	RunNumber                     Nullable[int64]                      `json:"run_number,omitzero" nullable:"true"`
+	RunProgress                   Nullable[RunProgress]                `json:"run_progress,omitzero" nullable:"true"`
+	SourceProvider                Nullable[string]                     `json:"source_provider,omitzero" nullable:"true"`
+	Status                        string                               `json:"status"`
+	Stoppable                     bool                                 `json:"stoppable"`
+	StoppedAt                     Nullable[string]                     `json:"stopped_at,omitzero" nullable:"true"`
+	StoppedBy                     Nullable[ActorView]                  `json:"stopped_by,omitzero" nullable:"true"`
+	StoppedFrom                   Nullable[string]                     `json:"stopped_from,omitzero" nullable:"true"`
+	Subjects                      []SubjectView                        `json:"subjects"`
+	SubmittedReviews              []SubmittedReview                    `json:"submitted_reviews,omitzero"`
+	SupersededByReviewId          Nullable[string]                     `json:"superseded_by_review_id,omitzero" nullable:"true"`
+	TriggerOrigin                 string                               `json:"trigger_origin"`
+	TriggerSource                 Nullable[PatchTriggerSource]         `json:"trigger_source,omitzero" nullable:"true"`
+	Walkthrough                   Nullable[WalkthroughView]            `json:"walkthrough,omitzero" nullable:"true"`
 }
 
 type DeepReviewEscalation struct {
-	Reason *string `json:"reason,omitzero"`
-	Status *string `json:"status,omitzero"`
+	Reason string                     `json:"reason"`
+	Status DeepReviewEscalationStatus `json:"status"`
 }
 
 type DeployCoverageCheckpoint struct {
-	Checkpoint *string  `json:"checkpoint,omitzero"`
-	DueAt      *string  `json:"due_at,omitzero"`
-	Gaps       []string `json:"gaps,omitzero"`
-	Result     *string  `json:"result,omitzero"`
+	Checkpoint DeployCheckpoint            `json:"checkpoint"`
+	DueAt      string                      `json:"due_at"`
+	Gaps       []DeployVerificationGap     `json:"gaps,omitzero"`
+	Result     Nullable[DeployCheckResult] `json:"result,omitzero" nullable:"true"`
 }
 
 type DeveloperIdentity struct {
-	Provider         *string `json:"provider,omitzero"`
-	ProviderHost     *string `json:"provider_host,omitzero"`
-	ProviderObjectId *string `json:"provider_object_id,omitzero"`
+	Provider         DeveloperProvider `json:"provider"`
+	ProviderHost     Nullable[string]  `json:"provider_host,omitzero" nullable:"true"`
+	ProviderObjectId string            `json:"provider_object_id"`
+}
+
+type DisconnectConnectionRequestAws struct {
+	Confirmation                string `json:"confirmation"`
+	ProviderCleanupAcknowledged bool   `json:"provider_cleanup_acknowledged"`
+}
+
+type DisconnectConnectionRequestGcp struct {
+}
+
+type DisconnectConnectionRequestAzure struct {
+}
+
+type DisconnectConnectionRequestSlack struct {
+}
+
+type DisconnectConnectionRequestSentry struct {
+}
+
+type DisconnectReceiptDisconnected struct {
+	ConnectionId string             `json:"connection_id"`
+	Provider     DisconnectProvider `json:"provider"`
 }
 
 type DomainView struct {
-	Domain *string `json:"domain,omitzero"`
-	Reason *string `json:"reason,omitzero"`
-	Status *string `json:"status,omitzero"`
+	Domain string `json:"domain"`
+	Reason string `json:"reason"`
+	Status string `json:"status"`
 }
 
 type EarlierOpenFinding struct {
-	FindingId       *string `json:"finding_id,omitzero"`
-	FindingSeriesId *string `json:"finding_series_id,omitzero"`
-	ReviewId        *string `json:"review_id,omitzero"`
-	RunNumber       *int64  `json:"run_number,omitzero"`
-	Severity        *string `json:"severity,omitzero"`
-	Title           *string `json:"title,omitzero"`
+	FindingId       string           `json:"finding_id"`
+	FindingSeriesId string           `json:"finding_series_id"`
+	ReviewId        string           `json:"review_id"`
+	RunNumber       int64            `json:"run_number"`
+	Severity        string           `json:"severity"`
+	Title           Nullable[string] `json:"title,omitzero" nullable:"true"`
 }
 
 type EffectiveConfiguration struct {
-	Ignored          []IgnoredFileSetting `json:"ignored,omitzero"`
-	RegistryRevision *string              `json:"registry_revision,omitzero"`
-	RepositoryId     *string              `json:"repository_id,omitzero"`
-	Revision         *string              `json:"revision,omitzero"`
-	Settings         json.RawMessage      `json:"settings,omitzero"`
+	Ignored          []IgnoredFileSetting       `json:"ignored,omitzero"`
+	RegistryRevision string                     `json:"registry_revision"`
+	RepositoryId     Nullable[string]           `json:"repository_id,omitzero" nullable:"true"`
+	Revision         string                     `json:"revision"`
+	Settings         map[string]json.RawMessage `json:"settings"`
 }
 
 type EnterpriseConfiguration struct {
-	Effective json.RawMessage `json:"effective,omitzero"`
-	Explain   json.RawMessage `json:"explain,omitzero"`
-	Overrides json.RawMessage `json:"overrides,omitzero"`
-	Revision  *string         `json:"revision,omitzero"`
+	Effective map[string]json.RawMessage           `json:"effective"`
+	Explain   Nullable[map[string]json.RawMessage] `json:"explain,omitzero" nullable:"true"`
+	Overrides map[string]json.RawMessage           `json:"overrides"`
+	Revision  string                               `json:"revision"`
 }
 
 type EnterpriseConfigurationApproval struct {
-	ApprovalCategories []string        `json:"approval_categories,omitzero"`
-	Changes            json.RawMessage `json:"changes,omitzero"`
-	DecidedAt          *string         `json:"decided_at,omitzero"`
-	ExpiresAt          *string         `json:"expires_at,omitzero"`
-	Id                 *string         `json:"id,omitzero"`
-	Status             *string         `json:"status,omitzero"`
+	ApprovalCategories []string                `json:"approval_categories"`
+	Changes            json.RawMessage         `json:"changes" nullable:"true"`
+	DecidedAt          Nullable[string]        `json:"decided_at,omitzero" nullable:"true"`
+	ExpiresAt          string                  `json:"expires_at"`
+	Id                 string                  `json:"id"`
+	Status             EnterpriseApprovalState `json:"status"`
 }
 
 type EnterpriseConfigurationPlan struct {
-	ApprovalCategories []string          `json:"approval_categories,omitzero"`
-	Diff               []json.RawMessage `json:"diff,omitzero"`
-	Revision           *string           `json:"revision,omitzero"`
-	Validation         []json.RawMessage `json:"validation,omitzero"`
+	ApprovalCategories []string                     `json:"approval_categories"`
+	Diff               []map[string]json.RawMessage `json:"diff"`
+	Revision           string                       `json:"revision"`
+	Validation         []map[string]json.RawMessage `json:"validation"`
 }
 
 type EnterpriseConfigurationPlanRequest struct {
-	Input  json.RawMessage `json:"input,omitzero"`
-	Method *string         `json:"method,omitzero"`
+	Input  map[string]json.RawMessage `json:"input"`
+	Method PlanMethod                 `json:"method"`
 }
 
 type EnterpriseOrganization struct {
-	AcceptedAt               *string             `json:"accepted_at,omitzero"`
-	AcceptedSettingsRevision *int64              `json:"accepted_settings_revision,omitzero"`
-	DisplayName              *string             `json:"display_name,omitzero"`
-	InvitedAt                *string             `json:"invited_at,omitzero"`
-	LinkId                   *string             `json:"link_id,omitzero"`
-	Namespace                *string             `json:"namespace,omitzero"`
-	OrganizationId           *string             `json:"organization_id,omitzero"`
-	Source                   *OrganizationSource `json:"source,omitzero"`
-	Status                   *string             `json:"status,omitzero"`
+	AcceptedAt               Nullable[string]             `json:"accepted_at,omitzero" nullable:"true"`
+	AcceptedSettingsRevision Nullable[int64]              `json:"accepted_settings_revision,omitzero" nullable:"true"`
+	DisplayName              Nullable[string]             `json:"display_name,omitzero" nullable:"true"`
+	InvitedAt                string                       `json:"invited_at"`
+	LinkId                   string                       `json:"link_id"`
+	Namespace                Nullable[string]             `json:"namespace,omitzero" nullable:"true"`
+	OrganizationId           string                       `json:"organization_id"`
+	Source                   Nullable[OrganizationSource] `json:"source,omitzero" nullable:"true"`
+	Status                   EnterpriseOrganizationStatus `json:"status"`
 }
 
 type EnterpriseOrganizationPage struct {
-	Items      []EnterpriseOrganization `json:"items,omitzero"`
-	NextCursor *string                  `json:"next_cursor,omitzero"`
+	Items      []EnterpriseOrganization `json:"items"`
+	NextCursor Nullable[string]         `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type EnterpriseRule struct {
-	BlocksMerge *bool    `json:"blocks_merge,omitzero"`
-	Markdown    *string  `json:"markdown,omitzero"`
-	Name        *string  `json:"name,omitzero"`
-	PathGlobs   []string `json:"path_globs,omitzero"`
-	Revision    *int64   `json:"revision,omitzero"`
+	BlocksMerge bool     `json:"blocks_merge"`
+	Markdown    string   `json:"markdown"`
+	Name        string   `json:"name"`
+	PathGlobs   []string `json:"path_globs"`
+	Revision    int64    `json:"revision"`
 }
 
 type EnterpriseRulePage struct {
-	Items      []EnterpriseRule `json:"items,omitzero"`
-	NextCursor *string          `json:"next_cursor,omitzero"`
+	Items      []EnterpriseRule `json:"items"`
+	NextCursor Nullable[string] `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type EnvironmentCheck struct {
-	EnvironmentDisplayName        *string `json:"environment_display_name,omitzero"`
-	EnvironmentExternalKey        *string `json:"environment_external_key,omitzero"`
-	Reason                        *string `json:"reason,omitzero"`
-	ReasonUnrecorded              *bool   `json:"reason_unrecorded,omitzero"`
-	State                         *string `json:"state,omitzero"`
-	UnfinishedInventoryIncomplete *bool   `json:"unfinished_inventory_incomplete,omitzero"`
-	UnqualifiedCompletion         *bool   `json:"unqualified_completion,omitzero"`
+	EnvironmentDisplayName        string                           `json:"environment_display_name"`
+	EnvironmentExternalKey        string                           `json:"environment_external_key"`
+	Reason                        Nullable[EnvironmentCheckReason] `json:"reason,omitzero" nullable:"true"`
+	ReasonUnrecorded              *bool                            `json:"reason_unrecorded,omitzero"`
+	State                         EnvironmentCheckState            `json:"state"`
+	UnfinishedInventoryIncomplete *bool                            `json:"unfinished_inventory_incomplete,omitzero"`
+	UnqualifiedCompletion         *bool                            `json:"unqualified_completion,omitzero"`
 }
 
 type EnvironmentListResponse struct {
-	Items []EnvironmentSummaryItem `json:"items,omitzero"`
+	Items []EnvironmentSummaryItem `json:"items"`
 }
 
 type EnvironmentSummaryItem struct {
-	CloudConnections  []LinkedCloudConnection  `json:"cloud_connections,omitzero"`
-	DeliveryMechanism *string                  `json:"delivery_mechanism,omitzero"`
-	DisplayName       *string                  `json:"display_name,omitzero"`
-	EnvironmentId     *string                  `json:"environment_id,omitzero"`
-	ExternalKey       *string                  `json:"external_key,omitzero"`
-	Repositories      []BoundRepository        `json:"repositories,omitzero"`
-	SyncStatus        *KianInventorySyncStatus `json:"sync_status,omitzero"`
+	CloudConnections  []LinkedCloudConnection `json:"cloud_connections"`
+	DeliveryMechanism string                  `json:"delivery_mechanism"`
+	DisplayName       string                  `json:"display_name"`
+	EnvironmentId     string                  `json:"environment_id"`
+	ExternalKey       string                  `json:"external_key"`
+	Repositories      []BoundRepository       `json:"repositories"`
+	SyncStatus        KianInventorySyncStatus `json:"sync_status"`
 }
 
 type EnvironmentSyncStatusResponse struct {
-	CloudConnections []LinkedCloudConnection  `json:"cloud_connections,omitzero"`
-	DisplayName      *string                  `json:"display_name,omitzero"`
-	EnvironmentId    *string                  `json:"environment_id,omitzero"`
-	ExternalKey      *string                  `json:"external_key,omitzero"`
-	Repositories     []BoundRepository        `json:"repositories,omitzero"`
-	SyncStatus       *KianInventorySyncStatus `json:"sync_status,omitzero"`
+	CloudConnections []LinkedCloudConnection `json:"cloud_connections"`
+	DisplayName      string                  `json:"display_name"`
+	EnvironmentId    string                  `json:"environment_id"`
+	ExternalKey      string                  `json:"external_key"`
+	Repositories     []BoundRepository       `json:"repositories"`
+	SyncStatus       KianInventorySyncStatus `json:"sync_status"`
 }
 
 type ExistingProblemChannelView struct {
-	ChannelId   *string `json:"channel_id,omitzero"`
-	ChannelName *string `json:"channel_name,omitzero"`
-	UpdatedAt   *string `json:"updated_at,omitzero"`
+	ChannelId   Nullable[string] `json:"channel_id,omitzero" nullable:"true"`
+	ChannelName Nullable[string] `json:"channel_name,omitzero" nullable:"true"`
+	UpdatedAt   Nullable[string] `json:"updated_at,omitzero" nullable:"true"`
 }
 
 type ExportEvidenceRef struct {
-	Id   *string `json:"id,omitzero"`
-	Kind *string `json:"kind,omitzero"`
+	Id   string             `json:"id"`
+	Kind ExportEvidenceKind `json:"kind"`
 }
 
 type FileFact struct {
-	Additions    *int64  `json:"additions,omitzero"`
-	Deletions    *int64  `json:"deletions,omitzero"`
-	Depth        *string `json:"depth,omitzero"`
-	Path         *string `json:"path,omitzero"`
-	PreviousPath *string `json:"previous_path,omitzero"`
-	Status       *string `json:"status,omitzero"`
+	Additions    int64            `json:"additions"`
+	Deletions    int64            `json:"deletions"`
+	Depth        ReviewDepth      `json:"depth"`
+	Path         string           `json:"path"`
+	PreviousPath Nullable[string] `json:"previous_path,omitzero" nullable:"true"`
+	Status       string           `json:"status"`
 }
 
 type FileProjection struct {
-	Depth  *string  `json:"depth,omitzero"`
-	Passes []string `json:"passes,omitzero"`
-	Path   *string  `json:"path,omitzero"`
+	Depth  string   `json:"depth"`
+	Passes []string `json:"passes"`
+	Path   string   `json:"path"`
 }
 
 type FileReviewRequest struct {
-	CommitSha *string  `json:"commit_sha,omitzero"`
-	Paths     []string `json:"paths,omitzero"`
+	CommitSha string   `json:"commit_sha"`
+	Paths     []string `json:"paths"`
 }
 
 type FileReviewResponse struct {
-	Existing *bool   `json:"existing,omitzero"`
-	ReviewId *string `json:"review_id,omitzero"`
+	Existing bool   `json:"existing"`
+	ReviewId string `json:"review_id"`
 }
 
 type FileScope struct {
-	Paths       []string `json:"paths,omitzero"`
-	PathsDigest *string  `json:"paths_digest,omitzero"`
+	Paths       []string `json:"paths"`
+	PathsDigest string   `json:"paths_digest"`
 }
 
 type FilterBotAppReference struct {
-	AppId *int64  `json:"app_id,omitzero"`
-	Slug  *string `json:"slug,omitzero"`
+	AppId int64  `json:"app_id"`
+	Slug  string `json:"slug"`
 }
 
 type FilterChoice struct {
-	Id   *string `json:"id,omitzero"`
-	Name *string `json:"name,omitzero"`
+	Id   string `json:"id"`
+	Name string `json:"name"`
 }
 
 type FindingCausalEdgeView struct {
-	From  *string `json:"from,omitzero"`
-	Label *string `json:"label,omitzero"`
-	To    *string `json:"to,omitzero"`
+	From  string           `json:"from"`
+	Label Nullable[string] `json:"label,omitzero" nullable:"true"`
+	To    string           `json:"to"`
 }
 
 type FindingCausalGraphView struct {
-	Edges []FindingCausalEdgeView `json:"edges,omitzero"`
-	Nodes []FindingCausalNodeView `json:"nodes,omitzero"`
+	Edges []FindingCausalEdgeView `json:"edges"`
+	Nodes []FindingCausalNodeView `json:"nodes"`
 }
 
 type FindingCausalNodeView struct {
-	Id    *string `json:"id,omitzero"`
-	Label *string `json:"label,omitzero"`
-	Role  *string `json:"role,omitzero"`
+	Id    string `json:"id"`
+	Label string `json:"label"`
+	Role  string `json:"role"`
+}
+
+type FindingFixPromptAvailable struct {
+	UntrustedText string `json:"untrusted_text"`
+}
+
+type FindingFixPromptUnavailable struct {
+	Reason string `json:"reason"`
 }
 
 type FindingOutcomesCount struct {
-	Count     *int64                    `json:"count,omitzero"`
-	Drilldown *FindingOutcomesDrilldown `json:"drilldown,omitzero"`
+	Count     int64                    `json:"count"`
+	Drilldown FindingOutcomesDrilldown `json:"drilldown"`
 }
 
 type FindingOutcomesDrilldown struct {
-	GroupKey  *string `json:"group_key,omitzero"`
-	Outcome   *string `json:"outcome,omitzero"`
-	PostMerge *string `json:"post_merge,omitzero"`
-	Selector  *string `json:"selector,omitzero"`
+	GroupKey  string                                    `json:"group_key"`
+	Outcome   Nullable[FindingOutcomesOutcome]          `json:"outcome,omitzero" nullable:"true"`
+	PostMerge Nullable[FindingOutcomesPostMergeOutcome] `json:"post_merge,omitzero" nullable:"true"`
+	Selector  FindingOutcomesSelector                   `json:"selector"`
 }
 
 type FindingOutcomesExportRow struct {
-	CodeChanged                   *FindingOutcomesCount           `json:"code_changed,omitzero"`
-	DatasetVersion                *int64                          `json:"dataset_version,omitzero"`
-	ExternalValidationDenominator *int64                          `json:"external_validation_denominator,omitzero"`
-	From                          *string                         `json:"from,omitzero"`
-	GroupBy                       *string                         `json:"group_by,omitzero"`
-	Key                           *string                         `json:"key,omitzero"`
-	Limitations                   []string                        `json:"limitations,omitzero"`
-	Name                          *string                         `json:"name,omitzero"`
-	OrganizationId                *string                         `json:"organization_id,omitzero"`
-	Outcomes                      []FindingOutcomesOutcomeCount   `json:"outcomes,omitzero"`
-	PostMerge                     *FindingOutcomesPostMergeCounts `json:"post_merge,omitzero"`
-	Published                     *int64                          `json:"published,omitzero"`
-	To                            *string                         `json:"to,omitzero"`
+	CodeChanged                   FindingOutcomesCount           `json:"code_changed"`
+	DatasetVersion                int64                          `json:"dataset_version"`
+	ExternalValidationDenominator int64                          `json:"external_validation_denominator"`
+	From                          string                         `json:"from"`
+	GroupBy                       FindingOutcomesGroupBy         `json:"group_by"`
+	Key                           string                         `json:"key"`
+	Limitations                   []string                       `json:"limitations"`
+	Name                          string                         `json:"name"`
+	OrganizationId                string                         `json:"organization_id"`
+	Outcomes                      []FindingOutcomesOutcomeCount  `json:"outcomes"`
+	PostMerge                     FindingOutcomesPostMergeCounts `json:"post_merge"`
+	Published                     int64                          `json:"published"`
+	To                            string                         `json:"to"`
 }
 
 type FindingOutcomesFixedEvidence struct {
-	CodeChanged *int64 `json:"code_changed,omitzero"`
-	ReplyOnly   *int64 `json:"reply_only,omitzero"`
-	Verified    *int64 `json:"verified,omitzero"`
+	CodeChanged int64 `json:"code_changed"`
+	ReplyOnly   int64 `json:"reply_only"`
+	Verified    int64 `json:"verified"`
 }
 
 type FindingOutcomesOutcomeCount struct {
-	Count             *int64                            `json:"count,omitzero"`
-	Drilldown         *FindingOutcomesDrilldown         `json:"drilldown,omitzero"`
-	Evidence          *FindingOutcomesFixedEvidence     `json:"evidence,omitzero"`
-	Outcome           *string                           `json:"outcome,omitzero"`
-	ValidationSources *FindingOutcomesValidationSources `json:"validation_sources,omitzero"`
+	Count             int64                                  `json:"count"`
+	Drilldown         FindingOutcomesDrilldown               `json:"drilldown"`
+	Evidence          Nullable[FindingOutcomesFixedEvidence] `json:"evidence,omitzero" nullable:"true"`
+	Outcome           FindingOutcomesOutcome                 `json:"outcome"`
+	ValidationSources FindingOutcomesValidationSources       `json:"validation_sources"`
 }
 
 type FindingOutcomesPostMergeCount struct {
-	Count     *int64                    `json:"count,omitzero"`
-	Drilldown *FindingOutcomesDrilldown `json:"drilldown,omitzero"`
-	Outcome   *string                   `json:"outcome,omitzero"`
+	Count     int64                           `json:"count"`
+	Drilldown FindingOutcomesDrilldown        `json:"drilldown"`
+	Outcome   FindingOutcomesPostMergeOutcome `json:"outcome"`
 }
 
 type FindingOutcomesPostMergeCounts struct {
-	Judged   *int64                          `json:"judged,omitzero"`
-	Outcomes []FindingOutcomesPostMergeCount `json:"outcomes,omitzero"`
+	Judged   int64                           `json:"judged"`
+	Outcomes []FindingOutcomesPostMergeCount `json:"outcomes"`
 }
 
 type FindingOutcomesValidationSources struct {
-	Console     *int64 `json:"console,omitzero"`
-	GithubReply *int64 `json:"github_reply,omitzero"`
+	Console     int64  `json:"console"`
+	GithubReply int64  `json:"github_reply"`
 	GitlabReply *int64 `json:"gitlab_reply,omitzero"`
-	Proofline   *int64 `json:"proofline,omitzero"`
+	Proofline   int64  `json:"proofline"`
 }
 
 type FindingPlacementView struct {
-	Placement       *string `json:"placement,omitzero"`
-	Reason          *string `json:"reason,omitzero"`
-	RepeatedDecline *string `json:"repeated_decline,omitzero"`
+	Placement       FindingPlacement          `json:"placement"`
+	Reason          string                    `json:"reason"`
+	RepeatedDecline Nullable[RepeatedDecline] `json:"repeated_decline,omitzero" nullable:"true"`
 }
 
 type FindingPromotionView struct {
-	CreatedAt       *string `json:"created_at,omitzero"`
-	Detail          *string `json:"detail,omitzero"`
-	PromotedByLogin *string `json:"promoted_by_login,omitzero"`
-	Status          *string `json:"status,omitzero"`
+	CreatedAt       string           `json:"created_at"`
+	Detail          Nullable[string] `json:"detail,omitzero" nullable:"true"`
+	PromotedByLogin string           `json:"promoted_by_login"`
+	Status          string           `json:"status"`
 }
 
 type FindingRuleIncidentView struct {
-	Check           *string `json:"check,omitzero"`
-	CommitSha       *string `json:"commit_sha,omitzero"`
-	Condition       *string `json:"condition,omitzero"`
-	InvestigationId *string `json:"investigation_id,omitzero"`
+	Check           string `json:"check"`
+	CommitSha       string `json:"commit_sha"`
+	Condition       string `json:"condition"`
+	InvestigationId string `json:"investigation_id"`
 }
 
 type FindingRuleRefView struct {
-	Key       *string                   `json:"key,omitzero"`
-	Revisions []FindingRuleRevisionView `json:"revisions,omitzero"`
+	Key       string                    `json:"key"`
+	Revisions []FindingRuleRevisionView `json:"revisions"`
 }
 
 type FindingRuleRevisionView struct {
-	BlocksMerge    *bool                    `json:"blocks_merge,omitzero"`
-	EnterpriseName *string                  `json:"enterprise_name,omitzero"`
-	EnterpriseRule *bool                    `json:"enterprise_rule,omitzero"`
-	Incident       *FindingRuleIncidentView `json:"incident,omitzero"`
-	Revision       *int64                   `json:"revision,omitzero"`
-	Scope          *string                  `json:"scope,omitzero"`
-	Source         *string                  `json:"source,omitzero"`
+	BlocksMerge    *bool                             `json:"blocks_merge,omitzero"`
+	EnterpriseName Nullable[string]                  `json:"enterprise_name,omitzero" nullable:"true"`
+	EnterpriseRule *bool                             `json:"enterprise_rule,omitzero"`
+	Incident       Nullable[FindingRuleIncidentView] `json:"incident,omitzero" nullable:"true"`
+	Revision       Nullable[int64]                   `json:"revision,omitzero" nullable:"true"`
+	Scope          string                            `json:"scope"`
+	Source         RuleSource                        `json:"source"`
 }
 
 type FindingSupport struct {
-	EvidenceRefs []CustomerEvidenceRef `json:"evidence_refs,omitzero"`
-	Explanation  *UntrustedText        `json:"explanation,omitzero"`
+	EvidenceRefs []CustomerEvidenceRef   `json:"evidence_refs"`
+	Explanation  Nullable[UntrustedText] `json:"explanation,omitzero" nullable:"true"`
 }
 
 type FindingValidationsExportRow struct {
-	ActorGithubUserId *int64  `json:"actor_github_user_id,omitzero"`
-	ActorGitlabHost   *string `json:"actor_gitlab_host,omitzero"`
-	ActorGitlabUserId *int64  `json:"actor_gitlab_user_id,omitzero"`
-	ActorLogin        *string `json:"actor_login,omitzero"`
-	ActorUserId       *string `json:"actor_user_id,omitzero"`
-	CreatedAt         *string `json:"created_at,omitzero"`
-	DatasetVersion    *int64  `json:"dataset_version,omitzero"`
-	EnvironmentId     *string `json:"environment_id,omitzero"`
-	ExpiresAt         *string `json:"expires_at,omitzero"`
-	FindingId         *string `json:"finding_id,omitzero"`
-	Lane              *string `json:"lane,omitzero"`
-	OrganizationId    *string `json:"organization_id,omitzero"`
-	RepositoryId      *string `json:"repository_id,omitzero"`
-	ReviewId          *string `json:"review_id,omitzero"`
-	Source            *string `json:"source,omitzero"`
-	Validation        *string `json:"validation,omitzero"`
-	ValidationId      *string `json:"validation_id,omitzero"`
+	ActorGithubUserId Nullable[int64]        `json:"actor_github_user_id,omitzero" nullable:"true"`
+	ActorGitlabHost   Nullable[string]       `json:"actor_gitlab_host,omitzero" nullable:"true"`
+	ActorGitlabUserId Nullable[int64]        `json:"actor_gitlab_user_id,omitzero" nullable:"true"`
+	ActorLogin        Nullable[string]       `json:"actor_login,omitzero" nullable:"true"`
+	ActorUserId       Nullable[string]       `json:"actor_user_id,omitzero" nullable:"true"`
+	CreatedAt         string                 `json:"created_at"`
+	DatasetVersion    int64                  `json:"dataset_version"`
+	EnvironmentId     Nullable[string]       `json:"environment_id,omitzero" nullable:"true"`
+	ExpiresAt         Nullable[string]       `json:"expires_at,omitzero" nullable:"true"`
+	FindingId         string                 `json:"finding_id"`
+	Lane              ExportFindingLane      `json:"lane"`
+	OrganizationId    string                 `json:"organization_id"`
+	RepositoryId      Nullable[string]       `json:"repository_id,omitzero" nullable:"true"`
+	ReviewId          string                 `json:"review_id"`
+	Source            ExportValidationSource `json:"source"`
+	Validation        ExportValidation       `json:"validation"`
+	ValidationId      string                 `json:"validation_id"`
 }
 
 type FindingsExportRow struct {
-	AssessmentId   *string             `json:"assessment_id,omitzero"`
-	Claim          *string             `json:"claim,omitzero"`
-	CreatedAt      *string             `json:"created_at,omitzero"`
-	DatasetVersion *int64              `json:"dataset_version,omitzero"`
-	EnvironmentId  *string             `json:"environment_id,omitzero"`
-	EvidenceRefs   []ExportEvidenceRef `json:"evidence_refs,omitzero"`
-	FindingId      *string             `json:"finding_id,omitzero"`
-	Impact         *string             `json:"impact,omitzero"`
-	Lane           *string             `json:"lane,omitzero"`
-	LifecycleState *string             `json:"lifecycle_state,omitzero"`
-	OrganizationId *string             `json:"organization_id,omitzero"`
-	Remediation    *string             `json:"remediation,omitzero"`
-	RepositoryId   *string             `json:"repository_id,omitzero"`
-	ReviewId       *string             `json:"review_id,omitzero"`
-	RiskDomain     *string             `json:"risk_domain,omitzero"`
-	SeriesId       *string             `json:"series_id,omitzero"`
-	Severity       *string             `json:"severity,omitzero"`
+	AssessmentId   string                 `json:"assessment_id"`
+	Claim          string                 `json:"claim"`
+	CreatedAt      string                 `json:"created_at"`
+	DatasetVersion int64                  `json:"dataset_version"`
+	EnvironmentId  Nullable[string]       `json:"environment_id,omitzero" nullable:"true"`
+	EvidenceRefs   []ExportEvidenceRef    `json:"evidence_refs"`
+	FindingId      string                 `json:"finding_id"`
+	Impact         string                 `json:"impact"`
+	Lane           ExportFindingLane      `json:"lane"`
+	LifecycleState ExportFindingLifecycle `json:"lifecycle_state"`
+	OrganizationId string                 `json:"organization_id"`
+	Remediation    Nullable[string]       `json:"remediation,omitzero" nullable:"true"`
+	RepositoryId   Nullable[string]       `json:"repository_id,omitzero" nullable:"true"`
+	ReviewId       string                 `json:"review_id"`
+	RiskDomain     string                 `json:"risk_domain"`
+	SeriesId       Nullable[string]       `json:"series_id,omitzero" nullable:"true"`
+	Severity       ExportFindingSeverity  `json:"severity"`
 }
 
 type FixRuleScope struct {
-	EnvironmentId            *string  `json:"environment_id,omitzero"`
-	FindingClasses           []string `json:"finding_classes,omitzero"`
-	MaxOpenPullRequests      *int64   `json:"max_open_pull_requests,omitzero"`
-	RepositoryId             *string  `json:"repository_id,omitzero"`
-	RequestScanConfirmations *bool    `json:"request_scan_confirmations,omitzero"`
+	EnvironmentId            string                     `json:"environment_id"`
+	FindingClasses           []AutomaticFixFindingClass `json:"finding_classes"`
+	MaxOpenPullRequests      int64                      `json:"max_open_pull_requests"`
+	RepositoryId             string                     `json:"repository_id"`
+	RequestScanConfirmations *bool                      `json:"request_scan_confirmations,omitzero"`
 }
 
 type FoundReview struct {
-	AuditMode         *string `json:"audit_mode,omitzero"`
-	HeadCommitSha     *string `json:"head_commit_sha,omitzero"`
-	Id                *string `json:"id,omitzero"`
-	Kind              *string `json:"kind,omitzero"`
-	PullRequestNumber *int64  `json:"pull_request_number,omitzero"`
-	Status            *string `json:"status,omitzero"`
+	AuditMode         Nullable[FoundReviewAuditMode] `json:"audit_mode,omitzero" nullable:"true"`
+	HeadCommitSha     Nullable[string]               `json:"head_commit_sha,omitzero" nullable:"true"`
+	Id                string                         `json:"id"`
+	Kind              FoundReviewKind                `json:"kind"`
+	PullRequestNumber Nullable[int64]                `json:"pull_request_number,omitzero" nullable:"true"`
+	Status            FoundReviewStatus              `json:"status"`
 }
 
 type FoundReviews struct {
-	Items     []FoundReview `json:"items,omitzero"`
-	Truncated *bool         `json:"truncated,omitzero"`
+	Items     []FoundReview `json:"items"`
+	Truncated bool          `json:"truncated"`
 }
 
 type IgnoredFileSetting struct {
-	CommitSha *string         `json:"commit_sha,omitzero"`
-	Key       *string         `json:"key,omitzero"`
-	Line      *int64          `json:"line,omitzero"`
-	LockedBy  json.RawMessage `json:"locked_by,omitzero"`
-	Path      *string         `json:"path,omitzero"`
-	Reason    *string         `json:"reason,omitzero"`
+	CommitSha string          `json:"commit_sha"`
+	Key       string          `json:"key"`
+	Line      Nullable[int64] `json:"line,omitzero" nullable:"true"`
+	LockedBy  json.RawMessage `json:"locked_by,omitzero" nullable:"true"`
+	Path      string          `json:"path"`
+	Reason    string          `json:"reason"`
 }
 
 type InheritedRulePage struct {
-	EnterpriseName *string          `json:"enterprise_name,omitzero"`
-	Items          []EnterpriseRule `json:"items,omitzero"`
-	NextCursor     *string          `json:"next_cursor,omitzero"`
+	EnterpriseName Nullable[string] `json:"enterprise_name,omitzero" nullable:"true"`
+	Items          []EnterpriseRule `json:"items"`
+	NextCursor     Nullable[string] `json:"next_cursor,omitzero" nullable:"true"`
+}
+
+type InvalidConfigurationProblemInvalidConfiguration struct {
+	Detail string                   `json:"detail"`
+	Errors []ConfigurationViolation `json:"errors"`
+	Status int64                    `json:"status"`
+	Title  string                   `json:"title"`
 }
 
 type InvalidFileValidationRequest struct {
-	Detail *string `json:"detail,omitzero"`
-	Status *int64  `json:"status,omitzero"`
-	Title  *string `json:"title,omitzero"`
-	Type   *string `json:"type,omitzero"`
+	Detail string `json:"detail"`
+	Status int64  `json:"status"`
+	Title  string `json:"title"`
 }
 
 type InvalidPlanRequestProblem struct {
-	Detail *string `json:"detail,omitzero"`
-	Status *int64  `json:"status,omitzero"`
-	Title  *string `json:"title,omitzero"`
-	Type   *string `json:"type,omitzero"`
+	Detail string `json:"detail"`
+	Title  string `json:"title"`
 }
 
 type KianInventorySyncStatus struct {
-	KianAuthorityRecordedAt *string `json:"kian_authority_recorded_at,omitzero"`
-	Outcome                 *string `json:"outcome,omitzero"`
-	QualifiedForAuthority   *bool   `json:"qualified_for_authority,omitzero"`
-	ResourceCount           *int64  `json:"resource_count,omitzero"`
-	Status                  *string `json:"status,omitzero"`
-	SyncedAt                *string `json:"synced_at,omitzero"`
-	WorkflowId              *string `json:"workflow_id,omitzero"`
+	KianAuthorityRecordedAt Nullable[string] `json:"kian_authority_recorded_at,omitzero" nullable:"true"`
+	Outcome                 Nullable[string] `json:"outcome,omitzero" nullable:"true"`
+	QualifiedForAuthority   bool             `json:"qualified_for_authority"`
+	ResourceCount           Nullable[int64]  `json:"resource_count,omitzero" nullable:"true"`
+	Status                  KianSyncState    `json:"status"`
+	SyncedAt                Nullable[string] `json:"synced_at,omitzero" nullable:"true"`
+	WorkflowId              Nullable[string] `json:"workflow_id,omitzero" nullable:"true"`
 }
 
 type LearningDecisionHandoff struct {
-	ConfirmationUrl     *string         `json:"confirmation_url,omitzero"`
-	Decision            *string         `json:"decision,omitzero"`
-	LearningId          *string         `json:"learning_id,omitzero"`
-	LearningState       *string         `json:"learning_state,omitzero"`
-	RepositoryFullName  *string         `json:"repository_full_name,omitzero"`
-	RepositoryId        *string         `json:"repository_id,omitzero"`
-	Returned            *LearningReturn `json:"returned,omitzero"`
-	ReviewsReadReviewMd *bool           `json:"reviews_read_review_md,omitzero"`
-	Sentence            *string         `json:"sentence,omitzero"`
-	SourceProvider      *string         `json:"source_provider,omitzero"`
-	Status              *string         `json:"status,omitzero"`
+	ConfirmationUrl     string                   `json:"confirmation_url"`
+	Decision            LearningDecisionAction   `json:"decision"`
+	LearningId          string                   `json:"learning_id"`
+	LearningState       *HandoffLearningState    `json:"learning_state,omitzero"`
+	RepositoryFullName  string                   `json:"repository_full_name"`
+	RepositoryId        string                   `json:"repository_id"`
+	Returned            Nullable[LearningReturn] `json:"returned,omitzero" nullable:"true"`
+	ReviewsReadReviewMd *bool                    `json:"reviews_read_review_md,omitzero"`
+	Sentence            string                   `json:"sentence"`
+	SourceProvider      *ChangeProvider          `json:"source_provider,omitzero"`
+	Status              HandoffStatus            `json:"status"`
 }
 
 type LearningDecisionRequest struct {
-	Decision *string `json:"decision,omitzero"`
+	Decision LearningDecisionAction `json:"decision"`
 }
 
 type LearningEvidence struct {
-	Kind     *string `json:"kind,omitzero"`
-	Label    *string `json:"label,omitzero"`
-	SourceId *string `json:"source_id,omitzero"`
-	Url      *string `json:"url,omitzero"`
+	Kind     LearningEvidenceKind `json:"kind"`
+	Label    Nullable[string]     `json:"label,omitzero" nullable:"true"`
+	SourceId string               `json:"source_id"`
+	Url      Nullable[string]     `json:"url,omitzero" nullable:"true"`
 }
 
 type LearningItem struct {
-	Evidence        []LearningEvidence     `json:"evidence,omitzero"`
-	Id              *string                `json:"id,omitzero"`
-	LastConfirmedAt *string                `json:"last_confirmed_at,omitzero"`
-	Returned        *LearningReturn        `json:"returned,omitzero"`
-	ReviewMdMove    *LearningMoveReference `json:"review_md_move,omitzero"`
-	Scope           json.RawMessage        `json:"scope,omitzero"`
-	Sentence        *string                `json:"sentence,omitzero"`
-	Status          *string                `json:"status,omitzero"`
+	Evidence        []LearningEvidence              `json:"evidence"`
+	Id              string                          `json:"id"`
+	LastConfirmedAt string                          `json:"last_confirmed_at"`
+	Returned        Nullable[LearningReturn]        `json:"returned,omitzero" nullable:"true"`
+	ReviewMdMove    Nullable[LearningMoveReference] `json:"review_md_move,omitzero" nullable:"true"`
+	Scope           LearningScope                   `json:"scope"`
+	Sentence        string                          `json:"sentence"`
+	Status          LearningStatus                  `json:"status"`
 }
 
 type LearningMoveReference struct {
-	Id             *string `json:"id,omitzero"`
-	PullRequestUrl *string `json:"pull_request_url,omitzero"`
-	SourceProvider *string `json:"source_provider,omitzero"`
-	Status         *string `json:"status,omitzero"`
+	Id             string             `json:"id"`
+	PullRequestUrl Nullable[string]   `json:"pull_request_url,omitzero" nullable:"true"`
+	SourceProvider *ChangeProvider    `json:"source_provider,omitzero"`
+	Status         ReviewMdMoveStatus `json:"status"`
 }
 
 type LearningPage struct {
-	Items               []LearningItem `json:"items,omitzero"`
-	NextCursor          *string        `json:"next_cursor,omitzero"`
-	ReviewsReadReviewMd *bool          `json:"reviews_read_review_md,omitzero"`
+	Items               []LearningItem   `json:"items"`
+	NextCursor          Nullable[string] `json:"next_cursor,omitzero" nullable:"true"`
+	ReviewsReadReviewMd *bool            `json:"reviews_read_review_md,omitzero"`
 }
 
 type LearningReturn struct {
-	Failure *string `json:"failure,omitzero"`
-	Reason  *string `json:"reason,omitzero"`
+	Failure Nullable[string]     `json:"failure,omitzero" nullable:"true"`
+	Reason  LearningReturnReason `json:"reason"`
 }
 
 type LearningReviewMdMove struct {
-	Failure        *string `json:"failure,omitzero"`
-	Id             *string `json:"id,omitzero"`
-	PullRequestUrl *string `json:"pull_request_url,omitzero"`
-	SourceProvider *string `json:"source_provider,omitzero"`
-	Status         *string `json:"status,omitzero"`
+	Failure        Nullable[string]   `json:"failure,omitzero" nullable:"true"`
+	Id             string             `json:"id"`
+	PullRequestUrl Nullable[string]   `json:"pull_request_url,omitzero" nullable:"true"`
+	SourceProvider *ChangeProvider    `json:"source_provider,omitzero"`
+	Status         ReviewMdMoveStatus `json:"status"`
+}
+
+type LearningScopeOrganization struct {
+}
+
+type LearningScopeRepository struct {
+	RepositoryId string `json:"repository_id"`
 }
 
 type LinkedCloudConnection struct {
-	AccountId   *string `json:"account_id,omitzero"`
-	DisplayName *string `json:"display_name,omitzero"`
-	Id          *string `json:"id,omitzero"`
-	Provider    *string `json:"provider,omitzero"`
-	Status      *string `json:"status,omitzero"`
+	AccountId   string                  `json:"account_id"`
+	DisplayName Nullable[string]        `json:"display_name,omitzero" nullable:"true"`
+	Id          string                  `json:"id"`
+	Provider    CloudConnectionProvider `json:"provider"`
+	Status      string                  `json:"status"`
 }
 
 type LinkedIssueCapture struct {
-	CapturedCount *int64  `json:"captured_count,omitzero"`
-	Outcome       *string `json:"outcome,omitzero"`
+	CapturedCount int64              `json:"captured_count"`
+	Outcome       LinkedIssueOutcome `json:"outcome"`
 }
 
 type LocalReverification struct {
-	Checks      json.RawMessage   `json:"checks,omitzero"`
-	FindingId   *string           `json:"finding_id,omitzero"`
-	Iteration   *int64            `json:"iteration,omitzero"`
-	Outcome     *string           `json:"outcome,omitzero"`
-	StoredCheck *LocalStoredCheck `json:"stored_check,omitzero"`
+	Checks      json.RawMessage            `json:"checks" nullable:"true"`
+	FindingId   string                     `json:"finding_id"`
+	Iteration   int64                      `json:"iteration"`
+	Outcome     LocalReverificationOutcome `json:"outcome"`
+	StoredCheck Nullable[LocalStoredCheck] `json:"stored_check,omitzero" nullable:"true"`
 }
 
 type LocalStoredCheck struct {
-	CheckId    *string            `json:"check_id,omitzero"`
-	Command    *string            `json:"command,omitzero"`
-	LastResult *StoredCheckResult `json:"last_result,omitzero"`
+	CheckId    string                      `json:"check_id"`
+	Command    string                      `json:"command"`
+	LastResult Nullable[StoredCheckResult] `json:"last_result,omitzero" nullable:"true"`
 }
 
 type MatchedLocalFinding struct {
-	CreatedAt *string `json:"created_at,omitzero"`
-	FindingId *string `json:"finding_id,omitzero"`
-	ReviewId  *string `json:"review_id,omitzero"`
+	CreatedAt string `json:"created_at"`
+	FindingId string `json:"finding_id"`
+	ReviewId  string `json:"review_id"`
 }
 
 type MemoryChange struct {
-	After  *string `json:"after,omitzero"`
-	Before *string `json:"before,omitzero"`
-	Sha    *string `json:"sha,omitzero"`
+	After  Nullable[string] `json:"after,omitzero" nullable:"true"`
+	Before Nullable[string] `json:"before,omitzero" nullable:"true"`
+	Sha    string           `json:"sha"`
 }
 
 type MemoryEntry struct {
-	Bytes     *int64  `json:"bytes,omitzero"`
-	Name      *string `json:"name,omitzero"`
-	Path      *string `json:"path,omitzero"`
-	Retired   *bool   `json:"retired,omitzero"`
-	ScopeName *string `json:"scope_name,omitzero"`
+	Bytes     int64            `json:"bytes"`
+	Name      string           `json:"name"`
+	Path      string           `json:"path"`
+	Retired   *bool            `json:"retired,omitzero"`
+	ScopeName Nullable[string] `json:"scope_name,omitzero" nullable:"true"`
 }
 
 type MemoryFileView struct {
-	CanPromote        *bool            `json:"can_promote,omitzero"`
-	CanRetire         *bool            `json:"can_retire,omitzero"`
-	Change            *MemoryChange    `json:"change,omitzero"`
-	Content           *string          `json:"content,omitzero"`
-	HeadSha           *string          `json:"head_sha,omitzero"`
-	History           []MemoryRevision `json:"history,omitzero"`
-	HistoryPosition   *string          `json:"history_position,omitzero"`
-	HistoryTruncated  *bool            `json:"history_truncated,omitzero"`
-	NextHistoryCursor *string          `json:"next_history_cursor,omitzero"`
-	Retired           *bool            `json:"retired,omitzero"`
+	CanPromote        bool                   `json:"can_promote"`
+	CanRetire         bool                   `json:"can_retire"`
+	Change            Nullable[MemoryChange] `json:"change,omitzero" nullable:"true"`
+	Content           Nullable[string]       `json:"content,omitzero" nullable:"true"`
+	HeadSha           string                 `json:"head_sha"`
+	History           []MemoryRevision       `json:"history"`
+	HistoryPosition   Nullable[string]       `json:"history_position,omitzero" nullable:"true"`
+	HistoryTruncated  bool                   `json:"history_truncated"`
+	NextHistoryCursor Nullable[string]       `json:"next_history_cursor,omitzero" nullable:"true"`
+	Retired           bool                   `json:"retired"`
 }
 
 type MemoryGroups struct {
-	Decisions    []MemoryEntry       `json:"decisions,omitzero"`
+	Decisions    []MemoryEntry       `json:"decisions"`
 	Helpers      []MemoryHelperEntry `json:"helpers,omitzero"`
-	KianRuntime  []MemoryEntry       `json:"kian_runtime,omitzero"`
-	Observations []MemoryEntry       `json:"observations,omitzero"`
-	Policy       []MemoryEntry       `json:"policy,omitzero"`
+	KianRuntime  []MemoryEntry       `json:"kian_runtime"`
+	Observations []MemoryEntry       `json:"observations"`
+	Policy       []MemoryEntry       `json:"policy"`
 }
 
 type MemoryHelperEntry struct {
-	Bytes      *int64  `json:"bytes,omitzero"`
-	CommitSha  *string `json:"commit_sha,omitzero"`
-	Decision   *string `json:"decision,omitzero"`
-	Name       *string `json:"name,omitzero"`
-	Path       *string `json:"path,omitzero"`
-	ScopeName  *string `json:"scope_name,omitzero"`
-	SourcePath *string `json:"source_path,omitzero"`
-	Symbol     *string `json:"symbol,omitzero"`
+	Bytes      int64                `json:"bytes"`
+	CommitSha  string               `json:"commit_sha"`
+	Decision   MemoryHelperDecision `json:"decision"`
+	Name       string               `json:"name"`
+	Path       string               `json:"path"`
+	ScopeName  string               `json:"scope_name"`
+	SourcePath string               `json:"source_path"`
+	Symbol     string               `json:"symbol"`
 }
 
 type MemoryRevision struct {
-	CommittedAt *string `json:"committed_at,omitzero"`
-	Sha         *string `json:"sha,omitzero"`
+	CommittedAt string `json:"committed_at"`
+	Sha         string `json:"sha"`
 }
 
 type MemoryTree struct {
-	CanAddPolicy *bool         `json:"can_add_policy,omitzero"`
-	Groups       *MemoryGroups `json:"groups,omitzero"`
-	HeadSha      *string       `json:"head_sha,omitzero"`
-	NextCursor   *string       `json:"next_cursor,omitzero"`
+	CanAddPolicy bool             `json:"can_add_policy"`
+	Groups       MemoryGroups     `json:"groups"`
+	HeadSha      Nullable[string] `json:"head_sha,omitzero" nullable:"true"`
+	NextCursor   Nullable[string] `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type ModelAvailability struct {
-	ManagedModel        *string  `json:"managed_model,omitzero"`
-	SelectableProviders []string `json:"selectable_providers,omitzero"`
+	ManagedModel        Nullable[string] `json:"managed_model,omitzero" nullable:"true"`
+	SelectableProviders []LlmProvider    `json:"selectable_providers"`
 }
 
 type ModelKeyStatus struct {
-	Configured         *bool   `json:"configured,omitzero"`
-	ProviderRejectedAt *string `json:"provider_rejected_at,omitzero"`
-	Source             *string `json:"source,omitzero"`
+	Configured         bool                 `json:"configured"`
+	ProviderRejectedAt Nullable[string]     `json:"provider_rejected_at,omitzero" nullable:"true"`
+	Source             ModelKeyStatusSource `json:"source"`
 }
 
 type ModelWarning struct {
-	Cause      *string `json:"cause,omitzero"`
-	ReasonCode *string `json:"reason_code,omitzero"`
+	Cause      string `json:"cause"`
+	ReasonCode string `json:"reason_code"`
 }
 
 type NotAssessedView struct {
-	EnvironmentDisplayName *string `json:"environment_display_name,omitzero"`
-	IncompletenessKind     *string `json:"incompleteness_kind,omitzero"`
+	EnvironmentDisplayName string           `json:"environment_display_name"`
+	IncompletenessKind     Nullable[string] `json:"incompleteness_kind,omitzero" nullable:"true"`
 }
 
 type NotificationChoiceChange struct {
-	Channel *string `json:"channel,omitzero"`
-	Enabled *bool   `json:"enabled,omitzero"`
-	Kind    *string `json:"kind,omitzero"`
+	Channel NotificationChannel `json:"channel"`
+	Enabled Nullable[bool]      `json:"enabled" nullable:"true"`
+	Kind    NotificationKind    `json:"kind"`
 }
 
 type NotificationDefault struct {
-	CatalogDefault *bool   `json:"catalog_default,omitzero"`
-	Enabled        *bool   `json:"enabled,omitzero"`
-	Kind           *string `json:"kind,omitzero"`
+	CatalogDefault bool             `json:"catalog_default"`
+	Enabled        Nullable[bool]   `json:"enabled,omitzero" nullable:"true"`
+	Kind           NotificationKind `json:"kind"`
 }
 
 type NotificationDefaultPatch struct {
-	Enabled *bool   `json:"enabled,omitzero"`
-	Kind    *string `json:"kind,omitzero"`
+	Enabled Nullable[bool]   `json:"enabled,omitzero" nullable:"true"`
+	Kind    NotificationKind `json:"kind"`
 }
 
 type NotificationDefaults struct {
-	Defaults []NotificationDefault `json:"defaults,omitzero"`
-	Revision *string               `json:"revision,omitzero"`
+	Defaults []NotificationDefault `json:"defaults"`
+	Revision string                `json:"revision"`
 }
 
 type NotificationEmailDomainPage struct {
-	Items      []string `json:"items,omitzero"`
-	NextCursor *string  `json:"next_cursor,omitzero"`
+	Items      []string         `json:"items"`
+	NextCursor Nullable[string] `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type NotificationGoogleConsent struct {
-	Url *string `json:"url,omitzero"`
+	Url string `json:"url"`
 }
 
 type NotificationGoogleLink struct {
-	Email    *string `json:"email,omitzero"`
-	Id       *string `json:"id,omitzero"`
-	LinkedAt *string `json:"linked_at,omitzero"`
+	Email    string `json:"email"`
+	Id       string `json:"id"`
+	LinkedAt string `json:"linked_at"`
 }
 
 type NotificationGoogleLinkAvailability struct {
-	Configured *bool `json:"configured,omitzero"`
+	Configured bool `json:"configured"`
 }
 
 type NotificationGoogleStatus struct {
-	Configured *bool                   `json:"configured,omitzero"`
-	Link       *NotificationGoogleLink `json:"link,omitzero"`
+	Configured bool                             `json:"configured"`
+	Link       Nullable[NotificationGoogleLink] `json:"link,omitzero" nullable:"true"`
 }
 
 type OpenFindingCounts struct {
-	Serious *int64 `json:"serious,omitzero"`
-	Warning *int64 `json:"warning,omitzero"`
+	Serious int64 `json:"serious"`
+	Warning int64 `json:"warning"`
 }
 
 type OpenItemEnvironment struct {
-	DisplayName   *string `json:"display_name,omitzero"`
-	EnvironmentId *string `json:"environment_id,omitzero"`
-	Reason        *string `json:"reason,omitzero"`
-	Status        *string `json:"status,omitzero"`
+	DisplayName   string                `json:"display_name"`
+	EnvironmentId string                `json:"environment_id"`
+	Reason        OpenItemsGapReason    `json:"reason"`
+	Status        OpenItemsReviewStatus `json:"status"`
+}
+
+type OpenItemsThreadsKnown struct {
+	ObservedAt         string   `json:"observed_at"`
+	OpenFindingThreads *int64   `json:"open_finding_threads,omitzero"`
+	UnresolvedCount    int64    `json:"unresolved_count"`
+	UnresolvedUrls     []string `json:"unresolved_urls,omitzero"`
+}
+
+type OpenItemsThreadsUnknown struct {
+	Reason OpenItemsThreadUnknown `json:"reason"`
 }
 
 type OpenItemsView struct {
-	AcceptedRisks   *int64               `json:"accepted_risks,omitzero"`
+	AcceptedRisks   int64                `json:"accepted_risks"`
 	EarlierFindings []EarlierOpenFinding `json:"earlier_findings,omitzero"`
-	NotAssessed     []NotAssessedView    `json:"not_assessed,omitzero"`
-	OpenFindings    *int64               `json:"open_findings,omitzero"`
-	SeriousFindings *int64               `json:"serious_findings,omitzero"`
+	NotAssessed     []NotAssessedView    `json:"not_assessed"`
+	OpenFindings    int64                `json:"open_findings"`
+	SeriousFindings int64                `json:"serious_findings"`
 }
 
 type OrganizationApiKey struct {
-	CreatedAt      *string `json:"created_at,omitzero"`
-	CreatedByLogin *string `json:"created_by_login,omitzero"`
-	CreatedByName  *string `json:"created_by_name,omitzero"`
-	ExpiresAt      *string `json:"expires_at,omitzero"`
-	Id             *string `json:"id,omitzero"`
-	LastUsedAt     *string `json:"last_used_at,omitzero"`
-	Name           *string `json:"name,omitzero"`
+	CreatedAt      string           `json:"created_at"`
+	CreatedByLogin string           `json:"created_by_login"`
+	CreatedByName  Nullable[string] `json:"created_by_name,omitzero" nullable:"true"`
+	ExpiresAt      string           `json:"expires_at"`
+	Id             string           `json:"id"`
+	LastUsedAt     Nullable[string] `json:"last_used_at,omitzero" nullable:"true"`
+	Name           string           `json:"name"`
 }
 
 type OrganizationApiKeyPage struct {
-	Items      []OrganizationApiKey `json:"items,omitzero"`
-	NextCursor *string              `json:"next_cursor,omitzero"`
+	Items      []OrganizationApiKey `json:"items"`
+	NextCursor Nullable[string]     `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type OrganizationBilling struct {
-	MonthlyCreditLimit *int64  `json:"monthly_credit_limit,omitzero"`
-	PeriodStart        *string `json:"period_start,omitzero"`
-	UsedMicrocredits   *int64  `json:"used_microcredits,omitzero"`
+	MonthlyCreditLimit Nullable[int64] `json:"monthly_credit_limit,omitzero" nullable:"true"`
+	PeriodStart        string          `json:"period_start"`
+	UsedMicrocredits   int64           `json:"used_microcredits"`
 }
 
 type OrganizationConnectionRow struct {
-	AccountDisplayName      *string `json:"account_display_name,omitzero"`
-	AccountId               *string `json:"account_id,omitzero"`
-	ConnectionId            *string `json:"connection_id,omitzero"`
-	Group                   *string `json:"group,omitzero"`
-	InstallationSettingsUrl *string `json:"installation_settings_url,omitzero"`
-	Provider                *string `json:"provider,omitzero"`
-	Reason                  *string `json:"reason,omitzero"`
-	Revision                *string `json:"revision,omitzero"`
-	ServiceDisplayName      *string `json:"service_display_name,omitzero"`
-	State                   *string `json:"state,omitzero"`
+	AccountDisplayName      Nullable[string]            `json:"account_display_name,omitzero" nullable:"true"`
+	AccountId               Nullable[string]            `json:"account_id,omitzero" nullable:"true"`
+	ConnectionId            Nullable[string]            `json:"connection_id,omitzero" nullable:"true"`
+	Group                   OrganizationConnectionGroup `json:"group"`
+	InstallationSettingsUrl Nullable[string]            `json:"installation_settings_url,omitzero" nullable:"true"`
+	Provider                string                      `json:"provider"`
+	Reason                  Nullable[string]            `json:"reason,omitzero" nullable:"true"`
+	Revision                Nullable[string]            `json:"revision,omitzero" nullable:"true"`
+	ServiceDisplayName      Nullable[string]            `json:"service_display_name,omitzero" nullable:"true"`
+	State                   OrganizationConnectionState `json:"state"`
 }
 
 type OrganizationConnections struct {
-	Items []OrganizationConnectionRow `json:"items,omitzero"`
+	Items []OrganizationConnectionRow `json:"items"`
 }
 
 type OrganizationMember struct {
-	AvatarUrl        *string `json:"avatar_url,omitzero"`
-	DisplayName      *string `json:"display_name,omitzero"`
-	Login            *string `json:"login,omitzero"`
-	Provider         *string `json:"provider,omitzero"`
-	ProviderHost     *string `json:"provider_host,omitzero"`
-	ProviderObjectId *string `json:"provider_object_id,omitzero"`
-	Role             *string `json:"role,omitzero"`
-	Seat             *bool   `json:"seat,omitzero"`
+	AvatarUrl        Nullable[string]       `json:"avatar_url,omitzero" nullable:"true"`
+	DisplayName      Nullable[string]       `json:"display_name,omitzero" nullable:"true"`
+	Login            string                 `json:"login"`
+	Provider         string                 `json:"provider"`
+	ProviderHost     string                 `json:"provider_host"`
+	ProviderObjectId string                 `json:"provider_object_id"`
+	Role             OrganizationMemberRole `json:"role"`
+	Seat             bool                   `json:"seat"`
 }
 
 type OrganizationMemberPage struct {
-	Items      []OrganizationMember `json:"items,omitzero"`
-	NextCursor *string              `json:"next_cursor,omitzero"`
+	Items      []OrganizationMember `json:"items"`
+	NextCursor Nullable[string]     `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type OrganizationRule struct {
-	BlocksMerge *bool    `json:"blocks_merge,omitzero"`
+	BlocksMerge bool     `json:"blocks_merge"`
 	Languages   []string `json:"languages,omitzero"`
-	Markdown    *string  `json:"markdown,omitzero"`
-	Name        *string  `json:"name,omitzero"`
-	PathGlobs   []string `json:"path_globs,omitzero"`
-	Revision    *int64   `json:"revision,omitzero"`
+	Markdown    string   `json:"markdown"`
+	Name        string   `json:"name"`
+	PathGlobs   []string `json:"path_globs"`
+	Revision    int64    `json:"revision"`
 }
 
 type OrganizationRuleEntry struct {
-	BlocksMerge *bool    `json:"blocks_merge,omitzero"`
-	Languages   []string `json:"languages,omitzero"`
-	Markdown    *string  `json:"markdown,omitzero"`
-	Name        *string  `json:"name,omitzero"`
-	PathGlobs   []string `json:"path_globs,omitzero"`
-	Revision    *int64   `json:"revision,omitzero"`
-	ShadowedBy  *string  `json:"shadowed_by,omitzero"`
+	BlocksMerge bool             `json:"blocks_merge"`
+	Languages   []string         `json:"languages,omitzero"`
+	Markdown    string           `json:"markdown"`
+	Name        string           `json:"name"`
+	PathGlobs   []string         `json:"path_globs"`
+	Revision    int64            `json:"revision"`
+	ShadowedBy  Nullable[string] `json:"shadowed_by,omitzero" nullable:"true"`
 }
 
 type OrganizationRulePage struct {
-	Items      []OrganizationRuleEntry `json:"items,omitzero"`
-	NextCursor *string                 `json:"next_cursor,omitzero"`
+	Items      []OrganizationRuleEntry `json:"items"`
+	NextCursor Nullable[string]        `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type OrganizationSetupStatus struct {
-	Gaps                      []SetupGap `json:"gaps,omitzero"`
-	GithubAppInstallUrl       *string    `json:"github_app_install_url,omitzero"`
-	GithubRepositoryAccessUrl *string    `json:"github_repository_access_url,omitzero"`
+	Gaps                      []SetupGap       `json:"gaps"`
+	GithubAppInstallUrl       Nullable[string] `json:"github_app_install_url,omitzero" nullable:"true"`
+	GithubRepositoryAccessUrl Nullable[string] `json:"github_repository_access_url,omitzero" nullable:"true"`
 }
 
 type OrganizationSource struct {
-	Host         *string `json:"host,omitzero"`
-	NamespaceUrl *string `json:"namespace_url,omitzero"`
-	Provider     *string `json:"provider,omitzero"`
+	Host         string           `json:"host"`
+	NamespaceUrl Nullable[string] `json:"namespace_url,omitzero" nullable:"true"`
+	Provider     string           `json:"provider"`
 }
 
 type OrganizationSsoStatus struct {
-	Configured          *bool   `json:"configured,omitzero"`
-	ProviderDisplayName *string `json:"provider_display_name,omitzero"`
-	Required            *bool   `json:"required,omitzero"`
+	Configured          bool             `json:"configured"`
+	ProviderDisplayName Nullable[string] `json:"provider_display_name,omitzero" nullable:"true"`
+	Required            bool             `json:"required"`
 }
 
 type OrganizationSummary struct {
-	AvatarUrl *string                     `json:"avatar_url,omitzero"`
-	Billing   *OrganizationSummaryBilling `json:"billing,omitzero"`
-	Id        *string                     `json:"id,omitzero"`
-	Login     *string                     `json:"login,omitzero"`
-	Name      *string                     `json:"name,omitzero"`
+	AvatarUrl Nullable[string]                     `json:"avatar_url,omitzero" nullable:"true"`
+	Billing   Nullable[OrganizationSummaryBilling] `json:"billing,omitzero" nullable:"true"`
+	Id        string                               `json:"id"`
+	Login     string                               `json:"login"`
+	Name      string                               `json:"name"`
 }
 
 type OrganizationSummaryBilling struct {
-	CreditBalanceMicrocredits *int64  `json:"credit_balance_microcredits,omitzero"`
-	Plan                      *string `json:"plan,omitzero"`
-	SeatsAvailable            *int64  `json:"seats_available,omitzero"`
-	SeatsUsed                 *int64  `json:"seats_used,omitzero"`
+	CreditBalanceMicrocredits int64  `json:"credit_balance_microcredits"`
+	Plan                      string `json:"plan"`
+	SeatsAvailable            int64  `json:"seats_available"`
+	SeatsUsed                 int64  `json:"seats_used"`
 }
 
 type PassProjection struct {
-	ModelBinding *string `json:"model_binding,omitzero"`
-	Name         *string `json:"name,omitzero"`
+	ModelBinding string `json:"model_binding"`
+	Name         string `json:"name"`
 }
 
 type PatchReviewRequest struct {
-	BaseCommitSha    *string  `json:"base_commit_sha,omitzero"`
-	Patch            *string  `json:"patch,omitzero"`
-	TriggerSource    *string  `json:"trigger_source,omitzero"`
-	VerifyFindingIds []string `json:"verify_finding_ids,omitzero"`
+	BaseCommitSha    string                       `json:"base_commit_sha"`
+	Patch            string                       `json:"patch"`
+	TriggerSource    Nullable[PatchTriggerSource] `json:"trigger_source,omitzero" nullable:"true"`
+	VerifyFindingIds []string                     `json:"verify_finding_ids,omitzero"`
 }
 
 type PatchReviewResponse struct {
-	Existing    *bool               `json:"existing,omitzero"`
-	PatchDigest *string             `json:"patch_digest,omitzero"`
-	ReviewId    *string             `json:"review_id,omitzero"`
-	Verify      []PatchVerification `json:"verify,omitzero"`
+	Existing    bool                `json:"existing"`
+	PatchDigest string              `json:"patch_digest"`
+	ReviewId    string              `json:"review_id"`
+	Verify      []PatchVerification `json:"verify"`
 }
 
 type PatchVerification struct {
-	FindingId *string `json:"finding_id,omitzero"`
-	Iteration *int64  `json:"iteration,omitzero"`
+	FindingId string `json:"finding_id"`
+	Iteration int64  `json:"iteration"`
 }
 
 type PersonalNotificationChannels struct {
-	EMAIL *PersonalNotificationChoice `json:"EMAIL,omitzero"`
-	INBOX *PersonalNotificationChoice `json:"INBOX,omitzero"`
+	EMAIL PersonalNotificationChoice `json:"EMAIL"`
+	INBOX PersonalNotificationChoice `json:"INBOX"`
 }
 
 type PersonalNotificationChoice struct {
-	Available *bool `json:"available,omitzero"`
-	Default   *bool `json:"default,omitzero"`
-	Enabled   *bool `json:"enabled,omitzero"`
-	Override  *bool `json:"override,omitzero"`
+	Available bool           `json:"available"`
+	Default   bool           `json:"default"`
+	Enabled   bool           `json:"enabled"`
+	Override  Nullable[bool] `json:"override" nullable:"true"`
 }
 
 type PersonalNotificationEmail struct {
-	Address   *string  `json:"address,omitzero"`
-	Addresses []string `json:"addresses,omitzero"`
-	Routed    *bool    `json:"routed,omitzero"`
+	Address   Nullable[string] `json:"address" nullable:"true"`
+	Addresses []string         `json:"addresses"`
+	Routed    bool             `json:"routed"`
 }
 
 type PersonalNotificationEmailPatch struct {
-	Email *string `json:"email,omitzero"`
+	Email Nullable[string] `json:"email" nullable:"true"`
+}
+
+type PersonalNotificationPatchChange struct {
+	Change NotificationChoiceChange `json:"change"`
 }
 
 type PersonalNotificationRevision struct {
-	Revision *string `json:"revision,omitzero"`
+	Revision string `json:"revision"`
 }
 
 type PersonalNotificationSettings struct {
-	Choices  json.RawMessage            `json:"choices,omitzero"`
-	Email    *PersonalNotificationEmail `json:"email,omitzero"`
-	Revision *string                    `json:"revision,omitzero"`
+	Choices  map[string]PersonalNotificationChannels `json:"choices"`
+	Email    PersonalNotificationEmail               `json:"email"`
+	Revision string                                  `json:"revision"`
 }
 
 type PersonalNotifications struct {
-	AnnouncementsAvailable *bool   `json:"announcements_available,omitzero"`
-	ProductAnnouncements   *bool   `json:"product_announcements,omitzero"`
-	Wording                *string `json:"wording,omitzero"`
-	WordingVersion         *int64  `json:"wording_version,omitzero"`
+	AnnouncementsAvailable bool   `json:"announcements_available"`
+	ProductAnnouncements   bool   `json:"product_announcements"`
+	Wording                string `json:"wording"`
+	WordingVersion         int64  `json:"wording_version"`
 }
 
 type PersonalNotificationsUpdate struct {
-	ProductAnnouncements *bool  `json:"product_announcements,omitzero"`
-	WordingVersion       *int64 `json:"wording_version,omitzero"`
+	ProductAnnouncements bool  `json:"product_announcements"`
+	WordingVersion       int64 `json:"wording_version"`
 }
 
 type PersonalSubscription struct {
-	Kinds       []string `json:"kinds,omitzero"`
-	Level       *string  `json:"level,omitzero"`
-	Revision    *string  `json:"revision,omitzero"`
-	Subject     *string  `json:"subject,omitzero"`
-	SubjectId   *string  `json:"subject_id,omitzero"`
-	SubjectKind *string  `json:"subject_kind,omitzero"`
+	Kinds       []string                `json:"kinds"`
+	Level       NotificationWatchLevel  `json:"level"`
+	Revision    string                  `json:"revision"`
+	Subject     string                  `json:"subject"`
+	SubjectId   string                  `json:"subject_id"`
+	SubjectKind NotificationSubjectKind `json:"subject_kind"`
 }
 
 type PersonalSubscriptionPage struct {
-	Items      []PersonalSubscription `json:"items,omitzero"`
-	NextCursor *string                `json:"next_cursor,omitzero"`
+	Items      []PersonalSubscription `json:"items"`
+	NextCursor Nullable[string]       `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type PersonalSubscriptionProblem struct {
-	Detail *string `json:"detail,omitzero"`
-	Status *int64  `json:"status,omitzero"`
-	Title  *string `json:"title,omitzero"`
-	Type   *string `json:"type,omitzero"`
+	Detail string `json:"detail"`
+	Status int64  `json:"status"`
+	Title  string `json:"title"`
+	Type   string `json:"type"`
 }
 
 type PersonalSubscriptionUpdate struct {
-	Level *string `json:"level,omitzero"`
+	Level PersonalSubscriptionLevel `json:"level"`
 }
 
 type PlanProjection struct {
-	Assessments        []AssessmentProjection `json:"assessments,omitzero"`
-	BaseSha            *string                `json:"base_sha,omitzero"`
-	ChangeDigestSha256 *string                `json:"change_digest_sha256,omitzero"`
-	FallbackCauses     []string               `json:"fallback_causes,omitzero"`
-	Files              []FileProjection       `json:"files,omitzero"`
-	HeadSha            *string                `json:"head_sha,omitzero"`
-	RepositoryId       *string                `json:"repository_id,omitzero"`
+	Assessments        []AssessmentProjection `json:"assessments"`
+	BaseSha            string                 `json:"base_sha"`
+	ChangeDigestSha256 string                 `json:"change_digest_sha256"`
+	FallbackCauses     []string               `json:"fallback_causes"`
+	Files              []FileProjection       `json:"files"`
+	HeadSha            string                 `json:"head_sha"`
+	RepositoryId       string                 `json:"repository_id"`
 }
 
 type PopulationReport struct {
-	Outcome  *string `json:"outcome,omitzero"`
-	Resource *string `json:"resource,omitzero"`
+	Outcome  Population `json:"outcome"`
+	Resource string     `json:"resource"`
 }
 
 type PostgresCatalogBindingPage struct {
-	Items      []RevisionedPostgresCatalogBinding `json:"items,omitzero"`
-	NextCursor *string                            `json:"next_cursor,omitzero"`
+	Items      []RevisionedPostgresCatalogBinding `json:"items"`
+	NextCursor Nullable[string]                   `json:"next_cursor,omitzero" nullable:"true"`
+}
+
+type PostgresCatalogBindingUploadPending struct {
+	ObservedAt string `json:"observed_at"`
+}
+
+type PostgresCatalogBindingUploadRefused struct {
+	ObservedAt string `json:"observed_at"`
+	Reason     string `json:"reason"`
+}
+
+type PostgresCatalogBindingUploadRegistered struct {
+	ObservedAt   string `json:"observed_at"`
+	RegisteredAt string `json:"registered_at"`
 }
 
 type PostgresCatalogConnectionDemand struct {
-	After  *int64 `json:"after,omitzero"`
-	Before *int64 `json:"before,omitzero"`
+	After  int64 `json:"after"`
+	Before int64 `json:"before"`
 }
 
 type Problem struct {
-	Code   *string `json:"code,omitzero"`
-	Detail *string `json:"detail,omitzero"`
-	Status *int64  `json:"status,omitzero"`
-	Title  *string `json:"title,omitzero"`
-	Type   *string `json:"type,omitzero"`
+	Code   *string          `json:"code,omitzero"`
+	Detail Nullable[string] `json:"detail,omitzero" nullable:"true"`
+	Status int64            `json:"status"`
+	Title  string           `json:"title"`
+	Type   *string          `json:"type,omitzero"`
 }
 
 type ProposeChange struct {
 	CitedFiles       []ConfigurationChangeCitedFile `json:"cited_files,omitzero"`
-	ExpectedRevision *string                        `json:"expected_revision,omitzero"`
-	Input            json.RawMessage                `json:"input,omitzero"`
-	Operation        *string                        `json:"operation,omitzero"`
-	Parameters       json.RawMessage                `json:"parameters,omitzero"`
-	RequestId        *string                        `json:"request_id,omitzero"`
+	ExpectedRevision Nullable[string]               `json:"expected_revision,omitzero" nullable:"true"`
+	Input            json.RawMessage                `json:"input,omitzero" nullable:"true"`
+	Operation        string                         `json:"operation"`
+	Parameters       map[string]string              `json:"parameters,omitzero"`
+	RequestId        string                         `json:"request_id"`
 }
 
 type Prose struct {
-	Headline     *string  `json:"headline,omitzero"`
-	NotablePaths []string `json:"notable_paths,omitzero"`
-	Paragraphs   []string `json:"paragraphs,omitzero"`
+	Headline     string   `json:"headline"`
+	NotablePaths []string `json:"notable_paths"`
+	Paragraphs   []string `json:"paragraphs"`
 }
 
 type ProviderWait struct {
-	Reason *string `json:"reason,omitzero"`
-	Until  *string `json:"until,omitzero"`
+	Reason ProviderWaitReason `json:"reason"`
+	Until  string             `json:"until"`
 }
 
 type PullRequestMergeGate struct {
-	AssessmentCount         *int64  `json:"assessment_count,omitzero"`
-	BlockingSeverity        *string `json:"blocking_severity,omitzero"`
-	BypassedAt              *string `json:"bypassed_at,omitzero"`
-	CoverageDigest          *string `json:"coverage_digest,omitzero"`
-	DecidedAt               *string `json:"decided_at,omitzero"`
-	Decision                *string `json:"decision,omitzero"`
-	FindingCount            *int64  `json:"finding_count,omitzero"`
-	HeadSha                 *string `json:"head_sha,omitzero"`
-	Id                      *string `json:"id,omitzero"`
-	MergeCommitSha          *string `json:"merge_commit_sha,omitzero"`
-	MergedByGithubUserId    *int64  `json:"merged_by_github_user_id,omitzero"`
-	MergedByLogin           *string `json:"merged_by_login,omitzero"`
-	MergedByName            *string `json:"merged_by_name,omitzero"`
-	MergedPullRequestNumber *int64  `json:"merged_pull_request_number,omitzero"`
-	PolicyVersion           *string `json:"policy_version,omitzero"`
-	PullRequestNumber       *int64  `json:"pull_request_number,omitzero"`
-	ReasonCode              *string `json:"reason_code,omitzero"`
-	ReviewId                *string `json:"review_id,omitzero"`
-	SeverityApplied         *string `json:"severity_applied,omitzero"`
-	Status                  *string `json:"status,omitzero"`
+	AssessmentCount         Nullable[int64]   `json:"assessment_count,omitzero" nullable:"true"`
+	BlockingSeverity        string            `json:"blocking_severity"`
+	BypassedAt              Nullable[string]  `json:"bypassed_at,omitzero" nullable:"true"`
+	CoverageDigest          Nullable[string]  `json:"coverage_digest,omitzero" nullable:"true"`
+	DecidedAt               Nullable[string]  `json:"decided_at,omitzero" nullable:"true"`
+	Decision                Nullable[Outcome] `json:"decision,omitzero" nullable:"true"`
+	FindingCount            Nullable[int64]   `json:"finding_count,omitzero" nullable:"true"`
+	HeadSha                 string            `json:"head_sha"`
+	Id                      string            `json:"id"`
+	MergeCommitSha          Nullable[string]  `json:"merge_commit_sha,omitzero" nullable:"true"`
+	MergedByGithubUserId    Nullable[int64]   `json:"merged_by_github_user_id,omitzero" nullable:"true"`
+	MergedByLogin           Nullable[string]  `json:"merged_by_login,omitzero" nullable:"true"`
+	MergedByName            Nullable[string]  `json:"merged_by_name,omitzero" nullable:"true"`
+	MergedPullRequestNumber Nullable[int64]   `json:"merged_pull_request_number,omitzero" nullable:"true"`
+	PolicyVersion           string            `json:"policy_version"`
+	PullRequestNumber       int64             `json:"pull_request_number"`
+	ReasonCode              Nullable[string]  `json:"reason_code,omitzero" nullable:"true"`
+	ReviewId                Nullable[string]  `json:"review_id,omitzero" nullable:"true"`
+	SeverityApplied         Nullable[string]  `json:"severity_applied,omitzero" nullable:"true"`
+	Status                  GateStatus        `json:"status"`
 }
 
 type RecheckList struct {
-	Rechecks []RecheckResult `json:"rechecks,omitzero"`
+	Rechecks []RecheckResult `json:"rechecks"`
 }
 
 type RecheckRecord struct {
-	Id   *string `json:"id,omitzero"`
-	Kind *string `json:"kind,omitzero"`
+	Id   string            `json:"id"`
+	Kind RecheckRecordKind `json:"kind"`
 }
 
 type RecheckRequest struct {
-	CommitSha *string `json:"commit_sha,omitzero"`
-	Id        *string `json:"id,omitzero"`
-	Subject   *string `json:"subject,omitzero"`
+	CommitSha Nullable[string] `json:"commit_sha,omitzero" nullable:"true"`
+	Id        string           `json:"id"`
+	Subject   RecheckSubject   `json:"subject"`
 }
 
 type RecheckResult struct {
-	CommitSha *string        `json:"commit_sha,omitzero"`
-	Outcome   *string        `json:"outcome,omitzero"`
-	Reason    *string        `json:"reason,omitzero"`
-	Record    *RecheckRecord `json:"record,omitzero"`
-	StartedAt *string        `json:"started_at,omitzero"`
-	Subject   *string        `json:"subject,omitzero"`
-	SubjectId *string        `json:"subject_id,omitzero"`
+	CommitSha string                  `json:"commit_sha"`
+	Outcome   RecheckOutcome          `json:"outcome"`
+	Reason    Nullable[string]        `json:"reason,omitzero" nullable:"true"`
+	Record    Nullable[RecheckRecord] `json:"record,omitzero" nullable:"true"`
+	StartedAt string                  `json:"started_at"`
+	Subject   RecheckSubject          `json:"subject"`
+	SubjectId string                  `json:"subject_id"`
 }
 
 type RecordedCommentGuidance struct {
-	Source *CommentGuidanceSource `json:"source,omitzero"`
+	Source Nullable[CommentGuidanceSource] `json:"source,omitzero" nullable:"true"`
 }
 
 type RefreshView struct {
-	DecidedBy         *string `json:"decided_by,omitzero"`
-	Mode              *string `json:"mode,omitzero"`
-	Reason            *string `json:"reason,omitzero"`
-	RefreshesReviewId *string `json:"refreshes_review_id,omitzero"`
+	DecidedBy         Nullable[string] `json:"decided_by,omitzero" nullable:"true"`
+	Mode              string           `json:"mode"`
+	Reason            Nullable[string] `json:"reason,omitzero" nullable:"true"`
+	RefreshesReviewId Nullable[string] `json:"refreshes_review_id,omitzero" nullable:"true"`
 }
 
 type RefusedEnvironment struct {
-	DisplayName *string `json:"display_name,omitzero"`
-	ExternalKey *string `json:"external_key,omitzero"`
-	Id          *string `json:"id,omitzero"`
-	Status      *string `json:"status,omitzero"`
+	DisplayName string `json:"display_name"`
+	ExternalKey string `json:"external_key"`
+	Id          string `json:"id"`
+	Status      string `json:"status"`
 }
 
 type RelatedReview struct {
-	CreatedAt     *string `json:"created_at,omitzero"`
-	HeadCommitSha *string `json:"head_commit_sha,omitzero"`
-	PublicKey     *string `json:"public_key,omitzero"`
-	Relation      *string `json:"relation,omitzero"`
-	ReviewId      *string `json:"review_id,omitzero"`
-	RunNumber     *int64  `json:"run_number,omitzero"`
-	Status        *string `json:"status,omitzero"`
+	CreatedAt     string           `json:"created_at"`
+	HeadCommitSha Nullable[string] `json:"head_commit_sha,omitzero" nullable:"true"`
+	PublicKey     string           `json:"public_key"`
+	Relation      string           `json:"relation"`
+	ReviewId      string           `json:"review_id"`
+	RunNumber     Nullable[int64]  `json:"run_number,omitzero" nullable:"true"`
+	Status        string           `json:"status"`
 }
 
 type RepositoryAddress struct {
-	FullName     *string `json:"full_name,omitzero"`
-	Host         *string `json:"host,omitzero"`
-	ObjectId     *string `json:"object_id,omitzero"`
-	Permalink    *string `json:"permalink,omitzero"`
-	Provider     *string `json:"provider,omitzero"`
-	ProviderUrl  *string `json:"provider_url,omitzero"`
-	RepositoryId *string `json:"repository_id,omitzero"`
+	FullName     string           `json:"full_name"`
+	Host         string           `json:"host"`
+	ObjectId     string           `json:"object_id"`
+	Permalink    string           `json:"permalink"`
+	Provider     string           `json:"provider"`
+	ProviderUrl  Nullable[string] `json:"provider_url,omitzero" nullable:"true"`
+	RepositoryId string           `json:"repository_id"`
 }
 
 type RepositoryCluster struct {
-	Archived  *bool                     `json:"archived,omitzero"`
-	Id        *string                   `json:"id,omitzero"`
-	Members   []RepositoryClusterMember `json:"members,omitzero"`
-	Name      *string                   `json:"name,omitzero"`
-	Revision  *int64                    `json:"revision,omitzero"`
-	UpdatedAt *string                   `json:"updated_at,omitzero"`
+	Archived  bool                      `json:"archived"`
+	Id        string                    `json:"id"`
+	Members   []RepositoryClusterMember `json:"members"`
+	Name      string                    `json:"name"`
+	Revision  int64                     `json:"revision"`
+	UpdatedAt string                    `json:"updated_at"`
 }
 
 type RepositoryClusterMember struct {
-	RepositoryId *string `json:"repository_id,omitzero"`
-	Role         *string `json:"role,omitzero"`
+	RepositoryId string                `json:"repository_id"`
+	Role         RepositoryClusterRole `json:"role"`
 }
 
 type RepositoryClusterPage struct {
-	Items      []RepositoryCluster `json:"items,omitzero"`
-	NextCursor *string             `json:"next_cursor,omitzero"`
+	Items      []RepositoryCluster `json:"items"`
+	NextCursor Nullable[string]    `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type RepositoryConfigurationOverrides struct {
-	Items      json.RawMessage `json:"items,omitzero"`
-	NextCursor *string         `json:"next_cursor,omitzero"`
+	Items      RepositoryOverrideItems `json:"items"`
+	NextCursor Nullable[string]        `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type RepositoryFileDiagnostic struct {
-	Key    *string `json:"key,omitzero"`
-	Line   *int64  `json:"line,omitzero"`
-	Reason *string `json:"reason,omitzero"`
+	Key    string          `json:"key"`
+	Line   Nullable[int64] `json:"line,omitzero" nullable:"true"`
+	Reason string          `json:"reason"`
 }
 
 type RepositoryFileValidation struct {
-	Notices []RepositoryFileDiagnostic `json:"notices,omitzero"`
-	Status  *string                    `json:"status,omitzero"`
+	Notices []RepositoryFileDiagnostic `json:"notices"`
+	Status  ConfigurationStatus        `json:"status"`
 }
 
 type RepositoryFileValidationProblem struct {
-	Detail  *string                    `json:"detail,omitzero"`
-	Errors  []RepositoryFileDiagnostic `json:"errors,omitzero"`
-	Notices []RepositoryFileDiagnostic `json:"notices,omitzero"`
-	Status  *int64                     `json:"status,omitzero"`
-	Title   *string                    `json:"title,omitzero"`
-	Type    *string                    `json:"type,omitzero"`
+	Detail  string                     `json:"detail"`
+	Errors  []RepositoryFileDiagnostic `json:"errors"`
+	Notices []RepositoryFileDiagnostic `json:"notices"`
+	Status  int64                      `json:"status"`
+	Title   string                     `json:"title"`
 }
 
 type RepositoryGuidance struct {
-	AdditionalPrompt *string      `json:"additional_prompt,omitzero"`
-	RepositoryId     *string      `json:"repository_id,omitzero"`
-	Rules            []StoredRule `json:"rules,omitzero"`
+	AdditionalPrompt Nullable[string] `json:"additional_prompt,omitzero" nullable:"true"`
+	RepositoryId     string           `json:"repository_id"`
+	Rules            []StoredRule     `json:"rules,omitzero"`
 }
 
 type RepositoryListItem struct {
-	Enabled            *bool           `json:"enabled,omitzero"`
-	FileOverridesKnown *bool           `json:"file_overrides_known,omitzero"`
-	FullName           *string         `json:"full_name,omitzero"`
-	Overrides          json.RawMessage `json:"overrides,omitzero"`
-	RepositoryId       *string         `json:"repository_id,omitzero"`
+	Enabled            bool                                `json:"enabled"`
+	FileOverridesKnown bool                                `json:"file_overrides_known"`
+	FullName           string                              `json:"full_name"`
+	Overrides          map[string]RepositoryOverrideSource `json:"overrides"`
+	RepositoryId       string                              `json:"repository_id"`
 }
 
 type RepositoryListPage struct {
-	Items      []RepositoryListItem `json:"items,omitzero"`
-	NextCursor *string              `json:"next_cursor,omitzero"`
+	Items      []RepositoryListItem `json:"items"`
+	NextCursor Nullable[string]     `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type RepositoryName struct {
-	FullName *string `json:"full_name,omitzero"`
-	Id       *string `json:"id,omitzero"`
+	FullName string `json:"full_name"`
+	Id       string `json:"id"`
 }
 
 type RepositoryNames struct {
-	Repositories []RepositoryName `json:"repositories,omitzero"`
+	Repositories []RepositoryName `json:"repositories"`
 }
 
 type RepositoryOverrideFileSource struct {
-	CommitSha *string `json:"commit_sha,omitzero"`
-	Line      *int64  `json:"line,omitzero"`
-	Path      *string `json:"path,omitzero"`
+	CommitSha string `json:"commit_sha"`
+	Line      int64  `json:"line"`
+	Path      string `json:"path"`
 }
 
 type RepositoryOverrideGroup struct {
-	Count        *int64                   `json:"count,omitzero"`
-	Key          *string                  `json:"key,omitzero"`
-	Repositories []RepositoryOverrideItem `json:"repositories,omitzero"`
+	Count        int64                    `json:"count"`
+	Key          string                   `json:"key"`
+	Repositories []RepositoryOverrideItem `json:"repositories"`
 }
 
 type RepositoryOverrideItem struct {
-	FileSource   *RepositoryOverrideFileSource `json:"file_source,omitzero"`
-	FullName     *string                       `json:"full_name,omitzero"`
-	RepositoryId *string                       `json:"repository_id,omitzero"`
-	Source       *string                       `json:"source,omitzero"`
+	FileSource   Nullable[RepositoryOverrideFileSource] `json:"file_source,omitzero" nullable:"true"`
+	FullName     string                                 `json:"full_name"`
+	RepositoryId string                                 `json:"repository_id"`
+	Source       RepositoryOverrideSource               `json:"source"`
 }
 
 type RepositoryScanTicketAuthorization struct {
-	Authorization *ScanTicketAuthorization `json:"authorization,omitzero"`
-	RepositoryId  *string                  `json:"repository_id,omitzero"`
+	Authorization Nullable[ScanTicketAuthorization] `json:"authorization,omitzero" nullable:"true"`
+	RepositoryId  string                            `json:"repository_id"`
 }
 
 type RequestIdConflictProblem struct {
-	Detail *string `json:"detail,omitzero"`
-	Status *int64  `json:"status,omitzero"`
-	Title  *string `json:"title,omitzero"`
-	Type   *string `json:"type,omitzero"`
+	Detail string `json:"detail"`
+	Title  string `json:"title"`
 }
 
 type RerunResponse struct {
-	PublicKey         *string `json:"public_key,omitzero"`
-	PullRequestNumber *int64  `json:"pull_request_number,omitzero"`
-	RepositoryName    *string `json:"repository_name,omitzero"`
-	ReviewId          *string `json:"review_id,omitzero"`
-	RunNumber         *int64  `json:"run_number,omitzero"`
+	PublicKey         string           `json:"public_key"`
+	PullRequestNumber Nullable[int64]  `json:"pull_request_number,omitzero" nullable:"true"`
+	RepositoryName    Nullable[string] `json:"repository_name,omitzero" nullable:"true"`
+	ReviewId          string           `json:"review_id"`
+	RunNumber         Nullable[int64]  `json:"run_number,omitzero" nullable:"true"`
 }
 
 type ReviewActions struct {
-	PrepareKianSessionTarget *bool   `json:"prepare_kian_session_target,omitzero"`
-	PromoteFindings          *bool   `json:"promote_findings,omitzero"`
-	Publish                  *bool   `json:"publish,omitzero"`
-	Rerun                    *bool   `json:"rerun,omitzero"`
-	Stop                     *bool   `json:"stop,omitzero"`
-	UnavailableReason        *string `json:"unavailable_reason,omitzero"`
-	ValidateFindings         *bool   `json:"validate_findings,omitzero"`
+	PrepareKianSessionTarget *bool                          `json:"prepare_kian_session_target,omitzero"`
+	PromoteFindings          bool                           `json:"promote_findings"`
+	Publish                  bool                           `json:"publish"`
+	Rerun                    bool                           `json:"rerun"`
+	Stop                     bool                           `json:"stop"`
+	UnavailableReason        Nullable[ActionUnavailability] `json:"unavailable_reason,omitzero" nullable:"true"`
+	ValidateFindings         bool                           `json:"validate_findings"`
 }
 
 type ReviewCandidate struct {
-	HeadSha            *string `json:"head_sha,omitzero"`
-	PullRequestNumber  *int64  `json:"pull_request_number,omitzero"`
-	RepositoryFullName *string `json:"repository_full_name,omitzero"`
-	RepositoryId       *string `json:"repository_id,omitzero"`
-	Title              *string `json:"title,omitzero"`
+	HeadSha            string `json:"head_sha"`
+	PullRequestNumber  int64  `json:"pull_request_number"`
+	RepositoryFullName string `json:"repository_full_name"`
+	RepositoryId       string `json:"repository_id"`
+	Title              string `json:"title"`
 }
 
 type ReviewCandidates struct {
-	Items     []ReviewCandidate `json:"items,omitzero"`
-	Truncated *bool             `json:"truncated,omitzero"`
+	Items     []ReviewCandidate `json:"items"`
+	Truncated bool              `json:"truncated"`
 }
 
 type ReviewCostFunding struct {
-	FreeReviewMicrocredits   *int64 `json:"free_review_microcredits,omitzero"`
-	OrganizationMicrocredits *int64 `json:"organization_microcredits,omitzero"`
-	OwnKeyMicrocredits       *int64 `json:"own_key_microcredits,omitzero"`
-	PlanMicrocredits         *int64 `json:"plan_microcredits,omitzero"`
+	FreeReviewMicrocredits   int64           `json:"free_review_microcredits"`
+	OrganizationMicrocredits int64           `json:"organization_microcredits"`
+	OwnKeyMicrocredits       Nullable[int64] `json:"own_key_microcredits,omitzero" nullable:"true"`
+	PlanMicrocredits         int64           `json:"plan_microcredits"`
 }
 
 type ReviewDiffStats struct {
-	Additions *int64 `json:"additions,omitzero"`
-	Deletions *int64 `json:"deletions,omitzero"`
+	Additions int64 `json:"additions"`
+	Deletions int64 `json:"deletions"`
 }
 
 type ReviewFilters struct {
-	Authors      []AuthorChoice `json:"authors,omitzero"`
-	Environments []FilterChoice `json:"environments,omitzero"`
-	Repositories []FilterChoice `json:"repositories,omitzero"`
+	Authors      []AuthorChoice `json:"authors"`
+	Environments []FilterChoice `json:"environments"`
+	Repositories []FilterChoice `json:"repositories"`
 }
 
 type ReviewInvestigationCitation struct {
-	CollectionId *string `json:"collection_id,omitzero"`
-	Digest       *string `json:"digest,omitzero"`
-	RecordId     *string `json:"record_id,omitzero"`
-	Table        *string `json:"table,omitzero"`
+	CollectionId string `json:"collection_id"`
+	Digest       string `json:"digest"`
+	RecordId     string `json:"record_id"`
+	Table        string `json:"table"`
 }
 
 type ReviewInvestigationFinding struct {
-	Area            *string                       `json:"area,omitzero"`
-	AssessmentId    *string                       `json:"assessment_id,omitzero"`
-	Citations       []ReviewInvestigationCitation `json:"citations,omitzero"`
-	Detail          *string                       `json:"detail,omitzero"`
-	Requirement     *ReviewRequirementTarget      `json:"requirement,omitzero"`
-	SessionAnchor   *string                       `json:"session_anchor,omitzero"`
-	SessionTargetId *string                       `json:"session_target_id,omitzero"`
-	Source          *string                       `json:"source,omitzero"`
-	Title           *string                       `json:"title,omitzero"`
+	Area            string                            `json:"area"`
+	AssessmentId    string                            `json:"assessment_id"`
+	Citations       []ReviewInvestigationCitation     `json:"citations"`
+	Detail          string                            `json:"detail"`
+	Requirement     Nullable[ReviewRequirementTarget] `json:"requirement,omitzero" nullable:"true"`
+	SessionAnchor   Nullable[string]                  `json:"session_anchor,omitzero" nullable:"true"`
+	SessionTargetId Nullable[string]                  `json:"session_target_id,omitzero" nullable:"true"`
+	Source          Nullable[KianFindingSource]       `json:"source,omitzero" nullable:"true"`
+	Title           string                            `json:"title"`
 }
 
 type ReviewOpenItems struct {
-	AcceptedRiskCount            *int64                `json:"accepted_risk_count,omitzero"`
+	AcceptedRiskCount            int64                 `json:"accepted_risk_count"`
 	CiFailures                   []CiFailureLine       `json:"ci_failures,omitzero"`
 	CiFailuresOmitted            *int64                `json:"ci_failures_omitted,omitzero"`
 	CiRunsPending                *int64                `json:"ci_runs_pending,omitzero"`
 	CiRunsUnfinished             *int64                `json:"ci_runs_unfinished,omitzero"`
-	CurrentHeadProviderUpdatedAt *string               `json:"current_head_provider_updated_at,omitzero"`
-	CurrentHeadSha               *string               `json:"current_head_sha,omitzero"`
+	CurrentHeadProviderUpdatedAt Nullable[string]      `json:"current_head_provider_updated_at,omitzero" nullable:"true"`
+	CurrentHeadSha               Nullable[string]      `json:"current_head_sha,omitzero" nullable:"true"`
 	EarlierFindings              []EarlierOpenFinding  `json:"earlier_findings,omitzero"`
-	Environments                 []OpenItemEnvironment `json:"environments,omitzero"`
-	EvaluatedScopeKnown          *bool                 `json:"evaluated_scope_known,omitzero"`
-	HeadState                    *string               `json:"head_state,omitzero"`
-	IsLatestReview               *bool                 `json:"is_latest_review,omitzero"`
-	LatestReviewHeadSha          *string               `json:"latest_review_head_sha,omitzero"`
-	LatestReviewHeadState        *string               `json:"latest_review_head_state,omitzero"`
-	ObservedAt                   *string               `json:"observed_at,omitzero"`
-	OpenFindings                 *OpenFindingCounts    `json:"open_findings,omitzero"`
-	ReviewStatus                 *string               `json:"review_status,omitzero"`
-	ReviewedHeadSha              *string               `json:"reviewed_head_sha,omitzero"`
-	Threads                      json.RawMessage       `json:"threads,omitzero"`
+	Environments                 []OpenItemEnvironment `json:"environments"`
+	EvaluatedScopeKnown          bool                  `json:"evaluated_scope_known"`
+	HeadState                    OpenItemsHeadState    `json:"head_state"`
+	IsLatestReview               bool                  `json:"is_latest_review"`
+	LatestReviewHeadSha          Nullable[string]      `json:"latest_review_head_sha,omitzero" nullable:"true"`
+	LatestReviewHeadState        OpenItemsHeadState    `json:"latest_review_head_state"`
+	ObservedAt                   string                `json:"observed_at"`
+	OpenFindings                 OpenFindingCounts     `json:"open_findings"`
+	ReviewStatus                 OpenItemsReviewStatus `json:"review_status"`
+	ReviewedHeadSha              Nullable[string]      `json:"reviewed_head_sha,omitzero" nullable:"true"`
+	Threads                      OpenItemsThreads      `json:"threads"`
 }
 
 type ReviewPage struct {
-	AppliedQuery      *string         `json:"applied_query,omitzero"`
-	ExcludedCount     *int64          `json:"excluded_count,omitzero"`
-	ExcludedTruncated *bool           `json:"excluded_truncated,omitzero"`
-	Filters           *ReviewFilters  `json:"filters,omitzero"`
-	Items             []ReviewSummary `json:"items,omitzero"`
-	NextCursor        *string         `json:"next_cursor,omitzero"`
-	Truncated         *bool           `json:"truncated,omitzero"`
+	AppliedQuery      Nullable[string] `json:"applied_query,omitzero" nullable:"true"`
+	ExcludedCount     Nullable[int64]  `json:"excluded_count,omitzero" nullable:"true"`
+	ExcludedTruncated Nullable[bool]   `json:"excluded_truncated,omitzero" nullable:"true"`
+	Filters           ReviewFilters    `json:"filters"`
+	Items             []ReviewSummary  `json:"items"`
+	NextCursor        Nullable[string] `json:"next_cursor,omitzero" nullable:"true"`
+	Truncated         bool             `json:"truncated"`
 }
 
 type ReviewRequirementTarget struct {
-	DeliveryTargetId   *string `json:"delivery_target_id,omitzero"`
-	EnvironmentId      *string `json:"environment_id,omitzero"`
-	RepositoryFullName *string `json:"repository_full_name,omitzero"`
-	RepositoryName     *string `json:"repository_name,omitzero"`
+	DeliveryTargetId   string `json:"delivery_target_id"`
+	EnvironmentId      string `json:"environment_id"`
+	RepositoryFullName string `json:"repository_full_name"`
+	RepositoryName     string `json:"repository_name"`
+}
+
+type ReviewRoutingViewNotRecorded struct {
+}
+
+type ReviewRoutingViewUnsupported struct {
+	Version string `json:"version"`
+}
+
+type ReviewRoutingViewSupported struct {
+	Findings []RoutingFindingView `json:"findings"`
+	Plan     PlanProjection       `json:"plan"`
+	Version  string               `json:"version"`
 }
 
 type ReviewRulesApplied struct {
-	Rules                []RuleApplied `json:"rules,omitzero"`
-	UnreadGuidelineFiles *int64        `json:"unread_guideline_files,omitzero"`
+	Rules                []RuleApplied `json:"rules"`
+	UnreadGuidelineFiles int64         `json:"unread_guideline_files"`
 }
 
 type ReviewSummary struct {
-	AssessmentCount               *int64            `json:"assessment_count,omitzero"`
-	AuditMode                     *string           `json:"audit_mode,omitzero"`
-	ChangeUrl                     *string           `json:"change_url,omitzero"`
-	CompletedAt                   *string           `json:"completed_at,omitzero"`
-	CountedIncompleteCauses       []json.RawMessage `json:"counted_incomplete_causes,omitzero"`
-	CreatedAt                     *string           `json:"created_at,omitzero"`
-	CurrentHeadCommitSha          *string           `json:"current_head_commit_sha,omitzero"`
-	EnvironmentDisplayNames       []string          `json:"environment_display_names,omitzero"`
-	FindingCount                  *int64            `json:"finding_count,omitzero"`
-	HeadCommitSha                 *string           `json:"head_commit_sha,omitzero"`
-	HeadCommitUrl                 *string           `json:"head_commit_url,omitzero"`
-	Id                            *string           `json:"id,omitzero"`
-	IncompleteCauses              []string          `json:"incomplete_causes,omitzero"`
-	Kind                          *string           `json:"kind,omitzero"`
-	LineCounts                    *ReviewDiffStats  `json:"line_counts,omitzero"`
-	MergeGroupPullRequestNumbers  []int64           `json:"merge_group_pull_request_numbers,omitzero"`
-	ModelBudgetBounds             []string          `json:"model_budget_bounds,omitzero"`
-	PublicKey                     *string           `json:"public_key,omitzero"`
-	Publication                   *string           `json:"publication,omitzero"`
-	PublicationDetail             *string           `json:"publication_detail,omitzero"`
-	PullRequestAuthorAvatarUrl    *string           `json:"pull_request_author_avatar_url,omitzero"`
-	PullRequestAuthorGithubUserId *int64            `json:"pull_request_author_github_user_id,omitzero"`
-	PullRequestAuthorLogin        *string           `json:"pull_request_author_login,omitzero"`
-	PullRequestAuthorName         *string           `json:"pull_request_author_name,omitzero"`
-	PullRequestAuthorUrl          *string           `json:"pull_request_author_url,omitzero"`
-	PullRequestDraft              *bool             `json:"pull_request_draft,omitzero"`
-	PullRequestNumber             *int64            `json:"pull_request_number,omitzero"`
-	PullRequestState              *string           `json:"pull_request_state,omitzero"`
-	PullRequestTitle              *string           `json:"pull_request_title,omitzero"`
-	PullRequestUrl                *string           `json:"pull_request_url,omitzero"`
-	Refresh                       *RefreshView      `json:"refresh,omitzero"`
-	RepositoryFullName            *string           `json:"repository_full_name,omitzero"`
-	RepositoryId                  *string           `json:"repository_id,omitzero"`
-	RepositoryName                *string           `json:"repository_name,omitzero"`
-	RepositoryUrl                 *string           `json:"repository_url,omitzero"`
-	RequestedBy                   *ActorView        `json:"requested_by,omitzero"`
-	RunNumber                     *int64            `json:"run_number,omitzero"`
-	SourceProvider                *string           `json:"source_provider,omitzero"`
-	Status                        *string           `json:"status,omitzero"`
-	TriggerOrigin                 *string           `json:"trigger_origin,omitzero"`
+	AssessmentCount               int64                     `json:"assessment_count"`
+	AuditMode                     Nullable[string]          `json:"audit_mode,omitzero" nullable:"true"`
+	ChangeUrl                     Nullable[string]          `json:"change_url,omitzero" nullable:"true"`
+	CompletedAt                   Nullable[string]          `json:"completed_at,omitzero" nullable:"true"`
+	CountedIncompleteCauses       []CountedCause            `json:"counted_incomplete_causes,omitzero"`
+	CreatedAt                     string                    `json:"created_at"`
+	CurrentHeadCommitSha          Nullable[string]          `json:"current_head_commit_sha,omitzero" nullable:"true"`
+	EnvironmentDisplayNames       []string                  `json:"environment_display_names"`
+	FindingCount                  int64                     `json:"finding_count"`
+	HeadCommitSha                 Nullable[string]          `json:"head_commit_sha,omitzero" nullable:"true"`
+	HeadCommitUrl                 Nullable[string]          `json:"head_commit_url,omitzero" nullable:"true"`
+	Id                            string                    `json:"id"`
+	IncompleteCauses              []IncompleteCause         `json:"incomplete_causes,omitzero"`
+	Kind                          string                    `json:"kind"`
+	LineCounts                    Nullable[ReviewDiffStats] `json:"line_counts,omitzero" nullable:"true"`
+	MergeGroupPullRequestNumbers  []int64                   `json:"merge_group_pull_request_numbers,omitzero"`
+	ModelBudgetBounds             []ModelBudgetBound        `json:"model_budget_bounds,omitzero"`
+	PublicKey                     string                    `json:"public_key"`
+	Publication                   string                    `json:"publication"`
+	PublicationDetail             Nullable[string]          `json:"publication_detail,omitzero" nullable:"true"`
+	PullRequestAuthorAvatarUrl    Nullable[string]          `json:"pull_request_author_avatar_url,omitzero" nullable:"true"`
+	PullRequestAuthorGithubUserId Nullable[int64]           `json:"pull_request_author_github_user_id,omitzero" nullable:"true"`
+	PullRequestAuthorLogin        Nullable[string]          `json:"pull_request_author_login,omitzero" nullable:"true"`
+	PullRequestAuthorName         Nullable[string]          `json:"pull_request_author_name,omitzero" nullable:"true"`
+	PullRequestAuthorUrl          Nullable[string]          `json:"pull_request_author_url,omitzero" nullable:"true"`
+	PullRequestDraft              Nullable[bool]            `json:"pull_request_draft,omitzero" nullable:"true"`
+	PullRequestNumber             Nullable[int64]           `json:"pull_request_number,omitzero" nullable:"true"`
+	PullRequestState              Nullable[string]          `json:"pull_request_state,omitzero" nullable:"true"`
+	PullRequestTitle              Nullable[string]          `json:"pull_request_title,omitzero" nullable:"true"`
+	PullRequestUrl                Nullable[string]          `json:"pull_request_url,omitzero" nullable:"true"`
+	Refresh                       Nullable[RefreshView]     `json:"refresh,omitzero" nullable:"true"`
+	RepositoryFullName            Nullable[string]          `json:"repository_full_name,omitzero" nullable:"true"`
+	RepositoryId                  Nullable[string]          `json:"repository_id,omitzero" nullable:"true"`
+	RepositoryName                Nullable[string]          `json:"repository_name,omitzero" nullable:"true"`
+	RepositoryUrl                 Nullable[string]          `json:"repository_url,omitzero" nullable:"true"`
+	RequestedBy                   Nullable[ActorView]       `json:"requested_by,omitzero" nullable:"true"`
+	RunNumber                     Nullable[int64]           `json:"run_number,omitzero" nullable:"true"`
+	SourceProvider                Nullable[string]          `json:"source_provider,omitzero" nullable:"true"`
+	Status                        string                    `json:"status"`
+	TriggerOrigin                 string                    `json:"trigger_origin"`
 }
 
 type ReviewsExportRow struct {
-	BaseCommitSha      *string `json:"base_commit_sha,omitzero"`
-	CompletedAt        *string `json:"completed_at,omitzero"`
-	CreatedAt          *string `json:"created_at,omitzero"`
-	DatasetVersion     *int64  `json:"dataset_version,omitzero"`
-	GithubRepositoryId *int64  `json:"github_repository_id,omitzero"`
-	HeadCommitSha      *string `json:"head_commit_sha,omitzero"`
-	Kind               *string `json:"kind,omitzero"`
-	OrganizationId     *string `json:"organization_id,omitzero"`
-	PullRequestNumber  *int64  `json:"pull_request_number,omitzero"`
-	RepositoryFullName *string `json:"repository_full_name,omitzero"`
-	RepositoryId       *string `json:"repository_id,omitzero"`
-	ReviewId           *string `json:"review_id,omitzero"`
-	RunNumber          *int64  `json:"run_number,omitzero"`
-	Status             *string `json:"status,omitzero"`
-	TriggerOrigin      *string `json:"trigger_origin,omitzero"`
+	BaseCommitSha      Nullable[string]   `json:"base_commit_sha,omitzero" nullable:"true"`
+	CompletedAt        Nullable[string]   `json:"completed_at,omitzero" nullable:"true"`
+	CreatedAt          string             `json:"created_at"`
+	DatasetVersion     int64              `json:"dataset_version"`
+	GithubRepositoryId Nullable[int64]    `json:"github_repository_id,omitzero" nullable:"true"`
+	HeadCommitSha      Nullable[string]   `json:"head_commit_sha,omitzero" nullable:"true"`
+	Kind               ExportReviewKind   `json:"kind"`
+	OrganizationId     string             `json:"organization_id"`
+	PullRequestNumber  Nullable[int64]    `json:"pull_request_number,omitzero" nullable:"true"`
+	RepositoryFullName Nullable[string]   `json:"repository_full_name,omitzero" nullable:"true"`
+	RepositoryId       Nullable[string]   `json:"repository_id,omitzero" nullable:"true"`
+	ReviewId           string             `json:"review_id"`
+	RunNumber          Nullable[int64]    `json:"run_number,omitzero" nullable:"true"`
+	Status             ExportReviewStatus `json:"status"`
+	TriggerOrigin      string             `json:"trigger_origin"`
 }
 
 type RevisionedPostgresCatalogBinding struct {
-	Branch           *string                          `json:"branch,omitzero"`
-	ConnectionDemand *PostgresCatalogConnectionDemand `json:"connection_demand,omitzero"`
-	CreatedAt        *string                          `json:"created_at,omitzero"`
-	DefaultSchema    *string                          `json:"default_schema,omitzero"`
-	Id               *string                          `json:"id,omitzero"`
-	MigrationsPath   *string                          `json:"migrations_path,omitzero"`
-	NewestUpload     json.RawMessage                  `json:"newest_upload,omitzero"`
-	RepositoryId     *string                          `json:"repository_id,omitzero"`
-	RepositoryName   *string                          `json:"repository_name,omitzero"`
-	Revision         *string                          `json:"revision,omitzero"`
-	Transactional    *bool                            `json:"transactional,omitzero"`
-	WorkflowPath     *string                          `json:"workflow_path,omitzero"`
+	Branch           string                                    `json:"branch"`
+	ConnectionDemand Nullable[PostgresCatalogConnectionDemand] `json:"connection_demand,omitzero" nullable:"true"`
+	CreatedAt        string                                    `json:"created_at"`
+	DefaultSchema    Nullable[string]                          `json:"default_schema,omitzero" nullable:"true"`
+	Id               string                                    `json:"id"`
+	MigrationsPath   Nullable[string]                          `json:"migrations_path,omitzero" nullable:"true"`
+	NewestUpload     Nullable[PostgresCatalogBindingUpload]    `json:"newest_upload,omitzero" nullable:"true"`
+	RepositoryId     string                                    `json:"repository_id"`
+	RepositoryName   string                                    `json:"repository_name"`
+	Revision         string                                    `json:"revision"`
+	Transactional    bool                                      `json:"transactional"`
+	WorkflowPath     string                                    `json:"workflow_path"`
 }
 
 type RoutingFindingView struct {
-	FallbackCause       *string               `json:"fallback_cause,omitzero"`
-	FindingId           *string               `json:"finding_id,omitzero"`
-	FloorReason         *string               `json:"floor_reason,omitzero"`
-	InlineLimitExceeded *bool                 `json:"inline_limit_exceeded,omitzero"`
-	InlineReason        *string               `json:"inline_reason,omitzero"`
-	Placement           *string               `json:"placement,omitzero"`
-	Promotion           *FindingPromotionView `json:"promotion,omitzero"`
-	PublicationGroup    *string               `json:"publication_group,omitzero"`
-	ReasonCodes         []string              `json:"reason_codes,omitzero"`
-	Rule                *string               `json:"rule,omitzero"`
+	FallbackCause       Nullable[string]               `json:"fallback_cause,omitzero" nullable:"true"`
+	FindingId           string                         `json:"finding_id"`
+	FloorReason         Nullable[string]               `json:"floor_reason,omitzero" nullable:"true"`
+	InlineLimitExceeded bool                           `json:"inline_limit_exceeded"`
+	InlineReason        Nullable[string]               `json:"inline_reason,omitzero" nullable:"true"`
+	Placement           string                         `json:"placement"`
+	Promotion           Nullable[FindingPromotionView] `json:"promotion,omitzero" nullable:"true"`
+	PublicationGroup    Nullable[string]               `json:"publication_group,omitzero" nullable:"true"`
+	ReasonCodes         []string                       `json:"reason_codes"`
+	Rule                string                         `json:"rule"`
 }
 
 type RuleApplied struct {
-	AppliesTo   *string           `json:"applies_to,omitzero"`
-	File        *RulePinnedFile   `json:"file,omitzero"`
-	Name        *string           `json:"name,omitzero"`
-	Owner       *string           `json:"owner,omitzero"`
-	Revision    *int64            `json:"revision,omitzero"`
-	Skipped     *string           `json:"skipped,omitzero"`
-	SourceLines []RuleCheckedLine `json:"source_lines,omitzero"`
+	AppliesTo   Nullable[string]         `json:"applies_to,omitzero" nullable:"true"`
+	File        Nullable[RulePinnedFile] `json:"file,omitzero" nullable:"true"`
+	Name        string                   `json:"name"`
+	Owner       RuleOwner                `json:"owner"`
+	Revision    Nullable[int64]          `json:"revision,omitzero" nullable:"true"`
+	Skipped     Nullable[string]         `json:"skipped,omitzero" nullable:"true"`
+	SourceLines []RuleCheckedLine        `json:"source_lines,omitzero"`
 }
 
 type RuleCheckedLine struct {
-	Line *int64  `json:"line,omitzero"`
-	Path *string `json:"path,omitzero"`
+	Line int64  `json:"line"`
+	Path string `json:"path"`
 }
 
 type RulePinnedFile struct {
-	CommitSha *string `json:"commit_sha,omitzero"`
-	Line      *int64  `json:"line,omitzero"`
-	Path      *string `json:"path,omitzero"`
+	CommitSha string          `json:"commit_sha"`
+	Line      Nullable[int64] `json:"line,omitzero" nullable:"true"`
+	Path      string          `json:"path"`
+}
+
+type RunNowRefusalViewTriggerDisabled struct {
+}
+
+type RunNowRefusalViewRepositoryDisabled struct {
+}
+
+type RunNowRefusalViewNoLinkedEnvironment struct {
+}
+
+type RunNowRefusalViewEnvironmentReviewsOff struct {
+	Environment RefusedEnvironment `json:"environment"`
+}
+
+type RunNowRefusalViewEnvironmentNotReady struct {
+	Environment  RefusedEnvironment `json:"environment"`
+	StatusDetail Nullable[string]   `json:"status_detail,omitzero" nullable:"true"`
+}
+
+type RunNowRefusalViewEnvironmentEvidenceUnavailable struct {
+	Environment RefusedEnvironment `json:"environment"`
+}
+
+type RunNowRefusalViewInvalidDeliveryConfiguration struct {
+	Detail      string                       `json:"detail"`
+	Environment Nullable[RefusedEnvironment] `json:"environment,omitzero" nullable:"true"`
+}
+
+type RunNowRefusalViewPullRequestUnknown struct {
+}
+
+type RunNowRefusalViewAuthorHasNoSeat struct {
+}
+
+type RunNowRefusalViewPullRequestClosed struct {
 }
 
 type RunNowRefused struct {
-	Detail         *string         `json:"detail,omitzero"`
-	Refusal        json.RawMessage `json:"refusal,omitzero"`
-	RepositoryName *string         `json:"repository_name,omitzero"`
-	Status         *int64          `json:"status,omitzero"`
-	Title          *string         `json:"title,omitzero"`
+	Detail         string            `json:"detail"`
+	Refusal        RunNowRefusalView `json:"refusal"`
+	RepositoryName string            `json:"repository_name"`
+	Status         int64             `json:"status"`
+	Title          string            `json:"title"`
 }
 
 type RunNowRequest struct {
-	Mode *string `json:"mode,omitzero"`
+	Mode *RunNowMode `json:"mode,omitzero"`
 }
 
 type RunNowResponse struct {
-	AutomaticReviewsPaused *bool         `json:"automatic_reviews_paused,omitzero"`
-	Existing               *bool         `json:"existing,omitzero"`
-	ModelWarning           *ModelWarning `json:"model_warning,omitzero"`
-	ReviewId               *string       `json:"review_id,omitzero"`
-	RunNumber              *int64        `json:"run_number,omitzero"`
+	AutomaticReviewsPaused bool                   `json:"automatic_reviews_paused"`
+	Existing               bool                   `json:"existing"`
+	ModelWarning           Nullable[ModelWarning] `json:"model_warning,omitzero" nullable:"true"`
+	ReviewId               string                 `json:"review_id"`
+	RunNumber              int64                  `json:"run_number"`
 }
 
 type RunProgress struct {
-	Attempts       *int64  `json:"attempts,omitzero"`
-	DueAt          *string `json:"due_at,omitzero"`
-	LastProgressAt *string `json:"last_progress_at,omitzero"`
-	State          *string `json:"state,omitzero"`
+	Attempts       int64            `json:"attempts"`
+	DueAt          Nullable[string] `json:"due_at,omitzero" nullable:"true"`
+	LastProgressAt Nullable[string] `json:"last_progress_at,omitzero" nullable:"true"`
+	State          RunProgressState `json:"state"`
 }
 
 type ScanRequestBody struct {
-	BudgetCredits *int64  `json:"budget_credits,omitzero"`
-	CommitSha     *string `json:"commit_sha,omitzero"`
-	Ref           *string `json:"ref,omitzero"`
-	RequestId     *string `json:"request_id,omitzero"`
+	BudgetCredits int64            `json:"budget_credits"`
+	CommitSha     Nullable[string] `json:"commit_sha,omitzero" nullable:"true"`
+	Ref           Nullable[string] `json:"ref,omitzero" nullable:"true"`
+	RequestId     string           `json:"request_id"`
 }
 
 type ScanResponse struct {
-	Outcome      *string `json:"outcome,omitzero"`
-	Provider     *string `json:"provider,omitzero"`
-	ResolutionId *string `json:"resolution_id,omitzero"`
-	ReviewId     *string `json:"review_id,omitzero"`
+	Outcome      string           `json:"outcome"`
+	Provider     Nullable[string] `json:"provider,omitzero" nullable:"true"`
+	ResolutionId string           `json:"resolution_id"`
+	ReviewId     Nullable[string] `json:"review_id,omitzero" nullable:"true"`
 }
 
 type ScanTicketAuthorization struct {
-	GithubRepositoryId *int64  `json:"github_repository_id,omitzero"`
-	GrantedAt          *string `json:"granted_at,omitzero"`
-	GrantedByLogin     *string `json:"granted_by_login,omitzero"`
-	GrantedByName      *string `json:"granted_by_name,omitzero"`
-	Id                 *string `json:"id,omitzero"`
-	RepositoryFullName *string `json:"repository_full_name,omitzero"`
-	RepositoryId       *string `json:"repository_id,omitzero"`
+	GithubRepositoryId int64            `json:"github_repository_id"`
+	GrantedAt          string           `json:"granted_at"`
+	GrantedByLogin     string           `json:"granted_by_login"`
+	GrantedByName      Nullable[string] `json:"granted_by_name,omitzero" nullable:"true"`
+	Id                 string           `json:"id"`
+	RepositoryFullName string           `json:"repository_full_name"`
+	RepositoryId       string           `json:"repository_id"`
 }
 
 type ScanTicketDestination struct {
-	Enabled   *bool           `json:"enabled,omitzero"`
-	Id        *string         `json:"id,omitzero"`
-	IsDefault *bool           `json:"is_default,omitzero"`
-	Name      *string         `json:"name,omitzero"`
-	Target    json.RawMessage `json:"target,omitzero"`
+	Enabled   bool                    `json:"enabled"`
+	Id        string                  `json:"id"`
+	IsDefault bool                    `json:"is_default"`
+	Name      string                  `json:"name"`
+	Target    TicketDestinationTarget `json:"target"`
 }
 
 type ScanTicketDestinationPage struct {
-	ExistingProblemChannel *ExistingProblemChannelView `json:"existing_problem_channel,omitzero"`
-	Items                  []ScanTicketDestination     `json:"items,omitzero"`
-	NextCursor             *string                     `json:"next_cursor,omitzero"`
+	ExistingProblemChannel ExistingProblemChannelView `json:"existing_problem_channel"`
+	Items                  []ScanTicketDestination    `json:"items"`
+	NextCursor             Nullable[string]           `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type ScimToken struct {
-	CreatedAt     *string `json:"created_at,omitzero"`
-	DisplayPrefix *string `json:"display_prefix,omitzero"`
-	Id            *string `json:"id,omitzero"`
-	LastUsedAt    *string `json:"last_used_at,omitzero"`
-	Revoked       *bool   `json:"revoked,omitzero"`
-	RevokedAt     *string `json:"revoked_at,omitzero"`
+	CreatedAt     string           `json:"created_at"`
+	DisplayPrefix string           `json:"display_prefix"`
+	Id            string           `json:"id"`
+	LastUsedAt    Nullable[string] `json:"last_used_at,omitzero" nullable:"true"`
+	Revoked       bool             `json:"revoked"`
+	RevokedAt     Nullable[string] `json:"revoked_at,omitzero" nullable:"true"`
 }
 
 type ScimTokenPage struct {
-	Items      []ScimToken `json:"items,omitzero"`
-	NextCursor *string     `json:"next_cursor,omitzero"`
+	Items      []ScimToken      `json:"items"`
+	NextCursor Nullable[string] `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type SecretValue struct {
-	Value *string `json:"value,omitzero"`
+	Value string `json:"value"`
 }
 
 type ServiceAccountInventoryItem struct {
-	Enabled          *bool                            `json:"enabled,omitzero"`
-	Id               *string                          `json:"id,omitzero"`
-	Keys             []ServiceAccountKeyMetadata      `json:"keys,omitzero"`
-	Name             *string                          `json:"name,omitzero"`
-	RepositoryGrants []ServiceAccountRepositoryAccess `json:"repository_grants,omitzero"`
+	Enabled          bool                             `json:"enabled"`
+	Id               string                           `json:"id"`
+	Keys             []ServiceAccountKeyMetadata      `json:"keys"`
+	Name             string                           `json:"name"`
+	RepositoryGrants []ServiceAccountRepositoryAccess `json:"repository_grants"`
 }
 
 type ServiceAccountInventoryPage struct {
-	Items      []ServiceAccountInventoryItem `json:"items,omitzero"`
-	NextCursor *string                       `json:"next_cursor,omitzero"`
+	Items      []ServiceAccountInventoryItem `json:"items"`
+	NextCursor Nullable[string]              `json:"next_cursor,omitzero" nullable:"true"`
 }
 
 type ServiceAccountKeyMetadata struct {
-	CreatedAt  *string `json:"created_at,omitzero"`
-	ExpiresAt  *string `json:"expires_at,omitzero"`
-	Id         *string `json:"id,omitzero"`
-	LastUsedAt *string `json:"last_used_at,omitzero"`
-	RevokedAt  *string `json:"revoked_at,omitzero"`
+	CreatedAt  string           `json:"created_at"`
+	ExpiresAt  string           `json:"expires_at"`
+	Id         string           `json:"id"`
+	LastUsedAt Nullable[string] `json:"last_used_at,omitzero" nullable:"true"`
+	RevokedAt  Nullable[string] `json:"revoked_at,omitzero" nullable:"true"`
 }
 
 type ServiceAccountRepositoryAccess struct {
-	Access       *string `json:"access,omitzero"`
-	Id           *string `json:"id,omitzero"`
-	RepositoryId *string `json:"repository_id,omitzero"`
+	Access       ServiceAccountGrantAccess `json:"access"`
+	Id           string                    `json:"id"`
+	RepositoryId string                    `json:"repository_id"`
 }
 
 type SetupGap struct {
-	Code     *string         `json:"code,omitzero"`
-	Command  *string         `json:"command,omitzero"`
-	Scope    json.RawMessage `json:"scope,omitzero"`
-	Sentence *string         `json:"sentence,omitzero"`
+	Code     SetupGapCode  `json:"code"`
+	Command  string        `json:"command"`
+	Scope    SetupGapScope `json:"scope"`
+	Sentence string        `json:"sentence"`
+}
+
+type SetupGapScopeOrganization struct {
+}
+
+type SetupGapScopeRepository struct {
+	FullName     string `json:"full_name"`
+	RepositoryId string `json:"repository_id"`
 }
 
 type SpendExportRow struct {
-	Account                  *string `json:"account,omitzero"`
-	AccountKind              *string `json:"account_kind,omitzero"`
-	DatasetVersion           *int64  `json:"dataset_version,omitzero"`
-	Day                      *string `json:"day,omitzero"`
-	Debits                   *int64  `json:"debits,omitzero"`
-	FreeReviewMicrocredits   *int64  `json:"free_review_microcredits,omitzero"`
-	Microcredits             *int64  `json:"microcredits,omitzero"`
-	OrganizationId           *string `json:"organization_id,omitzero"`
-	OrganizationMicrocredits *int64  `json:"organization_microcredits,omitzero"`
-	OwnKeyMicrocredits       *int64  `json:"own_key_microcredits,omitzero"`
-	PlanMicrocredits         *int64  `json:"plan_microcredits,omitzero"`
-	Transport                *string `json:"transport,omitzero"`
+	Account                  Nullable[string] `json:"account,omitzero" nullable:"true"`
+	AccountKind              SpendAccountKind `json:"account_kind"`
+	DatasetVersion           int64            `json:"dataset_version"`
+	Day                      string           `json:"day"`
+	Debits                   int64            `json:"debits"`
+	FreeReviewMicrocredits   *int64           `json:"free_review_microcredits,omitzero"`
+	Microcredits             int64            `json:"microcredits"`
+	OrganizationId           string           `json:"organization_id"`
+	OrganizationMicrocredits *int64           `json:"organization_microcredits,omitzero"`
+	OwnKeyMicrocredits       *int64           `json:"own_key_microcredits,omitzero"`
+	PlanMicrocredits         *int64           `json:"plan_microcredits,omitzero"`
+	Transport                Nullable[string] `json:"transport,omitzero" nullable:"true"`
 }
 
 type StartSession struct {
-	ConnectionId         *string `json:"connection_id,omitzero"`
-	CredentialGeneration *string `json:"credential_generation,omitzero"`
-	PromptDigest         *string `json:"prompt_digest,omitzero"`
+	ConnectionId         string           `json:"connection_id"`
+	CredentialGeneration Nullable[string] `json:"credential_generation,omitzero" nullable:"true"`
+	PromptDigest         string           `json:"prompt_digest"`
 }
 
 type StopResponse struct {
-	ReviewId  *string    `json:"review_id,omitzero"`
-	Status    *string    `json:"status,omitzero"`
-	StoppedAt *string    `json:"stopped_at,omitzero"`
-	StoppedBy *ActorView `json:"stopped_by,omitzero"`
+	ReviewId  string    `json:"review_id"`
+	Status    string    `json:"status"`
+	StoppedAt string    `json:"stopped_at"`
+	StoppedBy ActorView `json:"stopped_by"`
 }
 
 type StoredCheckResult struct {
-	CommitSha *string `json:"commit_sha,omitzero"`
-	Reason    *string `json:"reason,omitzero"`
-	Result    *string `json:"result,omitzero"`
-	Source    *string `json:"source,omitzero"`
+	CommitSha Nullable[string]        `json:"commit_sha,omitzero" nullable:"true"`
+	Reason    Nullable[string]        `json:"reason,omitzero" nullable:"true"`
+	Result    StoredCheckOutcome      `json:"result"`
+	Source    StoredCheckResultSource `json:"source"`
 }
 
 type StoredRule struct {
-	BlocksMerge   *bool    `json:"blocks_merge,omitzero"`
-	Languages     []string `json:"languages,omitzero"`
-	Name          *string  `json:"name,omitzero"`
-	Owner         *string  `json:"owner,omitzero"`
-	PathGlobs     []string `json:"path_globs,omitzero"`
-	Revision      *int64   `json:"revision,omitzero"`
-	UntrustedText *string  `json:"untrusted_text,omitzero"`
+	BlocksMerge   bool            `json:"blocks_merge"`
+	Languages     []string        `json:"languages,omitzero"`
+	Name          string          `json:"name"`
+	Owner         StoredRuleOwner `json:"owner"`
+	PathGlobs     []string        `json:"path_globs"`
+	Revision      int64           `json:"revision"`
+	UntrustedText string          `json:"untrusted_text"`
 }
 
 type StoredSecret struct {
-	Name *string `json:"name,omitzero"`
+	Name string `json:"name"`
 }
 
 type SubjectAuthorization struct {
-	AssessmentId           *string `json:"assessment_id,omitzero"`
-	EnvironmentDisplayName *string `json:"environment_display_name,omitzero"`
-	EnvironmentExternalKey *string `json:"environment_external_key,omitzero"`
-	EnvironmentId          *string `json:"environment_id,omitzero"`
+	AssessmentId           string `json:"assessment_id"`
+	EnvironmentDisplayName string `json:"environment_display_name"`
+	EnvironmentExternalKey string `json:"environment_external_key"`
+	EnvironmentId          string `json:"environment_id"`
 }
 
 type SubjectView struct {
-	ArtifactDigest        *string                `json:"artifact_digest,omitzero"`
-	CommitSha             *string                `json:"commit_sha,omitzero"`
-	DeploymentExternalId  *string                `json:"deployment_external_id,omitzero"`
-	FileScope             *FileScope             `json:"file_scope,omitzero"`
-	Id                    *string                `json:"id,omitzero"`
-	Kind                  *string                `json:"kind,omitzero"`
-	PatchDigest           *string                `json:"patch_digest,omitzero"`
-	ReleaseAuthorizations []SubjectAuthorization `json:"release_authorizations,omitzero"`
-	RepositoryFullName    *string                `json:"repository_full_name,omitzero"`
-	RepositoryId          *string                `json:"repository_id,omitzero"`
-	Role                  *string                `json:"role,omitzero"`
-	Url                   *string                `json:"url,omitzero"`
-	WorkflowAttempt       *int64                 `json:"workflow_attempt,omitzero"`
-	WorkflowRunId         *int64                 `json:"workflow_run_id,omitzero"`
+	ArtifactDigest        Nullable[string]       `json:"artifact_digest,omitzero" nullable:"true"`
+	CommitSha             Nullable[string]       `json:"commit_sha,omitzero" nullable:"true"`
+	DeploymentExternalId  Nullable[string]       `json:"deployment_external_id,omitzero" nullable:"true"`
+	FileScope             Nullable[FileScope]    `json:"file_scope,omitzero" nullable:"true"`
+	Id                    string                 `json:"id"`
+	Kind                  string                 `json:"kind"`
+	PatchDigest           Nullable[string]       `json:"patch_digest,omitzero" nullable:"true"`
+	ReleaseAuthorizations []SubjectAuthorization `json:"release_authorizations"`
+	RepositoryFullName    Nullable[string]       `json:"repository_full_name,omitzero" nullable:"true"`
+	RepositoryId          Nullable[string]       `json:"repository_id,omitzero" nullable:"true"`
+	Role                  string                 `json:"role"`
+	Url                   Nullable[string]       `json:"url,omitzero" nullable:"true"`
+	WorkflowAttempt       Nullable[int64]        `json:"workflow_attempt,omitzero" nullable:"true"`
+	WorkflowRunId         Nullable[int64]        `json:"workflow_run_id,omitzero" nullable:"true"`
 }
 
 type SubmittedReview struct {
-	CommitSha *string `json:"commit_sha,omitzero"`
-	Url       *string `json:"url,omitzero"`
+	CommitSha Nullable[string] `json:"commit_sha,omitzero" nullable:"true"`
+	Url       string           `json:"url"`
 }
 
 type ThreadObservationView struct {
-	Freshness            *string `json:"freshness,omitzero"`
-	GithubCommentUrl     *string `json:"github_comment_url,omitzero"`
-	ObservedAt           *string `json:"observed_at,omitzero"`
-	ProviderState        *string `json:"provider_state,omitzero"`
-	ReplyEvidence        *string `json:"reply_evidence,omitzero"`
-	ResolverGithubUserId *int64  `json:"resolver_github_user_id,omitzero"`
-	ResolverLogin        *string `json:"resolver_login,omitzero"`
+	Freshness            ThreadObservationFreshness    `json:"freshness"`
+	GithubCommentUrl     Nullable[string]              `json:"github_comment_url,omitzero" nullable:"true"`
+	ObservedAt           string                        `json:"observed_at"`
+	ProviderState        Nullable[ThreadProviderState] `json:"provider_state,omitzero" nullable:"true"`
+	ReplyEvidence        ThreadReplyEvidence           `json:"reply_evidence"`
+	ResolverGithubUserId Nullable[int64]               `json:"resolver_github_user_id,omitzero" nullable:"true"`
+	ResolverLogin        Nullable[string]              `json:"resolver_login,omitzero" nullable:"true"`
+}
+
+type TicketDestinationTargetGithubIssues struct {
+	GithubRepositoryId int64            `json:"github_repository_id"`
+	RepositoryFullName Nullable[string] `json:"repository_full_name,omitzero" nullable:"true"`
+	RepositoryId       string           `json:"repository_id"`
+}
+
+type TicketDestinationTargetJira struct {
+	CloseTransitionId string           `json:"close_transition_id"`
+	ConnectionId      string           `json:"connection_id"`
+	ProjectId         string           `json:"project_id"`
+	SiteId            Nullable[string] `json:"site_id,omitzero" nullable:"true"`
+}
+
+type TicketDestinationTargetLinear struct {
+	CloseStateId string `json:"close_state_id"`
+	ConnectionId string `json:"connection_id"`
+	TeamId       string `json:"team_id"`
 }
 
 type UntrustedText struct {
-	UntrustedText *string `json:"untrusted_text,omitzero"`
+	UntrustedText string `json:"untrusted_text"`
 }
 
 type UploadedReport struct {
-	Content *string `json:"content,omitzero"`
-	Name    *string `json:"name,omitzero"`
+	Content string `json:"content"`
+	Name    string `json:"name"`
 }
 
 type ValidateRepositoryConfiguration struct {
-	Yaml *string `json:"yaml,omitzero"`
+	Yaml string `json:"yaml"`
 }
 
 type VerifyConnectionRequest struct {
-	ConnectionId *string `json:"connection_id,omitzero"`
-	Provider     *string `json:"provider,omitzero"`
+	ConnectionId string               `json:"connection_id"`
+	Provider     VerificationProvider `json:"provider"`
 }
 
 type VerifyReport struct {
-	Capabilities []CapabilityReport `json:"capabilities,omitzero"`
-	ConnectionId *string            `json:"connection_id,omitzero"`
-	Detail       *string            `json:"detail,omitzero"`
-	Population   []PopulationReport `json:"population,omitzero"`
-	State        *string            `json:"state,omitzero"`
+	Capabilities []CapabilityReport `json:"capabilities"`
+	ConnectionId string             `json:"connection_id"`
+	Detail       Nullable[string]   `json:"detail,omitzero" nullable:"true"`
+	Population   []PopulationReport `json:"population"`
+	State        VerifyState        `json:"state"`
 }
 
 type WalkthroughFileView struct {
-	Additions    *int64  `json:"additions,omitzero"`
-	Change       *string `json:"change,omitzero"`
-	Deletions    *int64  `json:"deletions,omitzero"`
-	Depth        *string `json:"depth,omitzero"`
-	Generated    *bool   `json:"generated,omitzero"`
-	Line         *string `json:"line,omitzero"`
-	Path         *string `json:"path,omitzero"`
-	PreviousPath *string `json:"previous_path,omitzero"`
-	SkipClass    *string `json:"skip_class,omitzero"`
+	Additions    int64            `json:"additions"`
+	Change       string           `json:"change"`
+	Deletions    int64            `json:"deletions"`
+	Depth        Nullable[string] `json:"depth,omitzero" nullable:"true"`
+	Generated    bool             `json:"generated"`
+	Line         string           `json:"line"`
+	Path         string           `json:"path"`
+	PreviousPath Nullable[string] `json:"previous_path,omitzero" nullable:"true"`
+	SkipClass    Nullable[string] `json:"skip_class,omitzero" nullable:"true"`
 }
 
 type WalkthroughGroupView struct {
-	Description *string               `json:"description,omitzero"`
-	Files       []WalkthroughFileView `json:"files,omitzero"`
-	Kind        *string               `json:"kind,omitzero"`
-	Title       *string               `json:"title,omitzero"`
+	Description Nullable[string]      `json:"description,omitzero" nullable:"true"`
+	Files       []WalkthroughFileView `json:"files"`
+	Kind        string                `json:"kind"`
+	Title       string                `json:"title"`
 }
 
 type WalkthroughView struct {
-	Groups  []WalkthroughGroupView `json:"groups,omitzero"`
-	HeadSha *string                `json:"head_sha,omitzero"`
+	Groups  []WalkthroughGroupView `json:"groups"`
+	HeadSha string                 `json:"head_sha"`
 }
